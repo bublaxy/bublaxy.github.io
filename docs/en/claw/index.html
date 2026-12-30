@@ -23,16 +23,16 @@
 <!-- social:end -->
 <title>Cloud Claw | BUBLAXY 3D claw machine</title>
 <meta name="description" content="Play a 3D claw machine online. Use the joystick or arrow keys and press Space to grab all seven plushies.">
-<script type="module" crossorigin src="./assets/index-rQoP6p7N.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-GyYiNqsO.css">
+<script type="module" crossorigin src="./assets/index-C1hVCeoj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-SpHxr537.css">
 </head>
 <body><main></main>
 <header><a href="/en/">‹　BUBLAXY</a><div><button id="sound">🔊</button> <button id="view">Top</button> <button id="book" disabled>Shelf 0 / 7</button></div></header>
 <section><h1>Cloud Claw</h1><div id="status" role="status">Loading…</div></section>
-<aside><button id="themes" disabled aria-haspopup="dialog">☁️</button><h2>Pick a plushie</h2><div id="items"></div><small>Tap to aim, then adjust</small></aside>
+<aside><div id="modes"><button id="themes" disabled aria-haspopup="dialog">☁️</button><button id="orders" disabled aria-haspopup="dialog">★</button></div><h2>Pick a plushie</h2><div id="items"></div><small>Tap to aim, then adjust</small></aside>
 <footer><div id="pad" aria-label="Drag joystick"><i></i></div><div class="tips">Joystick or arrows<br>Grab on green</div><button id="go" disabled>Grab</button></footer>
 <div id="gallery" role="dialog" aria-modal="true" aria-labelledby="headline" hidden>
- <div class="caption"><small id="badge"></small><h2 id="headline"></h2><div id="note"></div><div id="awards"></div><div id="nextReward"></div></div>
+ <div class="caption"><small id="badge"></small><h2 id="headline"></h2><div id="note"></div><div id="orderNote"></div><div id="awards"></div><div id="nextReward"></div></div>
  <div id="slots"></div>
  <div class="actions"><button id="back">Shelf</button> <button id="home"></button> <button id="again">Play on</button></div>
 </div>
@@ -45,6 +45,12 @@
   <div id="closet"></div><div id="roomHint" role="status"></div>
  </div>
 </div>
+<dialog id="orderMenu" aria-labelledby="orderTitle">
+ <h2 id="orderTitle"></h2><strong id="earn"></strong><p id="orderLevel"></p>
+ <div id="targets"></div><p id="rules"></p><b id="wallet"></b><div id="medals"></div>
+ <button id="boost"></button><button id="playOrder"></button><button id="freePlay"></button>
+ <small id="orderStorage" role="status"></small>
+</dialog>
 <dialog id="festival" aria-labelledby="seasonTitle">
  <h2 id="seasonTitle"></h2><p id="seasonNote"></p><strong id="stamps"></strong>
  <div id="machines"></div><p id="themeRule"></p><button id="dismiss"></button>

@@ -23,16 +23,16 @@
 <!-- social:end -->
 <title>云端玩偶屋 Claw｜在线抓娃娃机小游戏 · 云朵泡泡</title>
 <meta name="description" content="在线玩 3D 抓娃娃机，无需下载。拖动摇杆或点选公仔，瞄准后按抓取，挑战集齐七款公仔。电脑上也可以用方向键移动、空格键抓取。">
-<script type="module" crossorigin src="./assets/index-x6gQpP4b.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-GyYiNqsO.css">
+<script type="module" crossorigin src="./assets/index-B81pUUCG.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-SpHxr537.css">
 </head>
 <body><main></main>
 <header><a href="/">‹　云朵泡泡</a><div><button id="sound">🔊</button> <button id="view">俯视</button> <button id="book" disabled>收藏柜 0 / 7</button></div></header>
 <section><h1>云端玩偶屋</h1><div id="status" role="status">正在装入公仔…</div></section>
-<aside><button id="themes" disabled aria-haspopup="dialog">☁️</button><h2>想抓哪一只？</h2><div id="items"></div><small>点头像靠近娃娃，再微调位置</small></aside>
+<aside><div id="modes"><button id="themes" disabled aria-haspopup="dialog">☁️</button><button id="orders" disabled aria-haspopup="dialog">★</button></div><h2>想抓哪一只？</h2><div id="items"></div><small>点头像靠近娃娃，再微调位置</small></aside>
 <footer><div id="pad" aria-label="拖动摇杆"><i></i></div><div class="tips">摇杆或方向键微调<br>圈变绿后按抓取</div><button id="go" disabled>抓取</button></footer>
 <div id="gallery" role="dialog" aria-modal="true" aria-labelledby="headline" hidden>
- <div class="caption"><small id="badge"></small><h2 id="headline"></h2><div id="note"></div><div id="awards"></div><div id="nextReward"></div></div>
+ <div class="caption"><small id="badge"></small><h2 id="headline"></h2><div id="note"></div><div id="orderNote"></div><div id="awards"></div><div id="nextReward"></div></div>
  <div id="slots"></div>
  <div class="actions"><button id="back">查看收藏柜</button> <button id="home"></button> <button id="again">继续抓</button></div>
 </div>
@@ -45,6 +45,12 @@
   <div id="closet"></div><div id="roomHint" role="status"></div>
  </div>
 </div>
+<dialog id="orderMenu" aria-labelledby="orderTitle">
+ <h2 id="orderTitle"></h2><strong id="earn"></strong><p id="orderLevel"></p>
+ <div id="targets"></div><p id="rules"></p><b id="wallet"></b><div id="medals"></div>
+ <button id="boost"></button><button id="playOrder"></button><button id="freePlay"></button>
+ <small id="orderStorage" role="status"></small>
+</dialog>
 <dialog id="festival" aria-labelledby="seasonTitle">
  <h2 id="seasonTitle"></h2><p id="seasonNote"></p><strong id="stamps"></strong>
  <div id="machines"></div><p id="themeRule"></p><button id="dismiss"></button>
