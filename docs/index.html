@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云朵泡泡 BUBLAXY · 游戏大厅</title>
+<meta name="description" content="云云吹泡泡，朵朵造世界。探索云朵泡泡的独立网页小游戏，点击即玩。">
+<link rel="icon" href="brand.jpg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<header><div class="logo"><img src="brand.jpg" alt="">BUBLAXY <span>云朵泡泡</span></div>
+<nav><button id="all" aria-pressed="true">游戏大厅</button><button id="favorites" aria-pressed="false">我的收藏</button></nav></header>
+<main id="library"></main>
+<footer><span>✦　云云吹泡泡，朵朵造世界。</span><button id="motion">暂停动效</button></footer>
+<output role="status"></output>
+<template>
+<article>
+<div class="info">
+<small></small><h1></h1><p></p>
+<div class="actions">
+<a class="start">开始游戏　▶</a>
+<button class="heart" title="收藏游戏" aria-label="收藏游戏"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></svg></button>
+<button class="share" title="复制游戏链接" aria-label="复制游戏链接"><svg viewBox="0 0 24 24"><path d="M9 15 15 9M8 10 5 13C0 18 6 24 11 19L14 16M10 8 13 5C18 0 24 6 19 11L16 14"/></svg></button>
+</div></div>
+<a class="planet"><div class="orb"></div></a>
+</article>
+</template>
+<script src="hall.js"></script></body></html>

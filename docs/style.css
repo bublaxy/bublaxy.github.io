@@ -1,0 +1,60 @@
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:flex;flex-direction:column;color:#f7f7ff;font:16px system-ui,sans-serif;background:radial-gradient(ellipse at 73% 50%,#34306c,transparent 47%),radial-gradient(ellipse at 15% 100%,#251b48,transparent 50%),#070a20;overflow-x:hidden}
+canvas{position:fixed;inset:0;z-index:-1;pointer-events:none}
+header,footer,article,.logo,nav,.actions{display:flex;align-items:center;justify-content:space-between}
+header,footer,main{width:min(88%,1280px);margin:auto}
+header,footer{padding:26px 0}
+.logo{font-weight:900;letter-spacing:2px;font-size:21px;gap:12px}
+.logo img{width:46px}
+.logo span{font-size:14px;font-weight:500;border-left:1px solid #ffffff45;padding-left:14px}
+nav,.actions{gap:12px}
+button,a{cursor:pointer;color:inherit;text-decoration:none;border:0;font:inherit;transition:scale .3s,transform .3s,background-color .3s;background:none}
+button{font-size:14px;color:#bebeda;padding:11px 16px;border-radius:28px}
+button:hover,nav [aria-pressed=true]{background:#ffffff18;color:white}
+main{flex:1;display:grid;align-content:center}
+article{padding:4vh 4%;gap:4vw;min-height:64svh}
+small{color:#a8e9ff;letter-spacing:3px;font:600 14px/2 system-ui;letter-spacing:3px}
+h1{font:600 clamp(64px,7.6vw,118px)/1.2 "Songti SC",serif;letter-spacing:.11em;margin:18px 0;color:#fff1cd;text-shadow:0 0 43px #ffca6733}
+p{line-height:2;color:#cdcee6;white-space:pre-line;letter-spacing:1px}
+.actions{justify-content:flex-start;margin-top:36px}
+.actions>*{border-radius:32px;height:54px;display:grid;place-items:center}
+.actions button{width:54px;border:1px solid #ffffff45}
+.actions svg{width:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+.heart[aria-pressed=true] svg{fill:#ff92c7;color:#ff92c7}
+.start{font-weight:700;background:linear-gradient(110deg,#a0f6ff,#c0bcff 70%,#efbfff);padding:0 32px;color:#14112b;box-shadow:0 8px 38px #7a91ff44}
+.actions>*:hover{transform:translateY(-4px)}
+.planet{width:min(42vw,60vh,546px);position:relative;aspect-ratio:1;flex:none;animation:float 6s ease-in-out infinite alternate;border-radius:50%}
+.orb{width:100%;height:100%;background:center/cover;border-radius:50%;box-shadow:0 0 80px #78bfff61,0 0 0 1px #bdffff, inset 0 0 10px 3px #baffff,inset -9px -8px 38px #ab80ff,inset 10px 12px 35px #99faff88;overflow:hidden}
+.orb:after{content:'';display:block;height:100%;background:radial-gradient(ellipse 13% 5% at 33% 7%,#ffffffb8,transparent),radial-gradient(circle at 50% 50%,transparent 59%,#ae9fff55 66%,#fff9 73%);transform:rotate(-14deg)}
+.planet:before,.planet:after{content:'';position:absolute;inset:34% -16%;border-radius:50%;border:2px solid #a6cfff73;transform:rotate(-23deg);z-index:-1}
+.planet:after{z-index:1;border-width:0 0 3px;border-color:#f1dfff;filter:drop-shadow(0 0 7px #72caff);clip-path:inset(50% 0 0)}
+.planet:hover{scale:1.04}
+footer{border-top:1px solid #ffffff1c;font-size:13px;letter-spacing:2px;color:#bdbddd}
+output{position:fixed;bottom:12vh;left:50%;translate:-50% 0;background:#302e56;border-radius:26px;padding:12px 22px}
+output:empty{display:none}
+@keyframes float{from{translate:0 -7px}to{translate:0 9px}}
+.paused .planet{animation:none}
+@media(max-width:800px){
+header,footer{padding:15px 0;width:92%}
+.logo{font-size:15px;gap:5px;letter-spacing:1px}
+.logo img{width:32px}.logo span{display:none}
+button{font-size:13px;padding:9px}nav{gap:1px}
+article{flex-direction:column-reverse;text-align:center;gap:24px;padding:24px 0}
+.planet{width:min(67vw,38svh)}
+h1{font-size:50px;margin:8px 0}
+small,footer{font-size:11px}
+p{font-size:14px;margin:10px 0}
+.actions{justify-content:center;margin-top:20px}
+.actions>*{height:48px}.actions button{width:48px}
+.start{padding:0 23px}
+}
+body{background:radial-gradient(ellipse at 75% 40%,#fff4bf,transparent 54%),linear-gradient(140deg,#fffaf3,#ffe5eb);color:#583335}
+.logo img{border-radius:50%}
+h1{color:#63393a;text-shadow:none}
+small,p,footer,button,nav [aria-pressed=true]{color:#864e56}
+button:hover,nav [aria-pressed=true]{background:#fff9;color:#713941}
+.actions button{border-color:#ae6b7459}
+.start{background:linear-gradient(125deg,#ffb7be,#ff8fa5);color:#511d36;box-shadow:0 7px 22px #ef879a44}
+.planet:before,.planet:after,.orb:after{display:none}
+.orb{box-shadow:0 18px 55px #c7845a38,0 0 0 6px #fff9}
+footer{border-color:#80462624}
+output{background:#713941;color:white}
