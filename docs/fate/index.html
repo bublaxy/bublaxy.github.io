@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"
+  /><link rel="canonical" href="https://bublaxy.github.io/fate/"><meta name="description" content="走进月光杂货铺，用影子、声音和梦境交换宝物，下一夜与买家重逢。"><title>命运交易所 · 月光杂货铺</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #160e20;
+      color: #fff0c2;
+      font: 15px system-ui;
+      overflow: hidden;
+      user-select: none;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100dvh;
+      touch-action: none;
+    }
+    header,
+    footer {
+      position: fixed;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      left: 0;
+      right: 0;
+      padding: 12px;
+      pointer-events: none;
+    }
+    header {
+      top: 0;
+      background: linear-gradient(#130c23ad, transparent);
+      padding-top: max(12px, env(safe-area-inset-top));
+    }
+    h1 {
+      font: 600 19px serif;
+      margin: 0 auto 0 0;
+      text-shadow: 0 2px 5px black;
+    }
+    small {
+      display: block;
+      font: 12px system-ui;
+      margin-top: 4px;
+    }
+    footer {
+      bottom: 0;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+    }
+    button,
+    dialog,
+    #tip {
+      color: inherit;
+      background: #24152bf0;
+      border: 1px solid #edba71aa;
+      border-radius: 18px;
+      box-shadow: 0 4px 18px #160b2555;
+      font: inherit;
+      padding: 10px 14px;
+    }
+    button {
+      min-height: 43px;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    button:hover {
+      color: white;
+      border-color: #ffdf9c;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    #tip {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      max-width: 95vw;
+      width: max-content;
+      pointer-events: none;
+      font-size: 14px;
+    }
+    dialog {
+      width: min(92vw, 420px);
+      max-height: 83dvh;
+      line-height: 1.7;
+    }
+    dialog::backdrop {
+      background: #130b2199;
+    }
+    dialog button {
+      margin: 3px;
+    }
+    .gold {
+      color: #361829;
+      background: #ffda8c;
+    }
+    #go {
+      font-weight: bold;
+    }
+    h2 {
+      margin: 3px 0;
+    }
+    #tip:empty {
+      display: none;
+    }
+    p {
+      margin: 10px 0;
+    }
+    @media (max-width: 480px) {
+      button {
+        font-size: 13px;
+        padding: 8px 10px;
+      }
+      header,
+      footer {
+        gap: 4px;
+        padding-inline: 7px;
+      }
+      h1 {
+        font-size: 16px;
+      }
+    }
+    @media (max-height: 500px) {
+      #tip {
+        bottom: 62px;
+        padding: 5px 10px;
+      }
+      footer,
+      header {
+        padding-block: 5px;
+      }
+    }
+    #west,
+    #east {
+      position: fixed;
+      top: 56%;
+      font-size: 24px;
+      background: #22132fb5;
+      padding: 6px 11px;
+    }
+    #west {
+      left: 6px;
+    }
+    #east {
+      right: 6px;
+    }
+    @media (max-width: 365px) {
+      footer button {
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+    }
+    dialog.work {
+      width: min(95vw, 540px, calc(100dvh - 138px));
+      padding: 10px 12px 14px;
+      max-height: 98dvh;
+      text-align: center;
+      overflow: hidden;
+    }
+    dialog.work canvas {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      cursor: grab;
+      border-radius: 12px;
+      margin: 7px auto 10px;
+    }
+    dialog.work canvas:active {
+      cursor: grabbing;
+    }
+    dialog.work strong {
+      float: left;
+      font: 700 21px/46px serif;
+      letter-spacing: 2px;
+    }
+    dialog.work button {
+      display: block;
+      margin: 0 0 0 auto;
+    }
+    dialog.work div {
+      font-size: 14px;
+      min-height: 25px;
+    }
+    @media (max-height: 470px) {
+      dialog.work {
+        width: min(96vw, calc(100dvh - 96px));
+        padding: 3px 7px;
+      }
+      dialog.work canvas {
+        margin: 2px 0;
+      }
+      dialog.work strong {
+        font-size: 16px;
+      }
+      dialog.work div {
+        font-size: 12px;
+      }
+    }
+    #tip {
+      max-width: min(94vw, 470px);
+    }
+    @media (max-width: 410px) {
+      header button {
+        font-size: 12px;
+        padding: 6px;
+      }
+      header h1 {
+        font-size: 14px;
+      }
+    }
+  </style>
+  <canvas aria-label="点地面走动，点闪光处翻找"></canvas
+  ><button id="west" aria-label="往左走" hidden>‹</button
+  ><button id="east" aria-label="往右走" hidden>›</button>
+  <header>
+    <h1>命运交易所<small id="night"></small></h1>
+    <a href="/" style="pointer-events:auto;color:inherit;font-size:13px">大厅</a><button id="journal">行囊</button><button id="help">玩法</button>
+  </header>
+  <div id="tip" role="status">推开店门…</div>
+  <footer></footer>
+  <dialog></dialog>
+  <script type="module" src="game.js"></script>
+</html>
