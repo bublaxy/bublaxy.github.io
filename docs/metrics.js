@@ -11,7 +11,7 @@
     if (testing && adParams.length === 1 && (location.origin==='https://bublaxy.github.io'||['localhost','127.0.0.1'].includes(location.hostname)))
       import('/preview-ads.js').then(m=>m.install(game,en)).catch(console.warn)
   }
-  const events = new Set('ad_request ad_show ad_reward ad_unavailable site_view open_dream open_life_reboot open_pop dream_start dream_complete dream_flight dream_replay life_start life_rewind life_compare life_error life_run_complete life_rewind_complete life_first_start life_first_complete life_first_rewind life_first_branch life_first_compare life_first_replay life_replay pop_error pop_start pop_complete pop_replay open_forest forest_start forest_complete forest_replay open_luna open_claw favorite_toggle game_ready order_practice order_risk order_bonus order_bonus_end order_break order_nudge order_offcenter order_use order_daily order_task order_protect order_buy order_start order_clear order_fail order_boost order_medal grab_start grab_win grab_miss draw_start draw_complete wish_saved share'.split(' '))
+  const events = new Set('ad_request ad_show ad_reward ad_unavailable site_view open_dream open_life_reboot open_pop dream_start dream_complete dream_flight dream_replay life_start life_rewind life_compare life_error life_run_complete life_rewind_complete life_first_start life_first_complete life_first_rewind life_first_branch life_first_compare life_first_replay life_replay pop_error pop_start pop_complete pop_replay open_forest forest_start forest_complete forest_replay open_luna open_claw favorite_toggle game_ready order_craft order_collect order_prize order_save order_reason order_short order_practice order_risk order_bonus order_bonus_end order_break order_nudge order_offcenter order_use order_daily order_task order_protect order_buy order_start order_clear order_fail order_boost order_medal grab_start grab_win grab_miss draw_start draw_complete wish_saved share'.split(' '))
   const key = 'bublaxy:analytics'
   // Resolve approved campaign codes only after consent. Keep raw URLs out of GA.
   const campaignKey = 'bublaxy:campaign:v1'
@@ -86,7 +86,7 @@
       if(Number.isSafeInteger(target.level))info.order_level=target.level
       if(['precision','normal','rainbow','boss','royal','mystery','twins'].includes(target.type))info.order_type=target.type
       if(Number.isInteger(target.reward))info.order_reward=target.reward
-      if(['aim','swap','shield','hat','bow','claw','sky','ice','nebula','boost'].includes(target.item))info.order_item=target.item
+      if(['aim','swap','shield','hat','bow','claw','sky','ice','nebula','boost','stars','shards','chest','prism','dust','crown','moon','accuracy','empty','quota'].includes(target.item))info.order_item=target.item
     }
     if(name==='share') info.method='copy_link'
     window.dispatchEvent(new CustomEvent('bublaxy:event',{detail:{name,...info}}))
