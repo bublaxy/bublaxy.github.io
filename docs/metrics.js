@@ -1,6 +1,7 @@
 ;(() => {
   if (self !== top || new URLSearchParams(location.search).has('bubble')) return
-  const id = document.querySelector('meta[name="ga4"]')?.content
+  const id = document.querySelector('meta[name="ga4"]')?.content ||
+    (location.hostname === 'bublaxy.github.io' ? 'G-C5Y42MLZWE' : '')
   const en = location.pathname.startsWith('/en/')
   const events = new Set('site_view open_luna open_claw favorite_toggle game_ready grab_start grab_win grab_miss draw_start draw_complete wish_saved'.split(' '))
   const key = 'bublaxy:analytics'
@@ -12,7 +13,7 @@
     window.dataLayer ||= []
     window.gtag = function(){ window.dataLayer.push(arguments) }
     window.gtag('js', new Date())
-    window.gtag('config', id, {send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:''})
+    window.gtag('config', id, {send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:document.referrer.split(/[?#]/)[0]})
     const script = document.createElement('script')
     script.src = 'https://www.googletagmanager.com/gtag/js?id='+id
     document.head.append(script)
@@ -21,7 +22,7 @@
     if (!events.has(name)) return
     const info = {page_path:location.pathname,locale:en?'en':'zh'}
     window.dispatchEvent(new CustomEvent('bublaxy:event',{detail:{name,...info}}))
-    if (active) window.gtag('event',name,info)
+    if (active) window.gtag('event',name === 'site_view' ? 'page_view' : name,info)
   }
   if (/^G-[A-Z0-9]+$/.test(id) && location.protocol==='https:') {
     let choice
