@@ -1,0 +1,628 @@
+<!doctype html>
+<html data-gift="" lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <link rel="icon" href="data:," /><script src="/language.js"></script><link rel="canonical" href="https://bublaxy.github.io/en/squishy/"><link rel="alternate" hreflang="zh-CN" href="https://bublaxy.github.io/squishy/"><link rel="alternate" hreflang="en" href="https://bublaxy.github.io/en/squishy/"><link rel="stylesheet" href="/game-links.css"><!-- social:start -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BUBLAXY">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://bublaxy.github.io/en/squishy/">
+<meta property="og:title" content="
+    SWEET SQUISHY STUDIO · 3D Crunchy Squishy Maker">
+<meta property="og:description" content="Make your own crunchy squishy and squeeze away today’s worries.">
+<meta property="og:image" content="https://bublaxy.github.io/social/squishy-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Strawberry paw in Sweet Squishy Studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="
+    SWEET SQUISHY STUDIO · 3D Crunchy Squishy Maker">
+<meta name="twitter:description" content="Make your own crunchy squishy and squeeze away today’s worries.">
+<meta name="twitter:image" content="https://bublaxy.github.io/social/squishy-en.jpg">
+<meta name="twitter:image:alt" content="Strawberry paw in Sweet Squishy Studio">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"SWEET SQUISHY STUDIO · 3D Crunchy Squishy Maker","url":"https://bublaxy.github.io/en/squishy/","description":"Make your own crunchy squishy and squeeze away today’s worries.","image":"https://bublaxy.github.io/social/squishy-en.jpg","inLanguage":"en","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
+<!-- social:end -->
+<title>
+    SWEET SQUISHY STUDIO · 3D Crunchy Squishy Maker</title><meta name="description" content="Make your own crunchy squishy and squeeze away today’s worries.">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #fff4e7aa 0 26px,
+          transparent 26px 52px
+        ),
+        repeating-linear-gradient(#ffefe2 0 26px, #ffdfd0 26px 52px);
+      color: #673c37;
+      font: 16px system-ui;
+      text-align: center;
+    }
+    main {
+      max-width: 540px;
+      margin: auto;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px;
+      background: linear-gradient(#fffaf2, #ffecd9);
+      box-shadow: 0 0 60px #b5593322;
+    }
+    header,
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    small {
+      letter-spacing: 3px;
+      font: bold 10px monospace;
+      color: #c66d57;
+    }
+    h1 {
+      font-size: clamp(19px, 3vh, 26px);
+      margin: 4px;
+    }
+    button,
+    b {
+      font: bold 15px system-ui;
+      border: 0;
+      border-radius: 22px;
+      padding: 11px 14px;
+      background: #fff;
+      color: inherit;
+      box-shadow: 0 3px #eac9b8;
+      cursor: pointer;
+    }
+    b {
+      background: #ffedbb;
+    }
+    button:active {
+      transform: translateY(2px);
+    }
+    section {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    section:before {
+      content: "";
+      position: absolute;
+      width: min(96%, 51vh);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        #fbe6d9 52%,
+        #eed0bc 59%,
+        #fffdf6 61%,
+        #fff9ee 67%,
+        #f0cdb6 68%,
+        white 69%
+      );
+      box-shadow:
+        0 12px 0 #e9bda6,
+        0 22px 26px #9d514538;
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      touch-action: none;
+      cursor: grab;
+    }
+    p {
+      margin: 10px 0;
+      font-weight: 600;
+    }
+    footer button {
+      flex: 1;
+      padding: 14px 3px;
+    }
+    footer button:last-child {
+      background: #db5260;
+      color: white;
+      box-shadow: 0 4px #ac3946;
+    }
+    article {
+      background: #fff9f3;
+      border-radius: 26px;
+      padding: 12px 10px 18px;
+    }
+    #tag {
+      font-size: 13px;
+      color: #a45d4a;
+      margin-top: 10px;
+    }
+  </style>
+  <style>body {
+  background: linear-gradient(#ffdcbd22, #af55252b), url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iMjQwIj4KPGZpbHRlciBpZD0iZ3JhaW4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIuMDA2IC4zNCIgbnVtT2N0YXZlcz0iMyIgc3RpdGNoVGlsZXM9InN0aXRjaCIvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0iMCAwIDAgMCAuNTIgMCAwIDAgMCAuMjIgMCAwIDAgMCAuMDggLjggMCAwIDAgLS4yNCIvPjwvZmlsdGVyPgo8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmZkYmFmIi8+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2dyYWluKSIvPgo8cGF0aCBkPSJNMCAxSDY0ME0wIDEyMUg2NDAiIHN0cm9rZT0iI2FkNjczNiIgb3BhY2l0eT0iLjMiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0wIDNINjQwTTAgMTIzSDY0MCIgc3Ryb2tlPSIjZmZmN2RiIiBvcGFjaXR5PSIuNyIvPgo8L3N2Zz4K);
+}
+main {
+  background: none;
+  box-shadow: none;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+}
+header,
+article {
+  background: #fff9ef;
+  border: 2px solid #fffdf7;
+  border-radius: 26px;
+  box-shadow:
+    0 4px #d7936b,
+    0 9px 16px #7d35182b;
+}
+header {
+  padding: 6px 9px;
+}
+#sound {
+  background: #ffebe2;
+}
+#tag {
+  border-radius: 0 0 16px 16px;
+  background: #8a4637;
+  color: #fff3de;
+  align-self: center;
+  margin: 3px 0 0;
+  padding: 5px 18px;
+}
+section {
+  container-type: size;
+}
+section:before {
+  width: min(96%, 51vh, 92cqh);
+  z-index: -1;
+  outline: 2px dashed #eaa092;
+  outline-offset: -14px;
+}
+section:after {
+  content: "";
+  position: absolute;
+  width: min(97%, 55vh, 90cqh);
+  aspect-ratio: 1;
+  z-index: -2;
+  transform: rotate(-12deg);
+  border: 4px double #fff9ea;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px #803c1733;
+  background:
+    repeating-linear-gradient(90deg, #e9696740 0 15px, transparent 15px 30px),
+    repeating-linear-gradient(#fff2e2 0 15px, #ffc9b8 15px 30px);
+}
+.jars,
+.bag {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(2px 6px 3px #733c2840);
+}
+.jars {
+  display: flex;
+  top: 5%;
+  left: 0;
+  gap: 9px;
+  transform: rotate(-10deg);
+}
+.jars i {
+  width: 45px;
+  height: 53px;
+  border: 3px solid #fff9ebbc;
+  border-radius: 12px 12px 16px 16px;
+  position: relative;
+  background:
+    linear-gradient(
+      90deg,
+      #fff3,
+      #fff9 12%,
+      transparent 25%,
+      transparent 75%,
+      #77271735
+    ),
+    linear-gradient(#fff6 22%, var(--c) 23%);
+  box-shadow: inset 0 -5px #fff5;
+}
+.jars i:before {
+  content: "";
+  position: absolute;
+  inset: -9px 0 auto;
+  height: 12px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(90deg, #ba734b 0 2px, #d58c57 2px 4px);
+  box-shadow: 0 -3px #f8ca8f;
+}
+.jars i:after {
+  content: "♥";
+  color: var(--c);
+  background: #fff9ec;
+  border-radius: 50%;
+  position: absolute;
+  inset: 14px 8px 10px;
+  font: 16px/23px system-ui;
+}
+.bag {
+  right: 7%;
+  bottom: 1%;
+  width: 57px;
+  height: 128px;
+  transform: rotate(45deg);
+}
+.bag:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    15% 0,
+    83% 0,
+    62% 15%,
+    100% 27%,
+    58% 84%,
+    55% 100%,
+    45% 100%,
+    42% 84%,
+    0 27%,
+    38% 15%
+  );
+  background:
+    linear-gradient(
+      transparent 13%,
+      #d85162 13% 17%,
+      transparent 17% 82%,
+      #999399 82%,
+      #fff
+    ),
+    linear-gradient(90deg, #e3b994, #fffcf4 40%, #f6e1c9 70%, #c89176);
+}
+.bag:after {
+  content: "✿";
+  position: absolute;
+  inset: 35% 0;
+  color: #ea8a82;
+  font-size: 23px;
+}
+@container (height < 485px) {
+  .jars,
+  .bag {
+    display: none;
+  }
+}
+@media (max-width: 370px), (max-height: 680px) {
+  main {
+    padding: 7px;
+  }
+  small {
+    display: none;
+  }
+  button,
+  b {
+    font-size: 13px;
+    padding: 9px;
+  }
+  article {
+    padding: 4px 7px 10px;
+  }
+  p {
+    font-size: 14px;
+  }
+}
+header > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+h1 {
+  font-size: clamp(15px, 5vw, 23px);
+}
+small {
+  font-size: 8px;
+  letter-spacing: 1.6px;
+}
+header {
+  gap: 3px;
+}
+header button,
+b {
+  padding: 10px;
+  font-size: 14px;
+}
+@media (max-width: 355px) {
+  header button,
+  b {
+    padding: 7px;
+    font-size: 12px;
+  }
+}
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 11px;
+}
+nav button {
+  font-size: 14px;
+  padding: 8px 11px;
+  background: #fff4de;
+  box-shadow: 0 3px #bd8153;
+}
+#orders {
+  background: #804331;
+  color: white;
+}
+dialog {
+  width: min(92vw, 400px);
+  max-height: 80dvh;
+  background: #fff7eb;
+  color: #713f34;
+  border: 3px solid white;
+  border-radius: 26px;
+  padding: 20px;
+  box-shadow: 0 18px 50px #64240733;
+}
+dialog::backdrop {
+  background: #56281666;
+  backdrop-filter: blur(4px);
+}
+#close {
+  float: right;
+  padding: 4px 12px;
+  font-size: 21px;
+}
+h2 {
+  font-size: 20px;
+  margin: 4px 0 18px;
+  text-align: left;
+}
+#list {
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.row {
+  padding: 12px;
+  background: white;
+  border-radius: 16px;
+  text-align: left;
+}
+.row button {
+  float: right;
+  background: #ffe1b0;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.row span {
+  display: block;
+  color: #99645c;
+  font-size: 13px;
+}
+#list > button {
+  color: white;
+  background: #d94e61;
+}
+#list strong {
+  font-size: 16px;
+}
+#list em {
+  font-style: normal;
+  font-size: 52px;
+}
+#list button:disabled {
+  opacity: 0.6;
+}
+@media (max-width: 360px) {
+  nav button {
+    font-size: 12px;
+    padding: 7px;
+  }
+}
+.requested {
+  position: relative;
+}
+.requested:before {
+  content: "Pick";
+  position: absolute;
+  top: -8px;
+  right: 0;
+  background: #864434;
+  color: white;
+  border-radius: 8px;
+  font: 11px/17px system-ui;
+  padding: 0 5px;
+}
+textarea,
+output input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #dfb59d;
+  border-radius: 12px;
+  font: 16px system-ui;
+  margin-top: 8px;
+  color: inherit;
+}
+.letter {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: white;
+  padding: 20px;
+  border-radius: 18px;
+  font-size: 18px;
+}
+output {
+  color: #924539;
+}
+.received nav {
+  display: none;
+}
+.received #cash {
+  font-size: 19px;
+}
+#gauge {
+  font-size: 14px;
+}
+#gauge button,
+#macro {
+  padding: 6px 10px;
+  font-size: 13px;
+  background: #ffe9cc;
+  box-shadow: none;
+  margin: 0 2px;
+}
+#gauge button[aria-pressed="true"],
+#macro[aria-pressed="true"] {
+  background: #884132;
+  color: #fff;
+}
+#macro {
+  position: absolute;
+  right: 5%;
+  top: 8px;
+  z-index: 2;
+}
+article {
+  position: relative;
+}
+article:has(#macro:not([hidden])) p {
+  margin: 8px 48px 12px;
+  font-size: 14px;
+}
+@media (max-width: 380px) {
+  article:has(#macro:not([hidden])) p {
+    margin-left: 0;
+    margin-right: 54px;
+  }
+}
+section.closeup:before {
+  transform: scale(1.2);
+}
+section.closeup .bag,
+section.closeup .jars {
+  visibility: hidden;
+}
+footer.flavors {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+footer.flavors button {
+  grid-column: span 2;
+  padding: 10px 0;
+}
+footer.flavors button:nth-child(n + 4) {
+  grid-column: span 3;
+  background: #ffe7aa;
+  color: #78412b;
+  box-shadow: 0 3px #deb077;
+}
+@media (max-width: 375px) {
+  #gauge button {
+    padding: 6px;
+    font-size: 12px;
+  }
+}
+#tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 540px;
+  margin: auto;
+  padding: 0 12px;
+  height: 38px;
+  gap: 5px;
+  font-size: 12px;
+}
+#tools a,
+#tools button {
+  font-size: 13px;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  font-weight: bold;
+  padding: 5px 9px;
+  border-radius: 15px;
+  background: #fff9ee;
+  box-shadow: none;
+}
+#tools + main {
+  height: calc(100dvh - 74px);
+  padding-top: 5px;
+  padding-bottom: 6px;
+}
+html[lang="en"] small {
+  display: none;
+}
+html[lang="en"] h1 {
+  font-size: clamp(12px, 4vw, 19px);
+  white-space: normal;
+  max-width: 35vw;
+  line-height: 1.1;
+}
+html[lang="en"] header > div {
+  flex-shrink: 1;
+}
+html[lang="en"] button {
+  font-size: 13px;
+}
+html[lang="en"] #tag {
+  padding: 5px 9px;
+}
+@media (max-width: 365px) {
+  #tools span {
+    font-size: 10px;
+  }
+  html[lang="en"] nav button {
+    padding: 7px 5px;
+  }
+}
+</style>
+  <div id="tools"><a href="/en/">← Home</a><span>Make your own crunchy squishy and squeeze away today’s worries.</span><button id="share">Share</button></div><main>
+    <header>
+      <b id="cash"></b>
+      <div>
+        <small>SWEET SQUISHY STUDIO</small>
+        <h1>SWEET SQUISHY STUDIO</h1>
+      </div>
+      <button id="sound">Sound</button>
+    </header>
+    <div id="tag"></div>
+    <section>
+      <div aria-hidden="true" class="jars">
+        <i style="--c: #ff8092"></i><i style="--c: #76d5be"></i
+        ><i style="--c: #b797e7"></i>
+      </div>
+      <div class="bag" aria-hidden="true"></div>
+      <canvas></canvas>
+    </section>
+    <article>
+      <div id="gauge" hidden>
+        <button id="layers">1 layer ↻</button>
+        Shell <button>Thin</button><button aria-pressed="true">Mid</button
+        ><button>Thick</button>
+      </div>
+      <button id="macro" hidden>Zoom</button>
+      <p>Hold and rub the paw</p>
+      <footer></footer>
+    </article>
+    <nav>
+      <button id="orders">Order </button><button id="shop">Shop</button
+      ><button id="book">Book </button>
+    </nav>
+    <dialog>
+      <button id="close" aria-label="Close">×</button>
+      <h2></h2>
+      <div id="list"></div>
+    </dialog>
+  </main>
+  <script src="/game-links.js"></script><script>
+ const link=document.querySelector('.game-links a');if(link)link.hash=location.hash
+ document.querySelector('#share').onclick=async e=>{const url=location.origin+location.pathname;try{await navigator.clipboard.writeText(url);window.bublaxyEvent?.('share');e.target.textContent='Copied'}catch{prompt('URL',url)}}
+ </script><script src="/metrics.js"></script><script>
+ </script><script type="module" src="./studio.js?v=08"></script>
+</html>

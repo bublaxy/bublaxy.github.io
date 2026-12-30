@@ -156,3 +156,5 @@ article[data-game=forest] p{font-size:12px}
  article[data-game=spark] .info h2{font-size:17px}
  article[data-game=forest] .info h2{font-size:16px}
 }
+article[data-game=squishy] .info p{white-space:normal;line-height:1.4}
+html[lang=en] article[data-game=squishy] .info h2{font-size:clamp(16px,1.5vw,22px);white-space:normal;line-height:1.1}

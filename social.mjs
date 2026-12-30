@@ -2,7 +2,7 @@ import {readFileSync, writeFileSync, existsSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 
-const pages = ['/', '/claw/', '/luna/', '/guide/', '/privacy/', '/terms/']
+const pages = ['/squishy/', '/', '/claw/', '/luna/', '/guide/', '/privacy/', '/terms/']
 const descriptions = {
  '/guide/':['了解云朵玩偶小镇和塔罗小游戏的操作技巧、收藏与存档。','Learn how to play Plushie Town and Moonlit Wishes, collect plushies and keep your progress.'],
  '/terms/':['查看 BUBLAXY 网页小游戏的使用条款与娱乐说明。','Read the terms for playing BUBLAXY browser games.'],
@@ -16,7 +16,7 @@ export function metadata(html,path) {
  const lang=en?'en':'zh',slug=route.split('/')[1]||'home'
  const canonical=html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
  if(!canonical||new URL(canonical).pathname!==path) throw Error('Bad canonical '+path)
- const kind=['claw','luna'].includes(slug)?slug:'home'
+ const kind=['squishy','claw','luna'].includes(slug)?slug:'home'
  const img='/social/'+kind+'-'+lang+'.jpg'
  if(!existsSync('docs'+img))throw Error('Missing '+img)
  const image=new URL(img,canonical).href
@@ -26,6 +26,7 @@ export function metadata(html,path) {
  const desc=plain(html.match(/<meta name="description" content="([^"]+)"/)?.[1]||descriptions[route]?.[+en]||'')
  if(!title||!desc)throw Error('Missing page copy '+path)
  const alt={
+  squishy:['甜心捏捏坊的草莓猫爪','Strawberry paw in Sweet Squishy Studio'],
   home:['云朵泡泡的两只毛绒吉祥物','BUBLAXY plush mascots'],
   claw:['粉色抓娃娃机和七款毛绒公仔','Pink claw machine filled with plushies'],
   luna:['月光下的湖面、塔罗牌和许愿树','A moonlit lake, tarot cards and a wish tree']
@@ -42,7 +43,7 @@ export function metadata(html,path) {
  for(const [key,value] of Object.entries(fields)){
   tags.push('<meta '+(key.startsWith('og:')?'property':'name')+'="'+key+'" content="'+attr(value)+'">')
  }
- if(['claw','luna','home'].includes(slug)&&!html.includes('application/ld+json')){
+ if(['squishy','claw','luna','home'].includes(slug)&&!html.includes('application/ld+json')){
   const schema={'@context':'https://schema.org','@type':slug==='home'?'WebSite':'VideoGame',
    name:slug==='home'?'BUBLAXY':title.split(/[｜|]/)[0].trim(),url:canonical,
    description:desc,image,inLanguage:en?'en':'zh-CN'}
