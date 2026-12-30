@@ -31,10 +31,57 @@ header .panel{padding-inline:4px}
 .bubble main :is(aside,header,footer,#mini),.bubble dialog{display:none}
 .bubble section{width:100vh}
 .bubble #field{position:fixed;width:100vh;height:153.125vh;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+body{background-attachment:fixed;min-height:100dvh;height:auto}
+#modes{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;gap:5px}
+#modes #mini{display:block;margin:0;font:1000 30px/1 system-ui;letter-spacing:-2px;color:#e95c86;text-shadow:0 3px white}
+#modes>div{display:flex;padding:3px;background:#fff9f2db;border-radius:30px;border:1px solid white}
+#modes button{padding:0 16px;font-size:14px}
+#modes>div button{min-height:38px;box-shadow:none;border:0;background:transparent}
+#modes button[aria-pressed=true]{color:white;background:linear-gradient(#fb87a7,#df537d);box-shadow:0 2px 5px #c04c6533}
+#modes #magic[aria-pressed=true]{background:linear-gradient(130deg,#9b70e1,#7254c1)}
+#guide{font-size:19px!important}
+body.magic{background-color:#dbc8fc}
+body.magic .panel{background:#fffaffed}
+body.magic strong{color:#8153ad}
+body:not(.bubble) section{width:min(95vw,540px,max(316px,calc((100dvh - 200px)*.65)))}
+body:not(.bubble) #field{width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 200px);aspect-ratio:640/980;margin:0 auto}
+body.magic section{width:min(96vw,530px,max(360px,calc((100dvh - 274px)*.65)))}
+body.magic #field{max-height:calc(100dvh - 274px)}
+#rack:not([hidden]){display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:6px}
+#rack button{position:relative;display:grid;place-items:center;align-content:center;min-width:0;height:60px;border-radius:17px;padding:2px 0;background:linear-gradient(155deg,#fff,#f0e5ff);font-size:11px;color:#644384;box-shadow:0 3px #c6afe1}
+#rack button:nth-child(n+4){background:linear-gradient(155deg,#fff,#fff0d5);box-shadow:0 3px #efc9ae;color:#844764}
+#rack button[aria-pressed=true]{background:#ffe887;border-color:#ffb653;transform:translateY(-3px)}
+#rack button:disabled{filter:grayscale(.85);opacity:.63;cursor:default}
+#rack canvas{width:32px;height:32px}
+#rack b{position:absolute;right:-3px;top:-5px;font:800 11px/16px system-ui;min-width:18px;border-radius:16px;background:#8554bc;color:white;border:1px solid white}
+#rack button:nth-child(n+4) b{background:#cf597d}
+#menu .rule{display:flex;align-items:center;text-align:left;gap:10px;font-size:14px;line-height:1.42;margin:12px 0}
+.rule canvas{width:38px;flex:none}
+body.magic #hint{font-size:12px;color:#663d82;padding:7px 3px}
+#hint{line-height:1.25}
+#hint[data-alert="true"]{background:#b53463;color:white}
+@media(max-height:740px){aside{display:none}header{margin-bottom:3px}#modes{margin-bottom:4px}footer{margin-top:7px}}
+@media(max-height:545px){body:not(.bubble) section{width:min(96vw,400px)}body:not(.bubble) #field{max-height:none;height:315px}body:not(.bubble){display:flex;justify-content:center}footer{display:flex}}
+@media(max-width:355px){#rack{gap:3px}#rack button{font-size:10px}#modes button{padding:0 10px}}
+.bubble #modes,.bubble #rack{display:none}
+@media(min-width:951px) and (min-height:741px){#modes #mini{visibility:hidden}}
+@media(max-height:545px) and (min-width:540px){
+ body:not(.bubble) main{width:100%;justify-content:center}
+ body:not(.bubble) section{display:grid;grid-template-columns:min(46vw,340px) auto;width:auto;gap:6px 16px;align-items:center;align-content:center}
+ body:not(.bubble) #field{grid-row:1/5;grid-column:2;height:95dvh;max-height:none;width:auto}
+ body:not(.bubble) section>*:not(#field){grid-column:1;margin:0}
+ body:not(.bubble) #rack:not([hidden]){grid-template-columns:repeat(3,1fr);gap:7px}
+ #rack button{height:51px}
+ #rack canvas{width:26px;height:26px}
+ #modes #mini{font-size:21px}
+ #modes button{padding:0 8px}
+ #hint{font-size:11px}
+}
 </style>
 <main><aside><small>BUBLAXY</small><h1>Pop</h1><div id="title">泡泡进化岛</div><img id="hero" src="/pop/cloud.png" alt="云云和朵朵"><p id="how">拖动瞄准，松手落下。同款相碰就升级，越线两秒结束。</p><button id="lang"></button></aside>
-<section><div id="mini">BUBLAXY Pop</div><header><a id="home" aria-label="返回大厅" href="/">⌂</a><div class="panel"><b id="points"></b><strong id="score">0</strong></div><div class="panel"><b id="record"></b><strong id="best">0</strong></div><div class="panel" id="preview"><b id="next"></b><canvas id="peek" width="96" height="96" style="width:48px"></canvas></div><button id="pause" aria-label="暂停">❚❚</button></header>
+<section><nav id="modes"><span id="mini">Pop</span><div><button id="classic"></button><button id="magic"></button></div><button id="guide">?</button></nav><header><a id="home" aria-label="返回大厅" href="/">⌂</a><div class="panel"><b id="points"></b><strong id="score">0</strong></div><div class="panel"><b id="record"></b><strong id="best">0</strong></div><div class="panel" id="preview"><b id="next"></b><canvas id="peek" width="96" height="96" style="width:48px"></canvas></div><button id="pause" aria-label="暂停">❚❚</button></header>
 <canvas id="field" width="1280" height="1960"></canvas>
+<div id="rack" hidden></div>
 <footer><button id="book"></button><div id="hint"></div><button id="sound"></button></footer></section>
 <aside><b id="album"></b><div id="list"></div></aside></main>
 <dialog id="menu"></dialog><script type="module" src="/pop/play.js"></script></html>
