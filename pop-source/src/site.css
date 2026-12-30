@@ -1,9 +1,0 @@
-#home{color:inherit;text-decoration:none;font-size:24px;display:grid;place-items:center}
-header #home,body header button#copy-game{width:44px;height:44px;border-radius:50%;background:#fffc;margin:0;flex:none}
-header{gap:3px}
-header .panel{padding-inline:4px}
-@media(max-width:420px){#peek{width:32px!important}#preview{flex-direction:column}header strong{font-size:16px}#preview b{font-size:10px}header .panel{min-width:0}#pause{padding:0}}
-@media(max-height:540px){section{width:max(300px,55dvh)}#field{width:auto;height:calc(100dvh - 78px);margin:auto}}
-.bubble main :is(aside,header,footer,#mini),.bubble dialog{display:none}
-.bubble section{width:100vh}
-.bubble #field{position:fixed;width:100vh;height:153.125vh;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
