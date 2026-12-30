@@ -7,6 +7,46 @@
   if (game) import('/game-tools.js').then(m=>m.install(game,en)).catch(console.warn)
   const events = new Set('site_view open_luna open_claw favorite_toggle game_ready grab_start grab_win grab_miss draw_start draw_complete wish_saved share'.split(' '))
   const key = 'bublaxy:analytics'
+  // Resolve approved campaign codes only after consent. Keep raw URLs out of GA.
+  const campaignKey = 'bublaxy:campaign:v1'
+  const channels = {
+    source: new Set('reddit x twitter facebook instagram tiktok youtube discord wechat weixin weibo xiaohongshu douyin bilibili zhihu telegram pinterest threads bluesky github producthunt hackernews google bing baidu newsletter email linkedin whatsapp line qr partner'.split(' ')),
+    medium: new Set('social organic paid_social cpc ppc email referral display video affiliate qr share banner link community'.split(' ')),
+    campaign: new Set('launch beta release spring summer autumn fall winter festival share homepage claw luna bublaxy cloud_claw seasonal'.split(' '))
+  }
+  function approved(name, value) {
+    if (typeof value !== 'string') return
+    const code = value.toLowerCase()
+    if (channels[name].has(code)) return code
+    if (name==='campaign' && /^(?:(?:claw|luna|bublaxy)[_-])?(?:launch|release|spring|summer|fall|autumn|winter|festival|share|v[0-9]{1,2})(?:[_-](?:20[0-9]{2}|v?[0-9]{1,2}))?$/.test(code)) return code
+  }
+  function forgetCampaign() {
+    try { sessionStorage.removeItem(campaignKey) } catch {}
+  }
+  function campaignFields() {
+    const now = Date.now()
+    const ref = document.referrer && new URL(document.referrer)
+    const internal = ref && ref.origin===location.origin
+    const reload = performance.getEntriesByType('navigation')[0]?.type==='reload'
+    let saved
+    try { saved = JSON.parse(sessionStorage.getItem(campaignKey)) } catch {}
+    const recent = saved && saved.until>now && saved.until<=now+1800000
+    function extract(search) {
+      const params = new URLSearchParams(search)
+      return Object.fromEntries(Object.keys(channels).map(name=>{
+        const values=params.getAll('utm_'+name)
+        return [name,values.length===1 ? approved(name,values[0]) : undefined]
+      }))
+    }
+    // A same-site transition must not replace the original acquisition channel.
+    // The referrer can recover an unrecorded landing when consent was delayed.
+    const codes = (internal||reload)&&recent ? saved : extract(internal ? ref.search : location.search)
+    const source = approved('source',codes.source)
+    if (!source) { forgetCampaign(); return {} }
+    const medium=approved('medium',codes.medium), campaign=approved('campaign',codes.campaign)
+    try { sessionStorage.setItem(campaignKey,JSON.stringify({source,medium,campaign,until:now+1800000})) } catch {}
+    return {campaign_source:source,...(medium&&{campaign_medium:medium}),...(campaign&&{campaign_name:campaign})}
+  }
   let active = false
   function enable() {
     if (active) return
@@ -15,7 +55,7 @@
     window.dataLayer ||= []
     window.gtag = function(){ window.dataLayer.push(arguments) }
     window.gtag('js', new Date())
-    window.gtag('config', id, {send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:document.referrer.split(/[?#]/)[0]})
+    window.gtag('config', id, {...campaignFields(),send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:document.referrer.split(/[?#]/)[0]})
     const script = document.createElement('script')
     script.src = 'https://www.googletagmanager.com/gtag/js?id='+id
     document.head.append(script)
@@ -34,6 +74,14 @@
     let choice
     try { choice=localStorage.getItem(key) } catch {}
     if (choice==='yes') enable()
+    else forgetCampaign()
+    window.addEventListener('storage',e=>{
+      if ((e.key===key && e.newValue!=='yes') || e.key===null) {
+        active=false
+        window['ga-disable-'+id]=true
+        forgetCampaign()
+      }
+    })
     document.addEventListener('DOMContentLoaded',()=>{
       const settings=document.querySelector('#analytics')
       if (choice && !settings) return
@@ -52,7 +100,7 @@
           try{localStorage.setItem(key,value)}catch{}
           box.remove()
           if(value==='yes'&&!active){enable();window.bublaxyEvent('site_view')}
-          if(value==='no'){active=false;window['ga-disable-'+id]=true}
+          if(value==='no'){forgetCampaign();active=false;window['ga-disable-'+id]=true}
         }
         box.append(button)
       }
