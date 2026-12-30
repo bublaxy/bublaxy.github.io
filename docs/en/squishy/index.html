@@ -4,7 +4,7 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   />
-  <link rel="icon" href="data:," /><link rel="modulepreload" href="./studio.js?v=09"><script src="/language.js"></script><link rel="canonical" href="https://bublaxy.github.io/en/squishy/"><link rel="alternate" hreflang="zh-CN" href="https://bublaxy.github.io/squishy/"><link rel="alternate" hreflang="en" href="https://bublaxy.github.io/en/squishy/"><link rel="stylesheet" href="/game-links.css"><!-- social:start -->
+  <link rel="icon" href="data:," /><link rel="modulepreload" href="./studio.js?v=10"><script src="/language.js"></script><link rel="canonical" href="https://bublaxy.github.io/en/squishy/"><link rel="alternate" hreflang="zh-CN" href="https://bublaxy.github.io/squishy/"><link rel="alternate" hreflang="en" href="https://bublaxy.github.io/en/squishy/"><link rel="stylesheet" href="/game-links.css"><!-- social:start -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BUBLAXY">
 <meta property="og:locale" content="en_US">
@@ -749,6 +749,142 @@ article:has(#macro:not([hidden])) p {
     font-size: 13px;
   }
 }
+[data-theme="1"] {
+  --wall: #c0f0df;
+  --trim: #287567;
+  --fabric: #bde5ca;
+  --cloth: #3b998646;
+}
+[data-theme="2"] {
+  --wall: #706093;
+  --trim: #58457c;
+  --fabric: #d6c9ff;
+  --cloth: #9262ce40;
+}
+[data-theme="3"] {
+  --wall: #ffd060;
+  --trim: #99571c;
+  --fabric: #ffde85;
+  --cloth: #d7832244;
+}
+body[data-theme]:not([data-theme="0"]) {
+  background-color: var(--wall);
+  background-blend-mode: soft-light, soft-light;
+}
+body[data-theme="2"] {
+  background-image:
+    radial-gradient(circle, #fff9cb 1px, transparent 2px),
+    radial-gradient(circle, #ffedb780 2px, transparent 3px),
+    linear-gradient(#453a70, #ad97dc);
+  background-size:
+    43px 43px,
+    99px 99px,
+    cover;
+  background-position:
+    0 0,
+    7px 27px,
+    0 0;
+}
+[data-theme] #tag,
+[data-theme] #orders {
+  background: var(--trim, #804331);
+}
+[data-theme] section:before {
+  outline-color: var(--trim, #eaa092);
+}
+[data-theme] section:after,
+.swatch div {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--cloth, #e9696740) 0 15px,
+      transparent 15px 30px
+    ),
+    repeating-linear-gradient(#fff2e2 0 15px, var(--fabric, #ffc9b8) 15px 30px);
+}
+#business {
+  background: #ffe19c;
+}
+nav button,
+html[lang="en"] nav button {
+  font-size: clamp(11px, 3.35vw, 14px);
+  padding: 9px 1.4vw;
+  white-space: nowrap;
+}
+nav {
+  gap: 4px;
+}
+@media (min-width: 500px) {
+  nav button,
+  html[lang="en"] nav button {
+    padding: 9px;
+  }
+}
+.ticket {
+  border: 2px dashed #e8cdad;
+  line-height: 1.9;
+}
+.ticket.current {
+  border-color: #d85763;
+  background: #fff0e9;
+}
+.ticket small {
+  float: right;
+  font: bold 15px system-ui;
+  letter-spacing: 0;
+}
+.ticket span {
+  border-bottom: 1px dashed #dbbdac;
+  margin: 4px 0 9px;
+  padding-bottom: 6px;
+}
+.ticket button,
+.tabs [aria-pressed="true"],
+#upgrade {
+  background: #b63c53;
+  color: white;
+}
+.ledger {
+  background: linear-gradient(120deg, #864134, #ac503c);
+  color: #fff8dc;
+  padding: 13px;
+  border-radius: 16px;
+}
+progress {
+  accent-color: #cc5063;
+  width: 35%;
+  vertical-align: middle;
+}
+.swatches,
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.swatch {
+  background: white;
+  padding: 5px 5px 10px;
+  border-radius: 16px;
+  font-weight: 700;
+}
+.swatch div {
+  border-radius: 12px;
+  font-size: 30px;
+}
+.swatch button,
+.tabs button {
+  display: block;
+  margin: auto;
+  padding: 7px 10px;
+  font-size: 13px;
+  background: #ffe1b0;
+}
+.tabs button {
+  width: 100%;
+}
+.tabs button[aria-pressed="true"] {
+  background: #b63c53;
+}
 </style>
   <div id="tools"><a href="/en/">← Home</a><span>Make your own crunchy squishy and squeeze away today’s worries.</span><button id="share">Share</button></div><main>
     <header>
@@ -824,8 +960,8 @@ article:has(#macro:not([hidden])) p {
       <footer></footer>
     </article>
     <nav>
-      <button id="orders">Order </button><button id="shop">Shop</button
-      ><button id="book">Book </button>
+      <button id="orders">Order </button><button id="business">Studio</button
+      ><button id="shop">Shop</button><button id="book">Book </button>
       <button id="cabinet">Shelf</button>
     </nav>
     <dialog>
@@ -838,5 +974,5 @@ article:has(#macro:not([hidden])) p {
  const link=document.querySelector('.game-links a');if(link)link.hash=location.hash
  document.querySelector('#share').onclick=async e=>{const url=location.origin+location.pathname;try{await navigator.clipboard.writeText(url);window.bublaxyEvent?.('share');e.target.textContent='Copied'}catch{prompt('URL',url)}}
  </script><script src="/metrics.js"></script><script>
- </script><script type="module" src="./studio.js?v=09"></script>
+ </script><script type="module" src="./studio.js?v=10"></script>
 </html>
