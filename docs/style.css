@@ -67,7 +67,7 @@ footer .links{display:flex;gap:clamp(8px,1.3vw,20px);align-items:center;font-siz
 @media(max-width:420px){footer .links{gap:7px}#motion{font-size:11px;padding:6px}}
 /* Keep animation and navigation outside the scrolling game grid. */
 #library{
- inset: max(82px,12%) 3% max(62px,9%) 20%;
+ inset: max(82px,10%) 3% max(62px,8%) 20%;
  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
  align-content:safe center;align-items:stretch;gap:18px 12px;
  overflow:auto;pointer-events:auto;scrollbar-width:thin;padding:12px 0;
@@ -115,7 +115,7 @@ article p{font-size:13px;margin:0 auto 6px;line-height:1.35;min-height:2.7em;dis
  .host{display:none}
 }
 @media(max-width:740px){
- #library{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 6px;top:76px;bottom:60px}
+ #library{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 6px;padding-inline:3px;top:76px;bottom:60px}
  .host,article small{display:none}
  .game-group{--slot:min(78cqw,15svh,146px)}
  article .info h2{font-size:18px}
@@ -141,3 +141,18 @@ body > .orb{background:radial-gradient(circle at 32% 23%,white,#ffb9cb 17%,#e885
 
 @media(min-width:1550px) and (max-height:950px){#library{top:10%;bottom:8%}.game-group{--slot:clamp(128px,37svh - 183px,185px)}}
 @media(min-width:741px){#library{padding-block:clamp(14px,10svh - 51px,42px)}}
+
+/* Keep action targets consistent even on the smallest game. */
+article:is([data-game=luna],[data-game=pop]) .info h2{font-size:clamp(23px,2.05vw,33px)}
+article[data-game=dream] .info h2{font-size:clamp(19px,1.65vw,27px)}
+article[data-game=spark] .info h2{font-size:clamp(18px,1.5vw,24px)}
+article[data-game=forest] .info h2{font-size:clamp(17px,1.35vw,21px)}
+article[data-game=forest] small{font-size:10px;letter-spacing:3px}
+article[data-game=forest] p{font-size:12px}
+@media(max-width:740px){
+ article:is([data-game=luna],[data-game=pop]) .info h2{font-size:20px}
+ article[data-game=claw] .info h2{font-size:19px}
+ article[data-game=dream] .info h2{font-size:18px}
+ article[data-game=spark] .info h2{font-size:17px}
+ article[data-game=forest] .info h2{font-size:16px}
+}

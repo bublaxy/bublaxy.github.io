@@ -2,15 +2,15 @@ const games=Array.from(document.querySelectorAll("#library article"),card=>({
  card,id:card.querySelector(".start").getAttribute("href").replace(/^\/en\//,"/"),title:card.querySelector("h2").textContent,path:card.querySelector(".start").getAttribute("href")
 }))
 // Sample once so filtering keeps each game's size and flight path.
-const sizes=[]
+// Stable prominence by game, independent of filtering and card order.
+const sizes={luna:1.1,pop:1.1,claw:.96,dream:.84,spark:.70,forest:.53}
 const stagger=Math.random()<.5?1:-1
 const lean=Array.from({length:3},()=>Math.random()<.5?-1:1)
-for(const [index,{card}] of games.entries()){
+for(const [index,{card,id}] of games.entries()){
  const set=(name,value)=>card.style.setProperty("--"+name,value)
- // Draw without replacement so each trio has a clear size contrast.
- if(!sizes.length)sizes.push(.59,.77,.95)
- const [size]=sizes.splice(Math.floor(Math.random()*sizes.length),1)
- set("factor",size+Math.random()*.05)
+ const game=id.split("/")[1]
+ set("factor",sizes[game] ?? .76)
+ card.dataset.game=game
  set("period",12+Math.random()*10+"s")
  set("phase",-Math.random()*22+"s")
  set("direction",Math.random()<.5?"normal":"reverse")
