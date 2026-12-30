@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-body{margin:0;height:100svh;min-height:620px;position:relative;isolation:isolate;overflow-x:hidden;background:#fce4d8;color:#39232b;font:16px system-ui,sans-serif}
+body{margin:0;height:100svh;min-height:0;position:relative;isolation:isolate;overflow-x:hidden;background:#fce4d8;color:#39232b;font:16px system-ui,sans-serif}
 .clouds,canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
 .clouds{z-index:-1}
 .clouds:before{content:"";position:absolute;inset:-2%;background:url(dawn.webp) center bottom/cover;animation:drift 22s ease-in-out infinite alternate}
@@ -19,13 +19,13 @@ nav [aria-pressed=true]{border-radius:36px;background:linear-gradient(#fff,#fff2
 main{position:absolute;inset:4% 0 10% 11%;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:3}
 article{display:flex;flex-direction:column-reverse;align-items:center;gap:16px;text-align:center}
 .planet,.actions>*,.start{pointer-events:auto}
-.planet{position:relative;width:min(62svh,45vw, max(360px, 86svh - 210px));aspect-ratio:1;border-radius:50%;animation:float 4s ease-in-out infinite alternate;transition:scale .4s;box-shadow:0 18px 50px #80525144,0 0 0 2px #fff9,0 0 20px 6px #fff5}
+.planet{position:relative;width:min(62svh,45vw, max(360px, 86svh - 210px));aspect-ratio:1;border-radius:50%;transition:scale .4s;box-shadow:0 18px 50px #80525144,0 0 0 2px #fff9,0 0 20px 6px #fff5}
 .planet:hover{scale:1.04}
 .orb,.orb:after{position:absolute;inset:0;border-radius:50%;overflow:hidden}
 .orb{background:#213a51}
-iframe{position:absolute;top:0;left:-27%;width:154%;height:100%;pointer-events:none;border:none}
+
 .orb:after{content:"";box-shadow:inset 0 0 4px 3px #fff,inset 0 0 12px 7px #ffcbea,inset 12px 16px 38px #a5faff99,inset -15px -22px 44px #ffacdcb0;background:radial-gradient(ellipse 14% 2% at 50% 6%,#fff 10%,transparent),radial-gradient(ellipse 12% 2% at 50% 96%,#fffd,transparent);transform:rotate(-35deg)}
-@keyframes float{from{translate:0 -5px}to{translate:0 6px}}
+
 small{font-weight:700;letter-spacing:9px;color:#603331}
 small:before,small:after{content:"✦";color:#bb7620;margin:0 12px}
 article .info h2{font:700 clamp(38px,6.6vh,72px)/1.16 "Songti SC",serif;letter-spacing:.13em;text-indent:.13em;margin:5px 0 14px;color:#482619;text-shadow:0 1px 10px #fff}
@@ -50,7 +50,7 @@ footer button:before{content:"Ⅱ  "}
 output{position:absolute;bottom:9%;left:50%;translate:-50%;z-index:5;background:#432736;color:white;border-radius:22px;padding:10px 20px}
 output:empty{display:none}
 .paused *,.paused *:before{animation-play-state:paused!important}
-body.enter .launch .planet{animation:none;scale:5;opacity:0;transition:scale .65s ease-in,opacity .65s ease-in}
+body.enter .launch .planet{animation-play-state:paused;scale:5;opacity:0;transition:scale .24s ease-in,opacity .24s ease-in}
 @media(max-width:850px){
 .logo span,footer span{display:none}.logo{font-size:clamp(16px,5vw,21px)}button{font-size:13px;padding:9px}nav{padding:2px}
 header{top:2%}footer{justify-content:end}
@@ -59,75 +59,74 @@ main{inset:11% 0 21% 0}.planet{width:min(76vw,43svh)}
 .actions{gap:10px}.actions>*{height:46px;width:46px}.start{width:162px;font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.host i{display:none}}
-main:has(article+article){left:22%;gap:4vw}
-article:not(:only-child) .planet{width:min(32vw,49svh)}
-article:not(:only-child) .info h2{font-size:clamp(28px,3.1vw,47px)}
-article:not(:only-child) .actions{gap:10px}
-article:not(:only-child) .start{width:150px}
-.launch{z-index:5}
-@media(max-width:950px){
-main:has(article+article){left:0;gap:3vw;top:12%;bottom:23%}
-article:not(:only-child) .planet{width:42vw}
-article:not(:only-child) .actions{gap:6px}
-article:not(:only-child) .start{width:120px;font-size:14px}
-article:not(:only-child) .actions button{width:44px;height:44px}
-}
-@media(max-width:610px){
-main:has(article+article){justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;pointer-events:auto}
-article:not(:only-child){flex:0 0 86vw;scroll-snap-align:center}
-article:not(:only-child) .planet{width:min(69vw,39svh)}
-article:not(:only-child) .start{width:150px}
-}
-
 footer .links{display:flex;gap:clamp(8px,1.3vw,20px);align-items:center;font-size:clamp(12px,1vw,15px)}
 .links a{color:#542c28;text-decoration:none;padding:8px 0}
 .links a:hover{text-decoration:underline}
-html:lang(en) article .info h2{letter-spacing:0;text-indent:0;font-size:clamp(26px,4.6vw,54px)}
+
 @media(max-width:1000px){footer span{display:none}footer{justify-content:space-between}}
 @media(max-width:420px){footer .links{gap:7px}#motion{font-size:11px;padding:6px}}
-
-/* Keep three cards reachable on smaller laptops and touch screens. */
-@media(min-width:611px){
- #library:has(article:nth-child(3)){left:17%;gap:1.4vw;overflow-x:auto;pointer-events:auto;justify-content:safe center}
- #library:has(article:nth-child(3)) article{flex:0 0 max(238px,25vw)}
- #library:has(article:nth-child(3)) .planet{width:min(23vw,43svh)}
- #library:has(article:nth-child(3)) .info h2{font-size:clamp(26px,2.6vw,44px)}
- #library:has(article:nth-child(3)) .actions{gap:6px;justify-content:center}
- #library:has(article:nth-child(3)) .actions button{width:44px;height:44px}
- #library:has(article:nth-child(3)) .start{width:134px}
+/* Keep animation and navigation outside the scrolling game grid. */
+#library{
+ inset: max(82px,12%) 3% max(62px,9%) 20%;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ align-content:safe center;align-items:stretch;gap:18px 12px;
+ overflow:auto;pointer-events:auto;scrollbar-width:thin;padding:12px 0;
 }
-@media(min-width:611px) and (max-width:950px){#library:has(article:nth-child(3)){left:0}}
-
-/* Six games, one horizontally scrollable shelf, with keyboard and mouse paging. */
-#library:has(article:nth-child(3)){scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#95604c77 transparent}
-#library article{scroll-snap-align:start}
-#library article p{max-width:26em;text-wrap:balance}
-#library:has(article:nth-child(3)) article .info{width:100%}
-#library:has(article:nth-child(3)) article p{height:3em;margin-inline:auto}
-#library:has(article:nth-child(3)) article h2{letter-spacing:0;text-indent:0}
-.shelf-nav{position:fixed;right:3%;bottom:11%;z-index:5;display:flex;gap:8px}
-.shelf-nav button{width:44px;height:44px;border-radius:50%;background:#fffc;font-size:23px;box-shadow:0 3px 12px #62412526;padding:0}
-.shelf-nav button:disabled{opacity:.4;cursor:default}
-.shelf-nav[hidden]{display:none}
-@media(max-width:610px){
- #library article{scroll-snap-align:center}
- #library:has(article:nth-child(3)){padding-inline:7vw;box-sizing:border-box}
- .shelf-nav{inset:32% 1.5% auto;justify-content:space-between;pointer-events:none}
- .shelf-nav button{pointer-events:auto;width:36px;height:36px}
+.host{width:min(18vw,38vh);bottom:12%;left:1%}
+article{container-type:inline-size;gap:8px;justify-content:flex-start;min-width:0}
+.planet{
+ --slot:min(85cqw,clamp(120px,39svh - 174px,210px));
+ --diameter:calc(var(--slot) * var(--factor));
+ --dx:calc((48cqw - var(--diameter) / 2) * var(--range));
+ --dy:calc((var(--slot) - var(--diameter)) / 2 + 4px);
+ width:var(--diameter);flex:none;margin-block:calc((var(--slot) - var(--diameter)) / 2);
+ animation:float var(--period) ease-in-out var(--phase) infinite var(--direction);
 }
-@media(min-width:611px){
- #library:has(article:nth-child(3)) article{flex-basis:max(252px,25.8vw)}
- #library:has(article:nth-child(3)) .info h2{font-size:clamp(24px,2.45vw,42px)}
+@keyframes float{
+ 0%,100%{translate:calc(-1 * var(--dx)) 0}
+ 25%{translate:calc(-.24 * var(--dx)) calc(-1 * var(--dy))}
+ 50%{translate:var(--dx) 0}
+ 75%{translate:calc(.32 * var(--dx)) var(--dy)}
 }
-@media(max-height:650px){
- #library:has(article:nth-child(3)) .planet{width:min(30svh,45vw)}
- #library article{gap:6px}
- #library:has(article:nth-child(3)) article p{display:none}
- #library:has(article:nth-child(3)) article h2{font-size:22px;margin:0 0 5px}
+.planet:is(:hover,:focus-visible,:active){animation-play-state:paused}
+.orb img{width:100%;height:100%;object-fit:cover}
+.orb:after{box-shadow:inset 0 0 4px 2px white,inset 6px 7px 16px #a5faff88,inset -7px -10px 18px #ffacdc99}
+.info{width:100%;max-width:320px}
+small{font-size:11px;letter-spacing:4px}
+article .info h2{font-size:clamp(20px,1.8vw,29px);margin:3px 0 5px;letter-spacing:.05em}
+html:lang(en) .info h2{letter-spacing:0}
+article p{font-size:13px;margin:0 auto 6px;line-height:1.35;min-height:2.7em;display:grid;place-items:center;text-wrap:balance}
+.actions{justify-content:center;gap:6px}
+.actions>*{width:40px;height:40px;min-height:40px}
+.actions .start{width:116px;font-size:14px;letter-spacing:0}
+.launch{z-index:5}
+#library article:only-child{grid-column:1/-1}
+@media(min-width:1550px){#library:has(article:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px){
+ #library{left:2%;right:2%;bottom:76px}
+ .host{display:none}
 }
-#library article small{letter-spacing:5px;white-space:nowrap}
-#library article[data-game="dream"] .orb{background:var(--sky) 75% center/cover}
-#library article[data-game="life-reboot"] .orb{background:url(/life-reboot/valley.svg) center/cover}
-#library article:is([data-game="dream"],[data-game="life-reboot"]) iframe{display:none}
-@media(min-width:801px){body:has(#library article:nth-child(3)) .host{width:min(18vw,30vh);left:0;bottom:6%}}
-@media(max-width:950px){body:has(#library article:nth-child(3)) .host{width:min(20vw,16vh);bottom:1%}}
+@media(max-width:740px){
+ #library{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 6px;top:76px;bottom:60px}
+ .host,article small{display:none}
+ .planet{--slot:min(78cqw,15svh,146px)}
+ article .info h2{font-size:18px}
+ article p{font-size:12px;min-height:4.05em}
+ .actions{gap:4px}
+ .actions>*{width:36px;height:36px;min-height:36px}
+ .actions .start{width:min(22vw,98px);font-size:12px}
+ .actions svg{width:18px}
+}
+@media(max-width:365px){.actions .start{width:63px;font-size:11px}.logo img{max-width:30vw}}
+@media(max-height:500px){header{top:0}footer{bottom:0}#library{top:58px;bottom:45px}}
+.host{z-index:3}
+.planet:hover{transform:none;scale:1}
+@media(max-width:1000px){
+ .host{display:block;width:47px;left:2%;top:5px;bottom:auto}
+ header{left:16%;width:82%;top:10px}
+ .logo img{max-width:28vw}
+ .logo span{display:none}
+}
+@media(max-width:395px){nav button{padding:7px;font-size:12px}.logo img{max-width:24vw}}
+body > .orb{cursor:pointer;touch-action:pan-y}
+@media(max-width:365px){.actions .start{white-space:nowrap;font-size:10px;width:66px}}
