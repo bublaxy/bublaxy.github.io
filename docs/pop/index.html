@@ -1,16 +1,16 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><script src="/language.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BUBLAXY Pop 泡泡梦幻家园｜在线玩云朵泡泡合成游戏</title>
-<meta name="description" content="合成泡泡，布置四座岛屿的家园，喂养并进化稀有伙伴。玩每日挑战、限时、闯关等六种模式，完成任务、点亮徽章，分享你的成绩卡。">
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><script src="/language.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BUBLAXY Pop 泡泡奇幻世界｜在线玩云朵泡泡合成游戏</title>
+<meta name="description" content="拖动投放同款泡泡，探索八章一百关，挑战五位首领。参加每周挑战，培养伙伴，装饰四座岛屿，分享成绩卡。">
 <link rel="canonical" href="https://bublaxy.github.io/pop/">
 <link rel="alternate" hreflang="zh-CN" href="https://bublaxy.github.io/pop/">
 <link rel="alternate" hreflang="en" href="https://bublaxy.github.io/en/pop/">
-<meta property="og:title" content="BUBLAXY Pop 泡泡梦幻家园｜在线玩云朵泡泡合成游戏">
-<meta property="og:description" content="合成泡泡，布置四座岛屿的家园，喂养并进化稀有伙伴。玩每日挑战、限时、闯关等六种模式，完成任务、点亮徽章，分享你的成绩卡。">
+<meta property="og:title" content="BUBLAXY Pop 泡泡奇幻世界｜在线玩云朵泡泡合成游戏">
+<meta property="og:description" content="拖动投放同款泡泡，探索八章一百关，挑战五位首领。参加每周挑战，培养伙伴，装饰四座岛屿，分享成绩卡。">
 <meta property="og:url" content="https://bublaxy.github.io/pop/">
 <meta property="og:image" content="https://bublaxy.github.io/social/pop-zh.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://bublaxy.github.io/social/pop-zh.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"BUBLAXY Pop","url":"https://bublaxy.github.io/pop/","description":"合成泡泡，布置四座岛屿的家园，喂养并进化稀有伙伴。玩每日挑战、限时、闯关等六种模式，完成任务、点亮徽章，分享你的成绩卡。","image":"https://bublaxy.github.io/social/pop-zh.jpg","inLanguage":"zh-CN","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"BUBLAXY Pop","url":"https://bublaxy.github.io/pop/","description":"拖动投放同款泡泡，探索八章一百关，挑战五位首领。参加每周挑战，培养伙伴，装饰四座岛屿，分享成绩卡。","image":"https://bublaxy.github.io/social/pop-zh.jpg","inLanguage":"zh-CN","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
 <script src="/metrics.js"></script><link rel="stylesheet" href="/game-links.css"><script defer src="/game-links.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#643d55;background:linear-gradient(#fff2ed55,#fff1df3d),url(/pop/sky.webp) center/cover;height:100dvh;display:grid;place-items:center;font:bold 15px system-ui,'PingFang SC',sans-serif;user-select:none}
@@ -196,12 +196,65 @@ body[data-island="3"] #tabs{background:#fffafff0}
 .petInfo progress{width:24px;flex:1;accent-color:var(--isle)}
 #menu.journey .care button:first-child,#menu.journey .choosePal{color:white;background:var(--isle)}
 #menu.journey .care button:first-child:disabled{color:#765d75;background:#eee7ef}
+#worldBtn{color:#774eab;background:#faf2ff;padding:0 7px}
+footer #travel,footer #book,footer #sound{padding-inline:5px}
+footer #hint{min-width:0;overflow-wrap:anywhere}
+#menu.portal{background:linear-gradient(170deg,#fff9ef 8%,#fff2f8 58%,#ecebff);padding:16px;width:min(96vw,440px)}
+#menu.portal .travelHead{margin:0 2px 10px}
+#menu.portal .travelHead strong{color:#6244a0;background:#e7deff}
+#menu.portal .banner{display:block;width:100%;border-radius:24px;background:#a8d5ff}
+#menu.portal .ribbon{font-size:11px;letter-spacing:1px;color:#995d85;margin:9px 0 4px}
+#menu.portal button{display:block;width:100%;margin:6px 0;min-width:0;padding:5px}
+#menu.portal .primary,#menu.portal .next,#menu.portal [aria-pressed=true]{background:linear-gradient(115deg,#f9799d,#ce4781);color:white;box-shadow:0 4px #b33e702d;font-size:16px}
+#menu.portal .primary{min-height:49px;border-radius:28px}
+.worldGrid,.route,.chapterNav,.shopGrid,.stats,.weekStrip{display:grid;gap:7px;margin:11px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+#menu.portal :is(.worldGrid,.shopGrid,.chapterNav,.route) button{margin:0}
+#menu.portal .worldGrid button,#menu.portal .chief{display:grid;grid-template-columns:38% 1fr;align-items:center;justify-items:start;text-align:left;line-height:1.2;font-size:14px;min-height:66px;gap:1px;padding:6px;background:linear-gradient(120deg,#ffebdf,#fff)}
+#menu.portal .worldGrid button:nth-child(even){background:linear-gradient(120deg,#ebe2ff,#fff)}
+#menu.portal .chief{grid-template-columns:25% 1fr}
+.portal :is(.worldGrid,.chief) canvas{grid-row:1/3;width:94%;max-width:65px}
+.portal small{display:block;letter-spacing:0;font-size:11px;font-weight:600}
+#menu.portal .care button{margin:1px 0}
+#menu.portal button:disabled{opacity:.6;filter:grayscale(.9);box-shadow:none}
+.portal .route,.chapterNav{grid-template-columns:repeat(4,1fr);gap:5px}
+.portal .route button{font-size:15px}
+#menu.portal .next small{color:white}
+.portal h3{margin:12px auto 3px}
+.portal .weekStrip{grid-template-columns:repeat(7,1fr);gap:3px}
+.portal :is(.weekStrip,.chapterNav) span,.stats div{background:white;border-radius:12px;padding:9px 0;color:#926b8c;font-size:13px}
+.portal span.collected{color:#875200;background:#ffe197}
+.stats{grid-template-columns:repeat(3,1fr)}
+.stats b{display:block;font-size:16px;color:#7744ac}
+#menu.portal .trinket{padding:14px 0}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-24px;animation:scatter 1.5s ease-in forwards}
+@keyframes scatter{to{top:103%;transform:rotate(420deg)}}
+@media(max-width:370px){#menu.portal{padding:11px}#menu.portal .worldGrid button{font-size:12px}footer,body.magic #hint{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){.worldGrid canvas{animation:floatPal 3s infinite ease-in-out alternate}.worldGrid button:nth-child(even) canvas{animation-delay:-2s}}
+@keyframes floatPal{to{transform:translateY(-4px) rotate(5deg)}}
+#menu.portal .travelHead .exit{flex:0 0 44px;margin:0 3px 0 0}
+.portal .travelHead strong{white-space:nowrap;font-size:14px}
+#menu.portal:focus{outline:none}
+.portal .travelHead h2{font-size:clamp(17px,5.2vw,22px)}
+#menu.portal .care button{color:#693563;background:white}
+.portal .chapterNav+.banner{height:clamp(90px,18dvh,150px);object-fit:cover}
+.portal .worldGrid button.open-garden canvas{border-radius:50%}
+.portal .visitor{color:#824abe!important}
+.portal.quiet canvas{animation:none}
+#menu.portal .open-career small,#menu.portal .worldGrid small{font-size:11px}
+@media(max-width:380px){#menu.portal .chief{font-size:13px}#menu.portal .chief small{font-size:10px}}
+/* The world screen leaves the site consent and share controls accessible. */
+body:has(#menu.portal[open]:not(:modal)) main{visibility:hidden;position:fixed;inset:0;pointer-events:none}
+body:has(#menu.portal[open]:not(:modal)) header :is(#home,#copy-game){visibility:visible;position:fixed;top:6px;left:12px;pointer-events:auto}
+body:has(#menu.portal[open]:not(:modal)) header #copy-game{left:auto;right:12px}
+#menu.portal[open]:not(:modal){position:fixed;inset:0;margin:auto;max-height:94dvh}
+body[data-links-game] #menu.portal[open]:not(:modal){inset:50px 0 0;max-height:calc(100dvh - 60px)}
 </style>
-<canvas id="vista" aria-hidden="true"></canvas><main><aside><small>BUBLAXY</small><h1>Pop</h1><div id="title">泡泡梦幻家园</div><button id="visit"><canvas id="isleCover" width="360" height="190"></canvas><span id="where"></span></button><img id="hero" src="/pop/cloud.png" alt="云云和朵朵"><p id="how">拖动瞄准，松手落下。同款相碰就升级，越线两秒结束。</p><button id="postcard"></button><button id="lang"></button></aside>
+<canvas id="vista" aria-hidden="true"></canvas><main><aside><small>BUBLAXY</small><h1>Pop</h1><div id="title">泡泡奇幻世界</div><button id="visit"><canvas id="isleCover" width="360" height="190"></canvas><span id="where"></span></button><img id="hero" src="/pop/cloud.png" alt="云云和朵朵"><p id="how">拖动瞄准，松手落下。同款相碰就升级，越线两秒结束。</p><button id="postcard"></button><button id="lang"></button></aside>
 <section><nav id="modes"><span id="mini">Pop</span><div id="tabs"></div><button id="guide">?</button></nav><header><a id="home" aria-label="返回大厅" href="/">⌂</a><div class="panel"><b id="points"></b><strong id="score">0</strong></div><div class="panel"><b id="record"></b><strong id="best">0</strong></div><div class="panel" id="preview"><b id="next"></b><canvas id="peek" width="96" height="96" style="width:48px"></canvas></div><button id="pause" aria-label="暂停">❚❚</button></header>
 <button id="goal" hidden><span id="caption"></span><canvas id="target" width="80" height="80" hidden></canvas><span id="remain"></span><i id="progress"></i></button>
 <canvas id="field" width="1280" height="1960"></canvas>
 <div id="rack" hidden></div>
-<footer><button id="travel"><span id="travelText"></span> <b>★ <span id="starCount"></span></b></button><button id="book"></button><div id="hint"></div><button id="sound"></button></footer></section>
+<footer><button id="travel"><span id="travelText"></span> <b>★ <span id="starCount"></span></b></button><button id="worldBtn"></button><button id="book"></button><div id="hint"></div><button id="sound"></button></footer></section>
 <aside><b id="album"></b><div id="list"></div></aside></main>
-<dialog id="menu"></dialog><script type="module" src="/pop/play.js?v=2.5.0"></script></html>
+<dialog id="menu"></dialog><script type="module" src="/pop/play.js?v=3.0.0"></script></html>
