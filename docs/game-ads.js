@@ -59,6 +59,11 @@ export function startTest(game,en){
   let ready=false,playing=false,locked=false
   const buttons=[]
   const update=()=>buttons.forEach(b=>b.disabled=!ready||playing||locked)
+  if(game==='life-reboot'){
+    const sync=()=>{playing=document.body.hasAttribute('data-life-playing');panel.hidden=playing;update()}
+    addEventListener('life:screen',sync)
+    sync()
+  }
   const ads=createAds(o=>queue.push(o),state=>{
     document.body.toggleAttribute('data-ad-paused',state==='pause')
     window.dispatchEvent(new CustomEvent('bublaxy:ad',{detail:state}))
@@ -84,7 +89,7 @@ export function startTest(game,en){
       locked=false
       if(result==='rewarded'){
         const theme=document.createElement('style')
-        theme.textContent='body canvas{filter:hue-rotate(55deg) saturate(1.25)}'
+        theme.textContent=game==='life-reboot'?'body{background:#dce7fa}.art,.strip{filter:hue-rotate(80deg)}':'body canvas{filter:hue-rotate(55deg) saturate(1.25)}'
         document.head.append(theme)
         button.remove()
         status.textContent=en?'Test · Aurora unlocked':'测试 · 已解锁极光色'
