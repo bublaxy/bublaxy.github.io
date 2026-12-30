@@ -4,7 +4,7 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   />
-  <link rel="icon" href="data:," /><link rel="modulepreload" href="./studio.js?v=081"><script src="/language.js"></script><link rel="canonical" href="https://bublaxy.github.io/squishy/"><link rel="alternate" hreflang="zh-CN" href="https://bublaxy.github.io/squishy/"><link rel="alternate" hreflang="en" href="https://bublaxy.github.io/en/squishy/"><link rel="stylesheet" href="/game-links.css"><!-- social:start -->
+  <link rel="icon" href="data:," /><link rel="modulepreload" href="./studio.js?v=09"><script src="/language.js"></script><link rel="canonical" href="https://bublaxy.github.io/squishy/"><link rel="alternate" hreflang="zh-CN" href="https://bublaxy.github.io/squishy/"><link rel="alternate" hreflang="en" href="https://bublaxy.github.io/en/squishy/"><link rel="stylesheet" href="/game-links.css"><!-- social:start -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BUBLAXY">
 <meta property="og:locale" content="zh_CN">
@@ -581,6 +581,174 @@ html[lang="en"] #tag {
     padding: 7px 5px;
   }
 }
+#palette > div {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+#palette input[type="color"] {
+  padding: 0;
+  background: white;
+  width: 36px;
+  height: 36px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #e5b499;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+#palette input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+#palette input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+#palette input[type="range"] {
+  flex: 1;
+  min-width: 36px;
+  accent-color: #db5260;
+  margin: 1px;
+}
+#palette #balance {
+  appearance: none;
+  height: 10px;
+  border-radius: 6px;
+}
+#palette :disabled {
+  opacity: 0.4;
+}
+#palette button,
+#palette select {
+  padding: 7px;
+  border: 0;
+  border-radius: 14px;
+  color: #743838;
+  font: bold 13px system-ui;
+  background: #ffe7cc;
+  box-shadow: none;
+}
+#palette button[aria-pressed="true"] {
+  background: #934438;
+  color: white;
+}
+main:has(#palette:not([hidden])) nav {
+  display: none;
+}
+main:has(#palette:not([hidden])) canvas {
+  cursor: crosshair;
+}
+main:has(#palette:not([hidden])) p {
+  font-size: 13px;
+  margin: 5px 0 9px;
+}
+nav button {
+  padding: 8px 9px;
+}
+@media (max-width: 380px) {
+  nav button,
+  html[lang="en"] nav button {
+    font-size: 12px;
+    padding: 7px 5px;
+  }
+  footer button {
+    font-size: 13px;
+  }
+}
+#workName {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  background: white;
+  border: 1px solid #e4bb93;
+  border-radius: 14px;
+  font: 16px system-ui;
+  color: inherit;
+}
+#tag {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+main[data-stage="shelf"] section:before,
+main[data-stage="shelf"] section:after,
+main[data-stage="shelf"] .bag,
+main[data-stage="shelf"] .jars {
+  display: none;
+}
+main[data-stage="shelf"] nav {
+  display: none;
+}
+main[data-stage="play"] footer button,
+main[data-stage="ready"] footer button,
+main[data-stage="decorate"] footer button {
+  font-size: 14px;
+}
+@media (max-width: 375px) {
+  main footer button,
+  main[data-stage] footer button {
+    font-size: 12px;
+    padding: 13px 1px;
+  }
+}
+#palette label {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  font-size: 11px;
+  color: #975b44;
+}
+#palette label input[type="range"] {
+  width: 95%;
+  min-width: 0;
+}
+#balance {
+  margin-top: 4px !important;
+}
+#balance::-webkit-slider-thumb {
+  border: 2px solid white;
+  box-shadow: 0 1px 4px #68292077;
+}
+main[data-stage="paint"] input,
+main[data-stage="paint"] select {
+  touch-action: manipulation;
+}
+main[data-stage="shelf"] footer button {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+}
+main[data-stage="shelf"] footer button:last-child {
+  flex: 1.5;
+}
+@media (max-height: 645px) {
+  main[data-stage="paint"] header {
+    display: none;
+  }
+  main[data-stage="paint"] #tag {
+    margin: auto;
+  }
+  #palette > div {
+    padding: 2px;
+  }
+}
+article:has(#macro:not([hidden])) p {
+  margin-right: 65px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 375px) {
+  article:has(#macro:not([hidden])) p {
+    margin-left: 0;
+    margin-right: 66px;
+    font-size: 13px;
+  }
+}
 </style>
   <div id="tools"><a href="/">← 乐园</a><span>亲手制作脆皮捏捏，捏碎今天的小烦恼。</span><button id="share">分享</button></div><main>
     <header>
@@ -601,6 +769,51 @@ html[lang="en"] #tag {
       <canvas></canvas>
     </section>
     <article>
+      <div id="palette" hidden>
+        <div>
+          <input type="color" id="blendA" aria-label="起始颜色" /><input
+            type="color"
+            id="blendB"
+            aria-label="结束颜色"
+          /><select id="mode" aria-label="上色方式">
+            <option value="linear">渐变</option>
+            <option value="radial">晕染</option>
+            <option value="mix">混色</option>
+            <option value="solid">纯色</option></select
+          ><label
+            >比例<input
+              id="balance"
+              type="range"
+              aria-label="混色比例"
+              min="0"
+              max="100" /></label
+          ><label
+            >角度<input
+              id="direction"
+              type="range"
+              aria-label="渐变角度"
+              min="0"
+              max="360"
+          /></label>
+        </div>
+        <div>
+          <input
+            type="color"
+            id="ink"
+            value="#ffffff"
+            aria-label="画笔颜色"
+          /><label
+            >粗细<input
+              type="range"
+              min="3"
+              max="56"
+              value="15"
+              id="brush"
+              aria-label="笔触粗细" /></label
+          ><button id="eraser" aria-pressed="false">擦除</button
+          ><button id="undo">撤销</button><button id="redo">重做</button>
+        </div>
+      </div>
       <div id="gauge" hidden>
         <button id="layers">单层 ↻</button>
         壳厚 <button>薄脆</button><button aria-pressed="true">标准</button
@@ -613,6 +826,7 @@ html[lang="en"] #tag {
     <nav>
       <button id="orders">订单</button><button id="shop">材料店</button
       ><button id="book">图鉴</button>
+      <button id="cabinet">作品柜</button>
     </nav>
     <dialog>
       <button id="close" aria-label="关闭">×</button>
@@ -624,5 +838,5 @@ html[lang="en"] #tag {
  const link=document.querySelector('.game-links a');if(link)link.hash=location.hash
  document.querySelector('#share').onclick=async e=>{const url=location.origin+location.pathname;try{await navigator.clipboard.writeText(url);window.bublaxyEvent?.('share');e.target.textContent='已复制'}catch{prompt('URL',url)}}
  </script><script src="/metrics.js"></script><script>
- </script><script type="module" src="./studio.js?v=081"></script>
+ </script><script type="module" src="./studio.js?v=09"></script>
 </html>
