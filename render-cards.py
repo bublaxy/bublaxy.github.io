@@ -38,7 +38,7 @@ with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome',args=['--enable-unsafe-swiftshader'])
     page=browser.new_page(viewport={'width':1200,'height':630})
     page.route('**/*',local)
-    card('claw','云端玩偶屋','收集七款毛绒公仔<br>布置自己的云朵小屋','docs/social/claw-zh.jpg')
+    card('claw','抓抓乐','在线抓娃娃，收集限定公仔<br>布置展柜，一起拍张合影','docs/social/claw-zh.jpg')
     card('claw','Cloud Claw','Catch seven plushies.<br>Decorate your cottage.','docs/social/claw-en.jpg')
     card('luna','命运来信','抽一张塔罗牌<br>在神树下留下心愿','docs/social/luna-zh.jpg')
     card('luna','Luna','Draw a tarot card.<br>Make a wish.','docs/social/luna-en.jpg')

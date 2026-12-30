@@ -38,7 +38,7 @@ export const games = {
   ]
 },
   claw: {
-    name:'云端玩偶屋', interstitial:next('next_order',3),
+    name:'抓抓乐', interstitial:next('next_order',3),
     avoid:['自由抓取插屏','移动或下爪','公仔特写','收藏柜浏览'],
     rewards:[
       reward('order_exhausted','extra_grabs','本单再抓两次','Two more grabs this order'),
