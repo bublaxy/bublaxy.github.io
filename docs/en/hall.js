@@ -150,7 +150,7 @@ function resize(){
  const scale=Math.min(devicePixelRatio,1.5)
  canvas.width=w*scale;canvas.height=h*scale;c.setTransform(scale,0,0,scale,0,0)
  const box=host.getBoundingClientRect()
- x0=box.left+box.width*.64;y0=box.top+scrollY+box.height*.465
+ x0=box.left+box.width*.85;y0=box.top+scrollY+box.height*.35
  balls.length=0
  for(let i=0;i<Math.min(12,Math.ceil(w/95));i++)balls.push(bubble(true))
  reset()
@@ -179,7 +179,7 @@ function blowGames(){
  const area=$("#library").getBoundingClientRect()
  const gum=$(".gum")
  const mouth=gum.getBoundingClientRect()
- const startX=mouth.left+mouth.width*.68,startY=mouth.top+mouth.height*.5
+ const startX=mouth.left+mouth.width*.16,startY=mouth.top+mouth.height*.5
  const links=Array.from(document.querySelectorAll(".planet"))
  const shots=links.map(link=>({link,box:link.getBoundingClientRect()}))
   .filter(({box})=>box.top>=area.top&&box.bottom<=area.bottom)
