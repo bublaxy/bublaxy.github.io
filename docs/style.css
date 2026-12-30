@@ -97,3 +97,37 @@ html:lang(en) article .info h2{letter-spacing:0;text-indent:0;font-size:clamp(26
  #library:has(article:nth-child(3)) .start{width:134px}
 }
 @media(min-width:611px) and (max-width:950px){#library:has(article:nth-child(3)){left:0}}
+
+/* Six games, one horizontally scrollable shelf, with keyboard and mouse paging. */
+#library:has(article:nth-child(3)){scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#95604c77 transparent}
+#library article{scroll-snap-align:start}
+#library article p{max-width:26em;text-wrap:balance}
+#library:has(article:nth-child(3)) article .info{width:100%}
+#library:has(article:nth-child(3)) article p{height:3em;margin-inline:auto}
+#library:has(article:nth-child(3)) article h2{letter-spacing:0;text-indent:0}
+.shelf-nav{position:fixed;right:3%;bottom:11%;z-index:5;display:flex;gap:8px}
+.shelf-nav button{width:44px;height:44px;border-radius:50%;background:#fffc;font-size:23px;box-shadow:0 3px 12px #62412526;padding:0}
+.shelf-nav button:disabled{opacity:.4;cursor:default}
+.shelf-nav[hidden]{display:none}
+@media(max-width:610px){
+ #library article{scroll-snap-align:center}
+ #library:has(article:nth-child(3)){padding-inline:7vw;box-sizing:border-box}
+ .shelf-nav{inset:32% 1.5% auto;justify-content:space-between;pointer-events:none}
+ .shelf-nav button{pointer-events:auto;width:36px;height:36px}
+}
+@media(min-width:611px){
+ #library:has(article:nth-child(3)) article{flex-basis:max(252px,25.8vw)}
+ #library:has(article:nth-child(3)) .info h2{font-size:clamp(24px,2.45vw,42px)}
+}
+@media(max-height:650px){
+ #library:has(article:nth-child(3)) .planet{width:min(30svh,45vw)}
+ #library article{gap:6px}
+ #library:has(article:nth-child(3)) article p{display:none}
+ #library:has(article:nth-child(3)) article h2{font-size:22px;margin:0 0 5px}
+}
+#library article small{letter-spacing:5px;white-space:nowrap}
+#library article[data-game="dream"] .orb{background:var(--sky) 75% center/cover}
+#library article[data-game="life-reboot"] .orb{background:url(/life-reboot/valley.svg) center/cover}
+#library article:is([data-game="dream"],[data-game="life-reboot"]) iframe{display:none}
+@media(min-width:801px){body:has(#library article:nth-child(3)) .host{width:min(18vw,30vh);left:0;bottom:6%}}
+@media(max-width:950px){body:has(#library article:nth-child(3)) .host{width:min(20vw,16vh);bottom:1%}}

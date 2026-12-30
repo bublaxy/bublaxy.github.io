@@ -26,11 +26,12 @@ function render(){
  const scene=document.createElement("iframe")
  scene.title=g.title+" preview"
  scene.tabIndex=-1
+ scene.loading="lazy"
  scene.src=g.path+"?bubble"
  scene.setAttribute("aria-hidden","true")
- el(".orb").append(scene)
+ if(!["/dream/","/life-reboot/"].includes(g.id))el(".orb").append(scene)
  for(const link of [el(".planet"),el(".start")])link.onclick=e=>{
-   window.bublaxyEvent?.("open_"+g.id.split("/")[1])
+   window.bublaxyEvent?.("open_"+g.id.split("/")[1].replaceAll("-","_"))
    if(paused||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
    e.preventDefault()
    link.closest("article").classList.add("launch");document.body.classList.add("enter")

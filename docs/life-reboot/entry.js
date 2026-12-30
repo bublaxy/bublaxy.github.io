@@ -1,0 +1,1 @@
+if(self===top&&!new URLSearchParams(location.search).has('bubble'))import('./play.js');else document.body.replaceChildren(Object.assign(new Image(),{src:'/social/life-reboot-zh.jpg',style:'position:fixed;inset:0;width:100%;height:100%;object-fit:cover'}))
