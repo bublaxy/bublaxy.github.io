@@ -1,14 +1,15 @@
 /* Positions follow the bends of the trail, in map coordinates. */
 #library [data-game=luna]{--x:18%;--y:24%;--size:25;--ink:#5e4565}
 #library [data-game=dream]{--x:49%;--y:14%;--size:16;--ink:#514a8b}
-#library [data-game=claw]{--x:80%;--y:25%;--size:21;--ink:#a63f60}
+#library [data-game=claw]{--x:83%;--y:22%;--size:21;--ink:#a63f60}
 #library [data-game=forest]{--x:9%;--y:66%;--size:14;--ink:#246453}
-#library [data-game=pop]{--x:46%;--y:51%;--size:28;--ink:#973d61}
+#library [data-game=pop]{--x:41%;--y:48%;--size:28;--ink:#973d61}
 #library [data-game=spark]{--x:32%;--y:81%;--size:15;--ink:#8e5423}
+#library [data-game=fate]{--x:65%;--y:44%;--size:15;--ink:#703762}
 #library [data-game=squishy]{--x:74%;--y:74%;--size:19;--ink:#91424f}
 @media(hover:hover) and (min-width:901px) and (min-height:580px){
- #library:has(article:nth-child(7)):not(:has(article:nth-child(8))){display:block;inset:9% 2% 9% 17%;padding:0;overflow:visible;background:url(/trail.svg) center/100% 100% no-repeat;pointer-events:none}
- #library:has(article:nth-child(7)):not(:has(article:nth-child(8))) article{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;width:max-content;container-type:normal}
+ #library:has(article:nth-child(7)):not(:has(article:nth-child(9))){display:block;inset:9% 2% 9% 17%;padding:0;overflow:visible;background:url(/trail.svg) center/100% 100% no-repeat;pointer-events:none}
+ #library:has(article:nth-child(7)):not(:has(article:nth-child(9))) article{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;width:max-content;container-type:normal}
  #library .game-group{width:max-content;max-width:24vw}
 }
 #library .info h2 a{color:inherit;text-decoration:none;pointer-events:auto}

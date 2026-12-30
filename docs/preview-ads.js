@@ -1,4 +1,4 @@
-import {games,decide,limits} from './strategies.mjs'
+import {games,decide,limits} from './strategies.mjs?v=fate27'
 
 import {loadGoogleTest} from './game-ads.js'
 export function install(game,en){
@@ -15,13 +15,13 @@ export function install(game,en){
   const save=()=>sessionStorage.setItem(key,JSON.stringify(state))
   let busy=false,round=1,granted=[]
   const label=()=>(mock?t('模拟看广告 · ','Demo ad · '):t('Google 测试广告 · ','Google test ad · '))+offer[en?'en':'zh']
-  const complete={claw:'order_clear','life-reboot':'life_run_complete'}[game]
+  const complete={fate:'fate_complete',claw:'order_clear','life-reboot':'life_run_complete'}[game]
   addEventListener('bublaxy:event',({detail:{name}})=>{
     if(complete && name===complete){
       state.counts[game]=(state.counts[game]||0)+1
       save()
     }
-    if(['order_start','pop_replay','life_start','life_replay','draw_start','forest_start','forest_replay','dream_start'].includes(name)){
+    if(['fate_replay','order_start','pop_replay','life_start','life_replay','draw_start','forest_start','forest_replay','dream_start'].includes(name)){
       round++;granted=[]
     }
   })

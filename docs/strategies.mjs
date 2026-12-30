@@ -3,6 +3,7 @@ export const limits = {graceMs:180000, cooldownMs:180000, hourly:6}
 const next = (event, every) => ({event,every})
 const reward = (event,id,zh,en) => ({event,id,zh,en})
 export const games = {
+  fate:{name:'命运交易所',interstitial:next('next_night',3),avoid:['交易中','赎回中'],rewards:[reward('restock','extra_swap','额外换货一次','One extra restock')]},
   spark:{
   "name": "寻光小屋",
   "interstitial": {
