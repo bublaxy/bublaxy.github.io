@@ -4,7 +4,7 @@ const next = (event, every) => ({event,every})
 const reward = (event,id,zh,en) => ({event,id,zh,en})
 export const games = {
   spark:{
-  "name": "眼里有光",
+  "name": "寻光小屋",
   "interstitial": {
     "event": "next_scene_after_report",
     "every": 3
@@ -38,7 +38,7 @@ export const games = {
   ]
 },
   claw: {
-    name:'抓抓乐', interstitial:next('next_order',3),
+    name:'云朵玩偶小镇', interstitial:next('next_order',3),
     avoid:['自由抓取插屏','移动或下爪','公仔特写','收藏柜浏览'],
     rewards:[
       reward('order_exhausted','extra_grabs','本单再抓两次','Two more grabs this order'),
@@ -46,7 +46,7 @@ export const games = {
       reward('theme_selected','claw_theme','本次体验限定抓爪','Try a limited claw this session')]
   },
   pop: {
-    name:'泡泡对对碰', interstitial:next('restart_after_loss',2),
+    name:'泡泡奇遇岛', interstitial:next('restart_after_loss',2),
     avoid:['拖动瞄准','合成连锁','越线倒计时','复活后立即插屏'],
     rewards:[
       reward('lost','revive','清除顶部泡泡并继续本局','Clear the top layer and continue'),
@@ -62,7 +62,7 @@ export const games = {
       reward('report_style','report_skin','解锁本次报告主题','Unlock a theme for this report')]
   },
   luna: {
-    name:'命运来信', interstitial:null,
+    name:'月光许愿湖', interstitial:null,
     avoid:['所有插屏','抽牌或投币','阅读结果','心愿输入与历史'],
     rewards:[
       reward('theme_selected','card_back','本次体验星空牌背','Try starry card backs this session'),
@@ -70,14 +70,14 @@ export const games = {
       reward('share_style','card_skin','解锁本次分享卡样式','Unlock a style for this card')]
   },
   forest: {
-    name:'潜意识森林', interstitial:null,
+    name:'白鹿秘境', interstitial:null,
     avoid:['所有插屏','八次选择','首次来信揭晓与阅读'],
     rewards:[
       reward('letter_read','wallpaper','解锁本次森林壁纸','Unlock your forest wallpaper'),
       reward('letter_read','story','解锁一篇角色番外','Read one bonus character story')]
   },
   dream: {
-    name:'梦境档案馆', interstitial:next('next_flight',3),
+    name:'星夜幻想馆', interstitial:next('next_flight',3),
     avoid:['输入梦境','生成与收藏','查阅档案','飞行中','梦瓶保存后插屏'],
     rewards:[
       reward('flight_lost','revive','从上一道星门继续','Continue from the last gate'),

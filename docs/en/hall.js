@@ -40,7 +40,7 @@ function render(){
  const el=s=>node.querySelector(s)
  el(".actions").append($("template").content.cloneNode(true))
  node.append($("#preview").content.cloneNode(true))
- el(".planet").setAttribute("aria-label","Play "+g.title)
+ el(".planet").setAttribute("aria-label","Explore "+g.title)
  const mode=new URLSearchParams(location.search).getAll('ads')
  const destination=g.path+(mode.length===1 && ['test','off'].includes(mode[0])?'?ads='+mode[0]:'')
  el(".planet").href=el(".start").href=destination
@@ -77,7 +77,7 @@ function render(){
  root.append(node)
  })
  if(!root.children.length){
- root.innerHTML='<article><div><h2>No favorites yet</h2><button class="start">All games</button></div></article>'
+ root.innerHTML='<article><div><h2>No favorites yet</h2><button class="start">Explore</button></div></article>'
  root.querySelector('button').onclick=()=>$("#all").click()
  }
 }

@@ -4,7 +4,7 @@ import {pathToFileURL} from 'node:url'
 
 const pages = ['/', '/claw/', '/luna/', '/guide/', '/privacy/', '/terms/']
 const descriptions = {
- '/guide/':['了解抓抓乐和塔罗小游戏的操作技巧、收藏与存档。','Learn how to play Cloud Claw and Luna, collect plushies and keep your progress.'],
+ '/guide/':['了解云朵玩偶小镇和塔罗小游戏的操作技巧、收藏与存档。','Learn how to play Plushie Town and Moonlit Wishes, collect plushies and keep your progress.'],
  '/terms/':['查看 BUBLAXY 网页小游戏的使用条款与娱乐说明。','Read the terms for playing BUBLAXY browser games.'],
  '/privacy/':['了解 BUBLAXY 的本地存档、访问统计和隐私设置。','Learn how BUBLAXY handles local saves, traffic analytics and privacy choices.']
 }

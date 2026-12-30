@@ -77,7 +77,7 @@ function render(){
  root.append(node)
  })
  if(!root.children.length){
- root.innerHTML='<article><div><h2>还没有收藏的游戏</h2><button class="start">回到游戏大厅</button></div></article>'
+ root.innerHTML='<article><div><h2>还没有收藏的游戏</h2><button class="start">回到乐园</button></div></article>'
  root.querySelector('button').onclick=()=>$("#all").click()
  }
 }

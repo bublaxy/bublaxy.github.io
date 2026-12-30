@@ -14,9 +14,9 @@ def local(route):
     route.fulfill(path=path)
 
 def card(slug,title,description,dest):
-    night=slug=='luna'
-    art=f'<iframe src="/{slug}/?bubble" title="Game"></iframe>' if slug else '<img src="/cloud-kids.webp">'
-    if slug=='pop':art='<img src="/covers/pop.webp" style="border-radius:50%;width:510px;height:510px;top:60px;right:50px">'
+    night=slug in ('luna','dream','forest')
+    art=f'<img src="/covers/{slug}.webp" style="border-radius:50%;width:500px;height:500px;top:65px;right:48px">' if slug else '<img src="/cloud-kids.webp">'
+    size=min(84, int(960/len(title))) if title.isascii() else 82
     page.goto('https://cards.test/card')
     page.set_content(f"""<!doctype html><meta charset=utf-8>
     <style>
@@ -25,24 +25,27 @@ def card(slug,title,description,dest):
     iframe,img{{position:absolute;right:-85px;top:0;width:805px;height:630px;border:none;object-fit:contain}}
     img{{right:16px;width:620px}}
     b{{letter-spacing:7px;font-size:25px;color:{'#f6c477' if night else '#bb4470'}}}
-    h1{{font-size:83px;letter-spacing:-3px;margin:20px 0 10px;line-height:1.18}}
-    p{{font-size:30px;font-weight:600;line-height:1.48;margin:12px 0 44px}}
+    h1{{font-size:{size}px;letter-spacing:-1px;margin:20px 0 10px;line-height:1.18}}
+    p{{max-width:550px;text-wrap:balance;font-size:30px;font-weight:600;line-height:1.48;margin:12px 0 44px}}
     small{{font-size:21px;opacity:.8;letter-spacing:1px}}
     </style>{art}<main><b>✦ BUBLAXY</b><h1>{title}</h1><p>{description}</p><small>bublaxy.github.io/{slug}</small></main>""")
-    if slug and slug!="pop":
-        page.frame_locator('iframe').locator('canvas').first.wait_for(state='visible')
-        page.wait_for_timeout(2600)
+    page.locator("img").evaluate("img => img.decode()")
     page.screenshot(path=dest,type='jpeg',quality=88)
 
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome',args=['--enable-unsafe-swiftshader'])
     page=browser.new_page(viewport={'width':1200,'height':630})
     page.route('**/*',local)
-    card('claw','抓抓乐','在线抓娃娃，收集限定公仔<br>布置展柜，一起拍张合影','docs/social/claw-zh.jpg')
-    card('claw','Cloud Claw','Catch seven plushies.<br>Decorate your cottage.','docs/social/claw-en.jpg')
-    card('luna','命运来信','抽一张塔罗牌<br>在神树下留下心愿','docs/social/luna-zh.jpg')
-    card('luna','Luna','Draw a tarot card.<br>Make a wish.','docs/social/luna-en.jpg')
-    card('','云朵泡泡','抓娃娃 · 塔罗 · 许愿<br>打开就玩，无需下载','docs/social/home-zh.jpg')
-    card('','BUBLAXY','Plushies, tarot and wishes.<br>Play in your browser.','docs/social/home-en.jpg')
-    card('pop','泡泡对对碰','瞄准投放，让同款泡泡相撞合成<br>和伙伴一起闯百关','docs/social/pop-zh.jpg')
+    card('','泡泡奇幻乐园','选个泡泡，探索下一站。','docs/social/home-zh.jpg')
+    card('','Bubble Wonderland','Pick a bubble. Where to next?','docs/social/home-en.jpg')
+    for lang, prefix in [('zh',''),('en','en/')]:
+        page.goto('https://cards.test/card')
+        html = (root / prefix / 'index.html').read_text()
+        page.set_content('<main id="library">' + html.split('<main id="library"',1)[1].split('>',1)[1].split('</main>',1)[0] + '</main>')
+        entries = page.locator('#library article').evaluate_all("""cards => cards.map(el => [
+          el.querySelector('.start').pathname.split('/').filter(Boolean).pop(),
+          el.querySelector('h2').textContent, el.querySelector('p').textContent])""")
+        for slug,title,desc in entries:
+            dest=f'docs/spark/{lang}.jpg' if slug=='spark' else f'docs/social/{slug}-{lang}.jpg'
+            card(slug,title,desc,dest)
     browser.close()
