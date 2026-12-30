@@ -22,14 +22,25 @@ function render(){
  el("small").textContent="✦　游戏 "+String(i+1).padStart(2,"0")+"　·　"+g.type
  el(".planet").setAttribute("aria-label","进入"+g.title)
  el(".planet").href=el(".start").href=g.path
- el(".orb").style.backgroundImage='url('+g.cover+')'
+ const scene=document.createElement("iframe")
+ scene.title=g.title+" 实时预览"
+ scene.tabIndex=-1
+ scene.src=g.path+"?bubble"
+ scene.setAttribute("aria-hidden","true")
+ el(".orb").append(scene)
+ for(const link of [el(".planet"),el(".start")])link.onclick=e=>{
+   if(paused||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+   e.preventDefault()
+   document.body.classList.add("enter")
+   setTimeout(()=>location.assign(g.path),610)
+ }
  const heart=el(".heart")
  heart.setAttribute("aria-pressed",saved.has(g.path))
  heart.onclick=()=>{
  const add=!saved.has(g.path)
  if(add)saved.add(g.path);else saved.delete(g.path)
  try{localStorage.setItem(key,JSON.stringify([...saved]));toast(add?"已收藏":"已取消收藏")}catch{toast("收藏仅在本次访问有效")}
- render()
+ if(only)render();else heart.setAttribute("aria-pressed",add)
  }
  el(".share").onclick=async()=>{
  const url=new URL(g.path,location.href).href
@@ -44,27 +55,77 @@ function render(){
 }
 $("#all").onclick=()=>{only=false;render()}
 $("#favorites").onclick=()=>{only=true;render()}
-render()
-const canvas=$("canvas"),ctx=canvas.getContext("2d")
-const stars=Array.from({length:420},()=>[Math.random(),Math.random(),Math.random()**4])
-let paused=matchMedia("(prefers-reduced-motion: reduce)").matches,id
+let paused=matchMedia("(prefers-reduced-motion: reduce)").matches
+const canvas=$("canvas"),c=canvas.getContext("2d"),host=$(".host")
+let w,h,x0,y0,last=0,id,elapsed=0
+const balls=[],drops=[],mouse={x:-500,y:-500}
+function bubble(initial){
+ const r=10+Math.random()**2*Math.min(w*.06,68)
+ return {x:initial?Math.random()*w:x0,y:initial?Math.random()*h:y0,r,age:initial?4:0,vx:20+Math.random()*165,vy:35+Math.random()*58,phase:Math.random()*7,hue:Math.random()*140+185}
+}
+function pop(b){
+ for(let k=0;k<15;k++){
+ const a=2*Math.PI*k/15,v=60+Math.random()*90
+ drops.push({x:b.x,y:b.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,hue:b.hue})
+ }
+ Object.assign(b,bubble(false))
+}
+function draw(b,r){
+ c.save();c.translate(b.x,b.y)
+ const g=c.createRadialGradient(0,0,0,0,0,r)
+ const color='hsla('+b.hue+',95%,78%,'
+ g.addColorStop(0,color+'.09)');g.addColorStop(.73,color+'.23)');g.addColorStop(.91,color+'.59)');g.addColorStop(1,'#fff9')
+ c.fillStyle=g;c.strokeStyle='#fffd';c.lineWidth=1.4
+ c.beginPath();c.arc(0,0,r,0,7);c.fill();c.stroke()
+ c.beginPath();c.lineCap='round';c.lineWidth=r*.1;c.arc(0,0,r*.8,3.7,4.32);c.stroke()
+ c.fillStyle='white';c.beginPath();c.arc(.02*r,-.8*r,.07*r,0,7);c.fill()
+ c.beginPath();c.strokeStyle='#ffd4ef';c.arc(0,0,r*.84,.62,1.56);c.stroke();c.restore()
+}
 function frame(t){
- ctx.clearRect(0,0,innerWidth,innerHeight)
- stars.forEach(([x,y,z],i)=>{
- ctx.fillStyle=i%2?"#ffe2fb":"#c6ebff"
- ctx.globalAlpha=.52+.4*Math.sin(t*.001+i)
- const a=x*innerWidth,b=y*innerHeight,s=z*1.45+.35
- ctx.fillRect(a,b,s,s)
- if(z>.965){ctx.fillRect(a-4,b,10,1);ctx.fillRect(a,b-4,1,10)}
- })
+ const dt=paused?0:Math.min(.045,(t-last)/1000)
+ last=t;elapsed+=dt;c.clearRect(0,0,w,h)
+ const orb=$('.planet')?.getBoundingClientRect()
+ for(const b of balls){
+ b.age+=dt
+ const dx=b.x-mouse.x,dy=b.y-mouse.y,d=Math.hypot(dx,dy)+1
+ const force=Math.max(0,b.r+85-d)*2
+ b.x+=dt*(b.vx*Math.exp(-b.age*.33)+30*Math.sin(elapsed+b.phase)+dx/d*force)
+ b.y+=dt*(-b.vy+dy/d*force)
+ if(b.y< -b.r||b.x>w+b.r||b.x< -b.r)Object.assign(b,bubble(false))
+ const r=b.r*Math.min(1,b.age*1.7)*(1+.045*Math.sin(3*elapsed+b.phase))
+ c.globalAlpha=orb&&Math.abs(b.x-w/2)<orb.width*.62&&b.y<orb.bottom+190?.13:.88
+ draw(b,r)
+ }
+ c.globalAlpha=1
+ for(let i=drops.length-1;i>=0;i--){
+ const a=drops[i];a.t+=dt;a.x+=a.vx*dt;a.vy+=260*dt;a.y+=a.vy*dt
+ if(a.t>.55)drops.splice(i,1);else draw(a,5*(1-a.t/.55))
+ }
  if(!paused)id=requestAnimationFrame(frame)
+}
+function resize(){
+ w=canvas.clientWidth;h=canvas.clientHeight
+ const scale=Math.min(devicePixelRatio,2)
+ canvas.width=w*scale;canvas.height=h*scale;c.setTransform(scale,0,0,scale,0,0)
+ const box=host.getBoundingClientRect()
+ x0=box.left+box.width*.5;y0=box.top+scrollY+box.height*.56
+ balls.length=0
+ for(let i=0;i<Math.min(42,Math.ceil(w/32));i++)balls.push(bubble(true))
+ reset()
 }
 function reset(){
  cancelAnimationFrame(id)
- canvas.width=innerWidth;canvas.height=innerHeight
  document.body.classList.toggle("paused",paused)
  $("#motion").textContent=paused?"开启动效":"暂停动效"
- frame(0)
+ document.querySelectorAll("iframe").forEach(f=>f.contentWindow.postMessage({pause:paused},location.origin))
+ last=performance.now();frame(last)
 }
+addEventListener("pointermove",e=>{mouse.x=e.pageX;mouse.y=e.pageY})
+addEventListener("pointerdown",e=>{
+ if(paused||e.target.closest("a,button"))return
+ for(const b of balls)if(Math.hypot(e.pageX-b.x,e.pageY-b.y)<b.r+10){pop(b);break}
+})
+addEventListener("pageshow",()=>document.body.classList.remove("enter"))
 $("#motion").onclick=()=>{paused=!paused;reset()}
-addEventListener("resize",reset);reset()
+render();resize();addEventListener("resize",resize)
+addEventListener("message",e=>{if(e.origin===location.origin&&e.data==="luna-ready")reset()})
