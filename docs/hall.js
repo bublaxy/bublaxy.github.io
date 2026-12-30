@@ -3,6 +3,8 @@ const games=Array.from(document.querySelectorAll("#library article"),card=>({
 }))
 // Sample once so filtering keeps each game's size and flight path.
 // Stable prominence by game, independent of filtering and card order.
+const route=["luna","dream","claw","forest","pop","spark","squishy"]
+games.sort((a,b)=>route.indexOf(a.id.split("/")[1])-route.indexOf(b.id.split("/")[1]))
 const sizes={squishy:1,luna:1.1,pop:1.1,claw:.96,dream:.84,spark:.70,forest:.53}
 const stagger=Math.random()<.5?1:-1
 const lean=Array.from({length:3},()=>Math.random()<.5?-1:1)
@@ -72,6 +74,15 @@ function render(){
  }
  const group=document.createElement("div")
  group.className="game-group"
+ const details=document.createElement("div")
+ details.className="details"
+ details.append(el("p"),el(".actions"))
+ el(".info").append(details)
+ const title=document.createElement("a")
+ title.href=destination
+ title.onclick=el(".planet").onclick
+ title.textContent=g.title
+ el("h2").replaceChildren(title)
  group.append(el(".info"),el(".planet"))
  node.append(group)
  root.append(node)

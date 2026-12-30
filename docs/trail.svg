@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" preserveAspectRatio="none">
+<path id="trail" d="M0 360 Q40 418 90 396 C240 340 -40 165 180 144 S355 32 490 84 S720 25 800 150 C960 290 625 395 740 444 S550 600 460 306 C390 178 160 448 320 486 Q415 530 460 306" fill="none" stroke="#fff7d9" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/>
+<g fill="#ffc455" stroke="white" stroke-width="1.5"><path id="star" d="M0 -12Q1 -2 10 0Q1 2 0 12Q-2 2 -10 0Q-1 -2 0 -12" transform="translate(316 100)"/><use href="#star" x="335" y="-10"/><use href="#star" x="480" y="205"/><use href="#star" x="255" y="388"/><use href="#star" x="-45" y="235"/></g></svg>
