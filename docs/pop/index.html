@@ -1,16 +1,16 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BUBLAXY Pop 泡泡进化岛｜在线玩云朵泡泡合成游戏</title>
-<meta name="description" content="拖动瞄准，松手投下泡泡。相同泡泡碰到就升级，连续合成可得最高三倍积分。解锁 11 种造型，试试能不能合出皇冠云云！">
+<meta name="description" content="拖动瞄准，松手合成泡泡。试试每日 50 投、90 秒冲分、8 关进化挑战和无压力的治愈模式，也可畅玩经典与魔法。">
 <link rel="canonical" href="https://bublaxy.github.io/pop/">
 <link rel="alternate" hreflang="zh-CN" href="https://bublaxy.github.io/pop/">
 <link rel="alternate" hreflang="en" href="https://bublaxy.github.io/en/pop/">
 <meta property="og:title" content="BUBLAXY Pop 泡泡进化岛｜在线玩云朵泡泡合成游戏">
-<meta property="og:description" content="拖动瞄准，松手投下泡泡。相同泡泡碰到就升级，连续合成可得最高三倍积分。解锁 11 种造型，试试能不能合出皇冠云云！">
+<meta property="og:description" content="拖动瞄准，松手合成泡泡。试试每日 50 投、90 秒冲分、8 关进化挑战和无压力的治愈模式，也可畅玩经典与魔法。">
 <meta property="og:url" content="https://bublaxy.github.io/pop/">
 <meta property="og:image" content="https://bublaxy.github.io/social/pop-zh.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://bublaxy.github.io/social/pop-zh.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"BUBLAXY Pop","url":"https://bublaxy.github.io/pop/","description":"拖动瞄准，松手投下泡泡。相同泡泡碰到就升级，连续合成可得最高三倍积分。解锁 11 种造型，试试能不能合出皇冠云云！","image":"https://bublaxy.github.io/social/pop-zh.jpg","inLanguage":"zh-CN","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"BUBLAXY Pop","url":"https://bublaxy.github.io/pop/","description":"拖动瞄准，松手合成泡泡。试试每日 50 投、90 秒冲分、8 关进化挑战和无压力的治愈模式，也可畅玩经典与魔法。","image":"https://bublaxy.github.io/social/pop-zh.jpg","inLanguage":"zh-CN","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
 <script src="/metrics.js"></script><link rel="stylesheet" href="/game-links.css"><script defer src="/game-links.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#643d55;background:linear-gradient(#fff2ed55,#fff1df3d),url(/pop/sky.webp) center/cover;height:100dvh;display:grid;place-items:center;font:bold 15px system-ui,'PingFang SC',sans-serif;user-select:none}
@@ -77,11 +77,62 @@ body.magic #hint{font-size:12px;color:#663d82;padding:7px 3px}
  #modes button{padding:0 8px}
  #hint{font-size:11px}
 }
+
+/* Six game modes and a persistent, mode-specific objective. */
+#mini{display:none!important}
+#modes #tabs{flex:1;min-width:0;border-radius:22px;padding:3px;box-shadow:0 3px 10px #72527d17}
+#modes #tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;flex:1;padding:2px 0;min-height:48px;border-radius:17px;font-size:12px;line-height:1.1}
+#tabs svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+#modes #guide{padding:0;width:44px}
+body{--accent:#bf507f;--light:#fb90aa}
+body[data-mode=daily]{--accent:#ab5c12;--light:#f6af42}
+body[data-mode=rush]{--accent:#cf3957;--light:#ff8d60}
+body[data-mode=stages]{--accent:#5855b4;--light:#9793f8}
+body[data-mode=zen]{--accent:#137b72;--light:#5bcbb4}
+#tabs button:not([aria-pressed=true]):hover{background:#fff}
+#modes #tabs :is(#daily,#rush,#stages,#zen)[aria-pressed=true]{background:linear-gradient(145deg,var(--light),var(--accent));box-shadow:0 3px 8px #51425533}
+#goal:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:5px;position:relative;overflow:hidden;border:1px solid white;background:#fffaf5ed;color:var(--accent);width:100%;min-height:40px;padding:0 15px;box-shadow:0 3px 12px #6647881a;border-radius:16px;font-size:14px}
+#goal:disabled{cursor:default;opacity:1;transform:none}
+#remain{font-variant-numeric:tabular-nums}
+#target{width:32px;margin-left:auto}
+#progress{position:absolute;inset:auto 0 0;height:4px;transform-origin:left;background:linear-gradient(90deg,var(--light),var(--accent))}
+#goal.urgent{color:#b42f57;background:#ffe5eb;--light:#ff9e78;--accent:#ee4074}
+body[data-mode=rush] #remain{font-size:23px;letter-spacing:1px}
+body[data-mode=zen] #progress{display:none}
+body[data-mode=zen] #field{filter:drop-shadow(0 6px 16px #79cfb244)}
+#menu .desc{text-align:left;font-weight:500;font-size:14px;line-height:1.5}
+#menu .desc b{color:#a93561}
+#menu .map{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px auto}
+#menu .map button{display:grid;place-items:center;gap:3px;font-size:13px;border-radius:16px;margin:0;padding:5px;background:#f3eeff;color:#694ca0}
+#menu .map button:disabled{filter:grayscale(1);opacity:.55;cursor:default}
+.map canvas{width:40px}.map span{font-size:11px}
+.bubble #goal{display:none!important}
+@media(min-height:546px){
+ body:not(.bubble) #field{max-height:calc(100dvh - 216px)}
+ body.magic #field{max-height:calc(100dvh - 287px)}
+ body:not(.bubble):has(#goal:not([hidden])) #field{max-height:calc(100dvh - 256px)}
+ body:not(.bubble) section{width:min(96vw,550px,max(355px,calc((100dvh - 214px)*.65)))}
+}
+@media(max-width:380px){#modes #tabs button{font-size:11px}#modes{gap:3px}#goal:not([hidden]){font-size:12px}}
+@media(max-height:545px) and (min-width:540px){
+ body:not(.bubble) #field{grid-row:1/6}
+ #modes #tabs button{font-size:10px}
+ #modes #guide{min-width:34px;width:34px}
+ #goal:not([hidden]){font-size:12px}
+}
+.medal{width:96px;height:96px;filter:drop-shadow(0 6px 9px #b4618730)}
+/* Reserve space for Home's navigation even when it moves into the pause dialog. */
+@media(min-height:546px){
+ body[data-links-game=pop]:not(.bubble) #field{max-height:calc(100dvh - 216px - var(--link-bar,36px))}
+ body[data-links-game=pop].magic #field{max-height:calc(100dvh - 287px - var(--link-bar,36px))}
+ body[data-links-game=pop]:not(.bubble):has(#goal:not([hidden])) #field{max-height:calc(100dvh - 256px - var(--link-bar,36px))}
+}
 </style>
 <main><aside><small>BUBLAXY</small><h1>Pop</h1><div id="title">泡泡进化岛</div><img id="hero" src="/pop/cloud.png" alt="云云和朵朵"><p id="how">拖动瞄准，松手落下。同款相碰就升级，越线两秒结束。</p><button id="lang"></button></aside>
-<section><nav id="modes"><span id="mini">Pop</span><div><button id="classic"></button><button id="magic"></button></div><button id="guide">?</button></nav><header><a id="home" aria-label="返回大厅" href="/">⌂</a><div class="panel"><b id="points"></b><strong id="score">0</strong></div><div class="panel"><b id="record"></b><strong id="best">0</strong></div><div class="panel" id="preview"><b id="next"></b><canvas id="peek" width="96" height="96" style="width:48px"></canvas></div><button id="pause" aria-label="暂停">❚❚</button></header>
+<section><nav id="modes"><span id="mini">Pop</span><div id="tabs"></div><button id="guide">?</button></nav><header><a id="home" aria-label="返回大厅" href="/">⌂</a><div class="panel"><b id="points"></b><strong id="score">0</strong></div><div class="panel"><b id="record"></b><strong id="best">0</strong></div><div class="panel" id="preview"><b id="next"></b><canvas id="peek" width="96" height="96" style="width:48px"></canvas></div><button id="pause" aria-label="暂停">❚❚</button></header>
+<button id="goal" hidden><span id="caption"></span><canvas id="target" width="80" height="80" hidden></canvas><span id="remain"></span><i id="progress"></i></button>
 <canvas id="field" width="1280" height="1960"></canvas>
 <div id="rack" hidden></div>
 <footer><button id="book"></button><div id="hint"></div><button id="sound"></button></footer></section>
 <aside><b id="album"></b><div id="list"></div></aside></main>
-<dialog id="menu"></dialog><script type="module" src="/pop/play.js"></script></html>
+<dialog id="menu"></dialog><script type="module" src="/pop/play.js?v=1.5.0"></script></html>
