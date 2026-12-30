@@ -57,6 +57,9 @@ with sync_playwright() as p:
         check(page,{})
         page.goto(site+'/privacy/?utm_source=reddit&utm_medium=never_send&utm_campaign=never_send')
         check(page,dict(campaign_source='reddit'))
+        for path in ['/claw/','/en/claw/','/luna/','/en/luna/']:
+            page.goto(site+path+'?utm_source=friend&utm_medium=referral&utm_campaign=launch&private=never_send')
+            check(page,dict(campaign_source='friend',campaign_medium='referral',campaign_name='launch'))
         ctx.close()
         print('consent before navigation' if allow_first else 'delayed consent','PASS')
     browser.close()

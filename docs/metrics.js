@@ -10,7 +10,7 @@
   // Resolve approved campaign codes only after consent. Keep raw URLs out of GA.
   const campaignKey = 'bublaxy:campaign:v1'
   const channels = {
-    source: new Set('reddit x twitter facebook instagram tiktok youtube discord wechat weixin weibo xiaohongshu douyin bilibili zhihu telegram pinterest threads bluesky github producthunt hackernews google bing baidu newsletter email linkedin whatsapp line qr partner'.split(' ')),
+    source: new Set('reddit x twitter facebook instagram tiktok youtube discord wechat weixin weibo xiaohongshu douyin bilibili zhihu telegram pinterest threads bluesky github producthunt hackernews google bing baidu newsletter email linkedin whatsapp line qr friend partner'.split(' ')),
     medium: new Set('social organic paid_social cpc ppc email referral display video affiliate qr share banner link community'.split(' ')),
     campaign: new Set('launch beta release spring summer autumn fall winter festival share homepage claw luna bublaxy cloud_claw seasonal'.split(' '))
   }
