@@ -54,8 +54,18 @@
     window['ga-disable-'+id]=false
     window.dataLayer ||= []
     window.gtag = function(){ window.dataLayer.push(arguments) }
+    // Apply privacy and attribution defaults before the tag can auto-send a page view.
+    const settings = {
+      ...campaignFields(),
+      send_page_view:false,
+      allow_google_signals:false,
+      allow_ad_personalization_signals:false,
+      page_location:location.origin+location.pathname,
+      page_referrer:document.referrer.split(/[?#]/)[0]
+    }
+    window.gtag('set', {...settings})
     window.gtag('js', new Date())
-    window.gtag('config', id, {...campaignFields(),send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:document.referrer.split(/[?#]/)[0]})
+    window.gtag('config', id, settings)
     const script = document.createElement('script')
     script.src = 'https://www.googletagmanager.com/gtag/js?id='+id
     document.head.append(script)
