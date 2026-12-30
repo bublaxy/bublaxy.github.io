@@ -1,5 +1,5 @@
 ;(() => {
-  if (self !== top || new URLSearchParams(location.search).has('bubble')) return
+  if (window.bublaxyRedirecting || self !== top || new URLSearchParams(location.search).has('bubble')) return
   const adParams = new URLSearchParams(location.search).getAll('ads')
   const testing = adParams.includes('test')
   const id = !testing && (document.querySelector('meta[name="ga4"]')?.content ||
