@@ -47,8 +47,4 @@ export function install(game,en){
     observer.observe(document.documentElement,{subtree:true,childList:true})
     setTimeout(()=>observer.disconnect(),30000)
   }
-  if(['127.0.0.1','localhost'].includes(location.hostname) &&
-     new URLSearchParams(location.search).get('ads')==='test'){
-    import('/game-ads.js').then(m=>m.startTest(game,en))
-  }
 }

@@ -1,0 +1,21 @@
+from check_preview import *
+def click(t):
+ page.locator('button:visible').filter(has_text=t).first.click();page.wait_for_timeout(350)
+def watch():
+ click('模拟看广告');click('跳过，不领取');click('模拟看广告');click('模拟看完并领取')
+ assert not page.get_by_text('模拟看广告').first.is_visible()
+page.goto("http://127.0.0.1:5196/")
+page.evaluate("""localStorage.setItem('bublaxy.pop.1',JSON.stringify({played:true,save:{balls:[{x:300,y:90,r:22,k:0,vx:0,vy:0,age:90,hit:true}],x:300,k:0,next:0,score:8,count:1,danger:119,tick:1,last:-100,chain:0,cool:0,high:0,found:[]}}))""")
+load("pop")
+click('继续游戏');buttons();watch()
+assert page.evaluate("JSON.parse(localStorage['bublaxy.pop.1']).save.revived")
+print('pop OK',errors,flush=True)
+page.evaluate("""localStorage.setItem('bublaxy:claw:orders:v1',JSON.stringify({active:true,level:0,got:[],left:1}))""")
+load('claw')
+page.locator('#go').click()
+page.wait_for_timeout(5200)
+buttons()
+if page.locator('#again').is_visible():page.locator('#again').click()
+watch()
+assert page.evaluate("JSON.parse(localStorage['bublaxy:claw:orders:v1']).left===2")
+print('claw OK',errors)

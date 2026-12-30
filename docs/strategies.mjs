@@ -1,0 +1,79 @@
+// Shared local preview rules. No ad requests are sent by this module.
+export const limits = {graceMs:180000, cooldownMs:180000, hourly:6}
+const next = (event, every) => ({event,every})
+const reward = (event,id,zh,en) => ({event,id,zh,en})
+export const games = {
+  claw: {
+    name:'云端玩偶屋', interstitial:next('next_order',3),
+    avoid:['自由抓取插屏','移动或下爪','公仔特写','收藏柜浏览'],
+    rewards:[
+      reward('order_exhausted','extra_grabs','本单再抓两次','Two more grabs this order'),
+      reward('three_misses','super_grip','下一抓增强抓力','Boost your next grab'),
+      reward('theme_selected','claw_theme','本次体验限定抓爪','Try a limited claw this session')]
+  },
+  pop: {
+    name:'泡泡进化岛', interstitial:next('restart_after_loss',2),
+    avoid:['拖动瞄准','合成连锁','越线倒计时','复活后立即插屏'],
+    rewards:[
+      reward('lost','revive','清除顶部泡泡并继续本局','Clear the top layer and continue'),
+      reward('paused_remove','remove_one','清除选中的一颗泡泡','Remove one selected bubble'),
+      reward('paused_swap','swap','更换下一颗泡泡','Replace the next bubble')]
+  },
+  'life-reboot': {
+    name:'人生重启局', interstitial:next('next_life',2),
+    avoid:['人生选择','结局揭晓','免费回溯','对比结果'],
+    rewards:[
+      reward('talents_shown','reroll','额外刷新一组天赋','Roll another set of talents'),
+      reward('ending_read','extra_rewind','额外回溯一次','One bonus rewind'),
+      reward('report_style','report_skin','解锁本次报告主题','Unlock a theme for this report')]
+  },
+  luna: {
+    name:'命运来信', interstitial:null,
+    avoid:['所有插屏','抽牌或投币','阅读结果','心愿输入与历史'],
+    rewards:[
+      reward('theme_selected','card_back','本次体验星空牌背','Try starry card backs this session'),
+      reward('result_read','bonus_prompt','额外一条自我探索提示','One extra reflection prompt'),
+      reward('share_style','card_skin','解锁本次分享卡样式','Unlock a style for this card')]
+  },
+  forest: {
+    name:'潜意识森林', interstitial:null,
+    avoid:['所有插屏','八次选择','首次来信揭晓与阅读'],
+    rewards:[
+      reward('letter_read','wallpaper','解锁本次森林壁纸','Unlock your forest wallpaper'),
+      reward('letter_read','story','解锁一篇角色番外','Read one bonus character story')]
+  },
+  dream: {
+    name:'梦境档案馆', interstitial:next('next_flight',3),
+    avoid:['输入梦境','生成与收藏','查阅档案','飞行中','梦瓶保存后插屏'],
+    rewards:[
+      reward('flight_lost','revive','从上一道星门继续','Continue from the last gate'),
+      reward('bottle_style','bottle_skin','解锁本次梦瓶外观','Unlock a style for this bottle')]
+  }
+}
+
+// Replay hypothetical decisions, never send an ad request. All timestamps in ms.
+// session is shared across games. completions counts distinct eligible rounds per game.
+export function decide(session, action) {
+  const {now,firstVisit,impressions,lastRewardEnd}=session
+  const {game,event,rewardId,round,completions}=action
+  if(!Object.hasOwn(games,game)||session.approved!==true||session.consented!==true||
+     session.busy!==false||session.preview!==false||action.safe!==true||action.userInitiated!==true||
+     !Number.isSafeInteger(now)||!Number.isSafeInteger(firstVisit)||
+     firstVisit<0||now-firstVisit<limits.graceMs)return 'skip'
+  const rule=games[game]
+  if(rewardId) {
+    if(!round||!Array.isArray(session.granted))return 'skip'
+    const seen=session.granted.some(x=>x.game===game&&x.round===round&&x.rewardId===rewardId)
+    return !seen&&rule.rewards.some(r=>r.event===event&&r.id===rewardId)?'reward':'skip'
+  }
+  const ad=rule.interstitial
+  if(!ad||event!==ad.event||!Number.isSafeInteger(completions)||completions<=0||
+    completions%ad.every!==0||!Array.isArray(impressions)||
+    !Number.isSafeInteger(session.lastAttempt?.[game])||
+    completions<=session.lastAttempt[game])return 'skip'
+  if(lastRewardEnd!==null&&(!Number.isSafeInteger(lastRewardEnd)||
+     now-lastRewardEnd<limits.cooldownMs))return 'skip'
+  if(impressions.some(t=>!Number.isSafeInteger(t)||now-t<limits.cooldownMs)||
+     impressions.filter(t=>now-t<3600000).length>=limits.hourly)return 'skip'
+  return 'interstitial'
+}

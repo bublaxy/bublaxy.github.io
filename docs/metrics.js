@@ -1,11 +1,17 @@
 ;(() => {
   if (self !== top || new URLSearchParams(location.search).has('bubble')) return
-  const id = document.querySelector('meta[name="ga4"]')?.content ||
-    (location.hostname === 'bublaxy.github.io' ? 'G-C5Y42MLZWE' : '')
+  const adParams = new URLSearchParams(location.search).getAll('ads')
+  const testing = adParams.includes('test')
+  const id = !testing && (document.querySelector('meta[name="ga4"]')?.content ||
+    (location.hostname === 'bublaxy.github.io' ? 'G-C5Y42MLZWE' : ''))
   const en = location.pathname.startsWith('/en/')
   const game = location.pathname.match(/^\/(?:en\/)?(dream|life-reboot|pop|forest|claw|luna)\/(?:index.html)?$/)?.[1]
-  if (game) import('/game-tools.js').then(m=>m.install(game,en)).catch(console.warn)
-  const events = new Set('site_view open_dream open_life_reboot open_pop dream_start dream_complete dream_flight dream_replay life_start life_rewind life_compare life_error life_run_complete life_rewind_complete life_first_start life_first_complete life_first_rewind life_first_branch life_first_compare life_first_replay life_replay pop_error pop_start pop_complete pop_replay open_forest forest_start forest_complete forest_replay open_luna open_claw favorite_toggle game_ready order_start order_clear order_fail order_boost order_medal grab_start grab_win grab_miss draw_start draw_complete wish_saved share'.split(' '))
+  if (game) {
+    import('/game-tools.js?v=modes1').then(m=>m.install(game,en)).catch(console.warn)
+    if (testing && adParams.length === 1 && ['localhost','127.0.0.1'].includes(location.hostname))
+      import('/preview-ads.js').then(m=>m.install(game,en)).catch(console.warn)
+  }
+  const events = new Set('ad_request ad_show ad_reward ad_unavailable site_view open_dream open_life_reboot open_pop dream_start dream_complete dream_flight dream_replay life_start life_rewind life_compare life_error life_run_complete life_rewind_complete life_first_start life_first_complete life_first_rewind life_first_branch life_first_compare life_first_replay life_replay pop_error pop_start pop_complete pop_replay open_forest forest_start forest_complete forest_replay open_luna open_claw favorite_toggle game_ready order_start order_clear order_fail order_boost order_medal grab_start grab_win grab_miss draw_start draw_complete wish_saved share'.split(' '))
   const key = 'bublaxy:analytics'
   // Resolve approved campaign codes only after consent. Keep raw URLs out of GA.
   const campaignKey = 'bublaxy:campaign:v1'

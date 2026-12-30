@@ -41,7 +41,9 @@ function render(){
  el(".actions").append($("template").content.cloneNode(true))
  node.append($("#preview").content.cloneNode(true))
  el(".planet").setAttribute("aria-label","Play "+g.title)
- el(".planet").href=el(".start").href=g.path
+ const mode=new URLSearchParams(location.search).getAll('ads')
+ const destination=g.path+(mode.length===1 && ['test','off'].includes(mode[0])?'?ads='+mode[0]:'')
+ el(".planet").href=el(".start").href=destination
  const cover=new Image()
  cover.alt=""
  cover.decoding="async"
@@ -53,7 +55,7 @@ function render(){
    if(paused||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
    e.preventDefault()
    link.closest("article").classList.add("launch");document.body.classList.add("enter")
-   setTimeout(()=>location.assign(g.path),240)
+   setTimeout(()=>location.assign(destination),240)
  }
  const heart=el(".heart")
  heart.setAttribute("aria-pressed",saved.has(g.id))

@@ -1,107 +1,1590 @@
-const pe=`6|\u642C\u5BB6\u90A3\u5929\uFF0C\u7EB8\u7BB1\u53EA\u5269\u4E00\u4E2A\u7A7A\u4F4D\u3002\u4F60\u5E26\u8D70\u4EC0\u4E48\uFF1F/One last space in the moving box. What goes in?|\u65E7\u76F8\u673A/Old camera 03020|\u8DB3\u7403/Football 01401|\u5B58\u94B1\u7F50/Piggy bank 40000
-6|\u5916\u5A46\u7ED9\u4F60\u7559\u4E86\u4E00\u4E2A\u62BD\u5C49\u3002\u91CC\u9762\u85CF\u7740\u4EC0\u4E48\uFF1F/Grandma saved a drawer for you. What's inside?|\u4E00\u645E\u753B\u518C/Sketchbooks 02030|\u4E00\u888B\u5F39\u73E0\uFF0C\u53EB\u4E0A\u90BB\u5C45/Marbles to share 01203|\u538B\u5C81\u94B1/New Year money 50000
-6|\u653E\u5B66\u540E\uFF0C\u7238\u5988\u8FD8\u6CA1\u4E0B\u73ED\u3002\u53BB\u54EA\u7B49\u4ED6\u4EEC\uFF1F/Your parents work late. Where do you wait?|\u56FE\u4E66\u9986/Library 02040|\u64CD\u573A/Playground 02302|\u5E2E\u5C0F\u5356\u90E8\u6570\u96F6\u94B1/Count change at the shop 30020
-12|\u6691\u5047\u5F88\u957F\uFF0C\u96F6\u82B1\u94B1\u5F88\u5C11\u3002/A long summer with very little pocket money.|\u8DDF\u540C\u684C\u505A\u6821\u520A/Start a school paper 01043|\u9A91\u8F66\u53BB\u770B\u6D77/Cycle to the sea -15300|\u6446\u644A\u5356\u51B0\u68CD/Sell ice pops 50-102
-12|\u73ED\u4E3B\u4EFB\u8981\u9009\u4E00\u4E2A\u4EE3\u8868\u53C2\u52A0\u533A\u91CC\u7684\u6BD4\u8D5B\u3002/Your teacher needs a contestant for the district fair.|\u505A\u4E2A\u4F1A\u8BF4\u8BDD\u7684\u5783\u573E\u6876/Build a talking bin -12050|\u62A5\u540D\u957F\u8DD1/Run the race 01501|\u66FF\u5927\u5BB6\u62CD\u7EAA\u5FF5\u7167/Take team portraits 22003
-12|\u5B66\u6821\u7A81\u7136\u505C\u7535\uFF0C\u5168\u73ED\u6B22\u547C\u3002/Power cut! The whole class cheers.|\u5728\u9ED1\u677F\u753B\u8FDE\u73AF\u753B/Draw a comic 03032|\u7EC4\u7EC7\u6349\u8FF7\u85CF/Organize hide-and-seek 03303|\u51FA\u79DF\u624B\u7535\u7B52/Rent out flashlights 5000-2
-16|\u51CC\u6668\u4E00\u70B9\uFF0C\u73ED\u7EA7\u7FA4\u8FD8\u5728\u8BA8\u8BBA\u6700\u540E\u4E00\u9053\u9898\u3002/At 1 AM the class chat is stuck on one last problem.|\u518D\u7B97\u4E00\u904D/Keep trying 0-2-350|\u5173\u673A\u7761\u89C9/Switch off and sleep 03500|\u5F00\u8BED\u97F3\u7ED9\u5927\u5BB6\u8BB2\u9898/Tutor the class 01-234
-16|\u6821\u56ED\u4E50\u961F\u7F3A\u4E00\u4E2A\u4EBA\uFF0C\u79BB\u671F\u672B\u8003\u8FD8\u6709\u4E03\u5929\u3002/The band needs a member a week before finals.|\u7559\u6821\u590D\u4E60/Study 0-1-150|\u767B\u53F0\uFF0C\u54EA\u6015\u53EA\u4F1A\u6572\u4E09\u89D2\u94C1/Play the triangle 050-24|\u5E2E\u5FD9\u5356\u7968/Sell tickets 40013
-16|\u4F60\u559C\u6B22\u7684\u4EBA\u9012\u6765\u4E00\u672C\u540C\u5B66\u5F55\u3002/Your crush hands you a yearbook.|\u5199\u4E0B\u76EE\u6807\u5927\u5B66/Write your dream college 01040|\u5939\u4E00\u5C01\u4FE1/Slip in a letter 05004|\u8D34\u4E0A\u81EA\u5DF1\u5C0F\u5E97\u7684\u4E8C\u7EF4\u7801/Plug your online store 50-10-2
-18|\u5F55\u53D6\u901A\u77E5\u4E66\u5230\u4E86\u3002\u8868\u54E5\u4E5F\u53D1\u6765\u4E00\u5F20\u53BB\u6DF1\u5733\u7684\u8F66\u7968\u3002/An admission letter arrives with a ticket to join your cousin in Shenzhen.|\u8BFB\u5927\u5B66/Go to college -61-272|\u8DDF\u8868\u54E5\u505A\u751F\u610F/Join your cousin 80-223|\u5E26\u4E0A\u80CC\u5305\u53BB\u8FDC\u65B9/Take a gap year -57412
-18|\u5BB6\u91CC\u53EA\u591F\u652F\u6301\u4F60\u505A\u4E00\u4EF6\u4E8B\u3002/Your family can fund one big move.|\u5B66\u4E00\u95E8\u6280\u672F/Learn a trade -41080|\u8FDB\u57CE\u5F53\u5B66\u5F92/Apprentice in town 60-133|\u53BB\u5C71\u6751\u652F\u6559/Teach in a village -25325
-18|\u6BD5\u4E1A\u5178\u793C\u4E0A\uFF0C\u6821\u957F\u8BF4\u4E16\u754C\u5F88\u5927\u3002\u4F60\u60F3\u5148\u53BB\u54EA\u91CC\uFF1F/The principal says the world is vast. First stop?|\u7701\u57CE\u7684\u5927\u5B66/City university -52070|\u6D77\u8FB9\u7684\u5DE5\u5382/Coastal factory 71-321|\u5DE1\u6F14\u7684\u5927\u5DF4/Tour bus -36024
-22|\u7B2C\u4E00\u5F20\u5DE5\u724C\u6302\u5728\u80F8\u524D\u3002\u4E0A\u9762\u5370\u7740\u4EC0\u4E48\uFF1F/Your first work badge. What does it say?|\u7814\u53D1\u90E8/Research 30-250|\u9500\u552E\u90E8/Sales 60-215|\u521B\u610F\u5DE5\u4F5C\u5BA4/Creative studio -15032
-22|\u62DB\u8058\u4F1A\u5FEB\u6563\u573A\u4E86\uFF0C\u624B\u91CC\u6709\u4E09\u5F20\u540D\u7247\u3002/Three business cards left at the job fair.|\u5B9E\u9A8C\u5BA4/Laboratory 2-1-160|\u8D38\u6613\u516C\u53F8/Trading company 71-303|\u72EC\u7ACB\u6742\u5FD7/Indie magazine 14033
-22|\u623F\u79DF\u660E\u5929\u5230\u671F\uFF0C\u4ECA\u5929\u6536\u5230\u4E09\u4EFD\u9080\u8BF7\u3002/Rent is due tomorrow. Three offers arrive.|\u8F6F\u4EF6\u5DE5\u7A0B\u5E08/Developer 50-340|\u623F\u4EA7\u7ECF\u7EAA/Broker 70-314|\u6444\u5F71\u52A9\u7406/Photo assistant 24023
-25|\u5408\u79DF\u7684\u5BA4\u53CB\u8981\u642C\u8D70\u4E86\u3002/Your flatmate is moving out.|\u72EC\u4F4F\uFF0C\u4E66\u623F\u7EC8\u4E8E\u5F52\u6211/Keep a private study -63030|\u642C\u56DE\u5BB6\u4F4F/Move home 6-1202|\u9080\u8BF7\u670B\u53CB\u5408\u79DF/Share with friends 03004
-25|\u4F60\u7B2C\u4E00\u6B21\u62FF\u5230\u5E74\u7EC8\u5956\u3002/Your first annual bonus.|\u62A5\u591C\u6821/Take night classes -30-260|\u5B58\u9996\u4ED8/Save for a home 70000|\u5E26\u7238\u5988\u5750\u98DE\u673A/Fly with your parents -45405
-25|\u5468\u672B\u7684\u95F9\u949F\u54CD\u4E86\uFF0C\u624B\u673A\u6709\u4E09\u6761\u672A\u8BFB\u3002/Saturday alarm. Three unread messages.|\u53BB\u542C\u884C\u4E1A\u8BB2\u5EA7/Attend a seminar 00043|\u63A5\u4E2A\u6025\u5355/Take a rush job 7-2-300|\u8D74\u4E00\u573A\u4E45\u8FDD\u7684\u7EA6/Meet an old flame -25205
-28|\u670B\u53CB\u60F3\u62C9\u4F60\u521B\u4E1A\u3002\u529E\u516C\u5BA4\u5728\u4ED6\u5BB6\u53A8\u623F\uFF0C\u4F1A\u8BAE\u5BA4\u662F\u9633\u53F0\u3002/A friend wants to start up in his kitchen. Meetings on the balcony.|\u8F9E\u804C\u5165\u4F19/Go all in -82-443|\u4FDD\u4F4F\u5DE5\u8D44/Keep the salary 70-110|\u53EA\u505A\u5468\u672B\u987E\u95EE/Advise on weekends 32-224
-28|\u4F60\u5199\u7684\u5DE5\u5177\u4E00\u591C\u7206\u7EA2\uFF0C\u6709\u4EBA\u613F\u610F\u6536\u8D2D\u3002/Your little app went viral. Someone wants to buy it.|\u81EA\u5DF1\u6210\u7ACB\u516C\u53F8/Found a company -73-442|\u5356\u6389\u7248\u6743/Sell the rights 92000|\u514D\u8D39\u5F00\u6E90/Open source it 04046
-28|\u5DF7\u53E3\u7684\u8001\u5E97\u8981\u8F6C\u8BA9\uFF0C\u8001\u677F\u8FDE\u732B\u4E00\u8D77\u9001\u3002/The corner shop is for sale. Cat included.|\u63A5\u624B\u5C0F\u5E97/Buy the shop -94-323|\u7EE7\u7EED\u4E0A\u73ED/Stay employed 60110|\u9886\u517B\u732B\uFF0C\u5E97\u5C31\u7B97\u4E86/Just take the cat -26202
-32|\u4E00\u5F20\u4E24\u4EBA\u4EFD\u7684\u8F66\u7968\uFF0C\u76EE\u7684\u5730\u7531\u4F60\u51B3\u5B9A\u3002/A ticket for two. Pick a destination.|\u53BB\u5916\u5730\u8C08\u5927\u5355/Pitch a big client 7-1-32-2|\u56DE\u8001\u5BB6\u770B\u7236\u6BCD/Visit family -24206|\u53BB\u6D77\u5C9B\u4F11\u4E2A\u957F\u5047/Island break -66501
-32|\u4EB2\u53CB\u7FA4\u7A81\u7136\u5B89\u9759\u4E86\uFF0C\u4ECA\u5929\u662F\u5988\u5988\u751F\u65E5\u3002/The family chat goes quiet. It's Mum's birthday.|\u8F6C\u5927\u7EA2\u5305\uFF0C\u7EE7\u7EED\u5F00\u4F1A/Send cash, keep working 40-12-2|\u4E70\u83DC\u56DE\u5BB6\u505A\u996D/Cook at home -14207|\u5E26\u5979\u53BB\u6CE1\u6E29\u6CC9/Hot springs -45503
-32|\u5A5A\u793C\u8BF7\u67EC\u548C\u51FA\u5DEE\u901A\u77E5\u649E\u4E86\u65E5\u671F\u3002/A wedding and a work trip clash.|\u8D76\u98DE\u673A/Take the flight 80-22-4|\u7ED9\u8001\u53CB\u5F53\u8BC1\u5A5A\u4EBA/Toast the couple -15006|\u4E24\u5934\u90FD\u53BB/Do both 43-514
-36|\u516C\u53F8\u8981\u7528 AI \u63A5\u7BA1\u4F60\u7684\u5DE5\u4F5C\uFF0C\u8BF7\u4F60\u8D1F\u8D23\u57F9\u8BAD\u5B83\u3002/Train the AI taking over your job.|\u6559\u5B8C\u62FF\u8865\u507F/Take severance 9-2000|\u8F6C\u53BB\u5F00\u53D1 AI/Build AI 30-370|\u5F00\u8BFE\u6559\u5927\u5BB6\u8DDF AI \u76F8\u5904/Teach AI etiquette 34024
-36|\u884C\u4E1A\u6D17\u724C\uFF0C\u8001\u677F\u628A\u4F60\u53EB\u8FDB\u529E\u516C\u5BA4\u3002/A shake-up. The boss calls you in.|\u62FF\u94B1\u79BB\u5F00/Take a payout 81-100|\u63A5\u624B\u6700\u96BE\u7684\u9879\u76EE/Lead the hardest project 4-1-56-1|\u5E26\u56E2\u961F\u72EC\u7ACB/Spin out a team -33045
-36|\u4F60\u88AB\u9080\u8BF7\u53BB\u6BCD\u6821\u8BB2\u6210\u529F\u7ECF\u9A8C\uFF0C\u53EF\u4F60\u6628\u665A\u521A\u5931\u4E1A\u3002/Your old school wants a success story. You lost your job yesterday.|\u63A5\u4E0B\u5E26\u8D27\u5E7F\u544A/Sell sponsored goods 8-100-3|\u95ED\u5173\u5B66\u4E60/Go back to school -32080|\u8BB2\u4E00\u6B21\u5931\u8D25\u7684\u7ECF\u9A8C/Talk about failure 05036
-41|\u94F6\u884C\u8BF4\u4F60\u53EF\u4EE5\u63D0\u524D\u8FD8\u8D37\u3002\u5B69\u5B50\u8BF4\u4F60\u53EF\u4EE5\u65E9\u70B9\u56DE\u5BB6\u3002/The bank wants early repayment. Your kid wants you home early.|\u591A\u63A5\u9879\u76EE/Work double shifts 9-2-41-3|\u6BCF\u5929\u516D\u70B9\u79BB\u5F00/Leave at six -25306|\u6362\u53BB\u90CA\u533A\u751F\u6D3B/Move out of town -44512
-41|\u955C\u5B50\u91CC\u53D1\u73B0\u7B2C\u4E00\u6839\u767D\u5934\u53D1\u3002/Your first grey hair.|\u62CD\u6210\u77ED\u89C6\u9891\u63A5\u5E7F\u544A/Monetize the moment 62001|\u548C\u4F34\u4FA3\u67D3\u4E00\u5934\u84DD\u53D1/Go blue together -26005|\u5F00\u59CB\u6668\u8DD1/Start jogging 02700
-41|\u4F60\u5728\u533B\u9662\u6392\u961F\u65F6\u63A5\u5230\u5BA2\u6237\u7535\u8BDD\u3002/A client calls while you wait at the clinic.|\u6539\u5929\u518D\u6765/Come back later 70-600|\u8BF7\u670B\u53CB\u66FF\u73ED/Ask a friend to cover -12304|\u5173\u673A\u505A\u5168\u9762\u68C0\u67E5/Get a full checkup -41800
-48|\u8001\u5BB6\u7684\u9662\u5B50\u8981\u62C6\u4E86\uFF0C\u95E8\u6846\u4E0A\u8FD8\u6709\u4F60\u5C0F\u65F6\u5019\u7684\u8EAB\u9AD8\u3002/Your childhood home faces demolition. Your height marks are still there.|\u7B7E\u5B57\u62FF\u94B1/Take the money 9-300-2|\u62C6\u4E0B\u95E8\u6846\u5E26\u56DE\u5BB6/Save the doorframe -14004|\u62CD\u4E00\u90E8\u7EAA\u5F55\u7247/Film a documentary -35053
-48|\u5C0F\u5B66\u540C\u5B66\u7FA4\u91CC\u6709\u4EBA\u53D1\u4E86\u4E00\u5F20\u6A21\u7CCA\u7684\u5408\u5F71\u3002/A blurry school photo appears in the group chat.|\u987A\u624B\u53D1\u540D\u7247/Send a business card 50-10-1|\u7EC4\u7EC7\u805A\u4F1A/Plan a reunion -25006|\u4FEE\u590D\u65E7\u7167\u7247/Restore the photo 04042
-48|\u4E00\u4F4D\u5E74\u8F7B\u4EBA\u95EE\u4F60\uFF0C\u600E\u6837\u624D\u80FD\u5C11\u8D70\u5F2F\u8DEF\uFF1F/A young colleague asks for a shortcut.|\u63A8\u8350\u4ED8\u8D39\u8BFE\u7A0B/Sell a course 6-100-2|\u505A\u4ED6\u7684\u5BFC\u5E08/Become a mentor 03-136|\u7EA6\u4ED6\u4E00\u8D77\u53BB\u722C\u5C71/Hike together -14502
-55|\u65B0\u6765\u7684\u4E3B\u7BA1\u6BD4\u4F60\u5C0F\u4E86\u6574\u6574\u4E00\u8F6E\u3002/Your new boss is twelve years younger.|\u518D\u62FC\u4E00\u6B21\u664B\u5347/Push for promotion 9-2-44-1|\u6539\u6210\u6BCF\u5468\u5DE5\u4F5C\u4E09\u5929/Work three days a week -45403|\u5F00\u4E00\u5BB6\u793E\u533A\u4E66\u5E97/Open a bookshop -75035
-55|\u4F53\u68C0\u62A5\u544A\u548C\u730E\u5934\u90AE\u4EF6\u540C\u65F6\u5230\u8FBE\u3002/A health report and a job offer arrive together.|\u63A5\u53D7\u5916\u6D3E/Relocate for work 90-42-3|\u5F00\u59CB\u6E38\u6CF3/Take up swimming -23701|\u505A\u72EC\u7ACB\u987E\u95EE/Consult independently 33033
-55|\u4E00\u7B14\u5B9A\u671F\u5B58\u6B3E\u5230\u671F\u4E86\u3002/Your savings mature.|\u7EE7\u7EED\u5B58\u94B1/Keep saving 70000|\u4E70\u8F86\u623F\u8F66/Buy a camper -86404|\u8D44\u52A9\u5B66\u751F/Fund a scholarship -65026
-62|\u9000\u4F11\u7B2C\u4E00\u5929\uFF0C\u65E9\u4E0A\u516D\u70B9\u81EA\u7136\u9192\u4E86\u3002/First day retired. Wide awake at six.|\u56DE\u53BB\u8FD4\u8058/Go back part time 60-220|\u53BB\u516C\u56ED\u7EC3\u62F3/Try tai chi 03603|\u5199\u56DE\u5FC6\u5F55/Write a memoir 05051
-62|\u8001\u5E74\u5927\u5B66\u62A5\u540D\uFF0C\u53EA\u5269\u4E09\u4E2A\u540D\u989D\u3002/Three spots left in community college.|\u76F4\u64AD\u5356\u8D27/Live selling 61-101|\u5E7F\u573A\u821E/Dance 04505|\u5929\u6587\u5B66/Astronomy -15050
-62|\u90BB\u5C45\u8BF7\u4F60\u5E2E\u5FD9\u7167\u987E\u4E00\u5468\u7684\u72D7\u3002/The neighbour needs a dog sitter.|\u5F00\u5BA0\u7269\u5BC4\u517B\u5E97/Board pets for pay 52-102|\u6BCF\u5929\u905B\u4E09\u904D/Walk three times daily 04503|\u7ED9\u72D7\u753B\u8096\u50CF/Paint dog portraits -14042
-70|\u5B59\u8F88\u8BF4\u4F60\u7684\u8868\u60C5\u5305\u8FC7\u65F6\u4E86\u3002/The kids say your memes are ancient.|\u6210\u7ACB\u94F6\u53D1\u81EA\u5A92\u4F53/Launch a senior channel 43-123|\u8BA9\u4ED6\u4EEC\u6559\u4F60/Learn from them 04125|\u7EE7\u7EED\u53D1\u5F00\u82B1\u7684\u65E9\u5B89\u56FE/Keep sending flowers 05200
-70|\u9662\u5B50\u91CC\u90A3\u68F5\u6811\u4ECA\u5E74\u7ED3\u4E86\u597D\u591A\u679C\u5B50\u3002/A bumper crop on your old tree.|\u4E0A\u7F51\u5356\u679C\u9171/Sell jam online 52020|\u6328\u5BB6\u6328\u6237\u9001/Share with neighbours 03206|\u6811\u4E0B\u642D\u4E2A\u540A\u5E8A/Put up a hammock -15300
-70|\u7535\u68AF\u91CC\u6709\u4EBA\u8BA4\u51FA\u4F60\uFF0C\u8BF4\u662F\u4F60\u5E74\u8F7B\u65F6\u7684\u7C89\u4E1D\u3002/Someone in the lift remembers your glory days.|\u7B7E\u540D\u6536\u8D39/Charge for autographs 5-100-2|\u8BF7\u4ED6\u559D\u8336/Invite them for tea -15005|\u7B11\u7740\u8D70\u697C\u68AF\u56DE\u5BB6/Smile and take the stairs 03500
-78|\u6574\u7406\u62BD\u5C49\u65F6\uFF0C\u7FFB\u51FA\u4E00\u5C01\u5199\u7ED9\u672A\u6765\u7684\u4FE1\u3002/A letter to your future self turns up.|\u7ED9\u4E0B\u4E00\u4EE3\u7559\u4E00\u5C01/Write to the next generation 03025|\u5BC4\u7ED9\u5931\u8054\u7684\u8001\u670B\u53CB/Mail an old friend 05006|\u6298\u6210\u7EB8\u98DE\u673A\u653E\u98DE/Fold a paper plane 06300
-78|\u6700\u540E\u4E00\u672C\u76F8\u518C\u8FD8\u5DEE\u4E00\u5F20\u7167\u7247\u3002/One empty space in the last album.|\u62CD\u4E0B\u6BD5\u751F\u4F5C\u54C1/Photograph your life's work 04041|\u62CD\u4E00\u5F20\u5168\u5BB6\u798F/Gather the family 05005|\u62CD\u7A97\u5916\u7684\u65E5\u843D/Capture the sunset 06300
-78|\u5C0F\u533A\u5F81\u96C6\u4E00\u53E5\u8BDD\uFF0C\u523B\u5728\u65B0\u957F\u6905\u4E0A\u3002/The park needs words for a new bench.|\u597D\u5947\u5FC3\u6CA1\u6709\u9000\u4F11\u5E74\u9F84/Curiosity never retires 04040|\u5750\u8FD1\u4E00\u70B9\uFF0C\u542C\u4F60\u8BF4\u8BF4/Come closer, tell me more 04006|\u4ECA\u5929\u4E5F\u503C\u5F97\u6652\u592A\u9633/Enjoy the sun today 05400`.split(`
-`).map(e=>e.split("|")),L="\u8D22\u5BCC/Money|\u5E78\u798F/Joy|\u5065\u5EB7/Health|\u5B66\u8BC6/Skill|\u4EBA\u7F18/Bonds".split("|"),fe="\u7406\u8D22\u9AD8\u624B/Saver|\u4E50\u5929\u6D3E/Optimist|\u94C1\u4EBA/Iron lungs|\u795E\u7AE5/Prodigy|\u4E07\u4EBA\u8FF7/Charmer|\u70B9\u77F3\u6210\u91D1/Midas|\u7B11\u53E3\u5E38\u5F00/Joker|\u8010\u529B\u738B/Runner|\u4E66\u866B/Bookworm|\u70ED\u5FC3\u80A0/Helper|\u7EE7\u627F\u4EBA/Heir|\u677E\u5F1B\u611F/Zen|\u8FD0\u52A8\u5065\u5C06/Athlete|\u8FC7\u76EE\u4E0D\u5FD8/Recall|\u793E\u4EA4\u8FBE\u4EBA/Connector|\u5546\u4E1A\u9B3C\u624D/Trader|\u6D6A\u6F2B\u4E3B\u4E49/Romantic|\u517B\u751F\u4E13\u5BB6/Wellness|\u7814\u7A76\u72C2/Scholar|\u5929\u751F\u9886\u8896/Leader|\u7CBE\u6253\u7EC6\u7B97/Thrifty|\u5F00\u5FC3\u679C/Sunshine|\u65E9\u7761\u8FBE\u4EBA/Early bird|\u81EA\u5B66\u6210\u624D/Self-taught|\u597D\u90BB\u5C45/Neighbour|\u91D1\u996D\u7897/Job security|\u5E7D\u9ED8\u611F/Wit|\u957F\u5BFF\u57FA\u56E0/Longevity|\u597D\u5947\u5FC3/Curiosity|\u4EBA\u8109\u738B/Networker|\u521B\u4E1A\u5BB6/Founder|\u77E5\u8DB3\u5E38\u4E50/Contentment|\u5065\u8EAB\u72C2/Fitness fan|\u53D1\u660E\u5BB6/Inventor|\u8001\u597D\u4EBA/Kind soul|\u8D22\u8FD0\u4EA8\u901A/Fortune|\u5927\u5668\u665A\u6210/Late bloom|\u8D8A\u8001\u8D8A\u5F3A/Second wind|\u7EC8\u8EAB\u5B66\u4E60/Lifelong learner|\u5FD8\u5E74\u4EA4/Old soul".split("|"),Ce=["\u591A\u5E74\u540E\uFF0C\u4F60\u8FD8\u5728\u7528\u7AE5\u5E74\u7684\u753B\u9762\u8BB2\u6545\u4E8B\u3002/Childhood images still feed your stories.|\u4F60\u5728\u64CD\u573A\u8BA4\u8BC6\u7684\u4EBA\u62C9\u4F60\u8FDB\u4E86\u7403\u961F\u3002/Playground friends recruit you.|\u7B2C\u4E00\u7B14\u79EF\u84C4\u6210\u4E86\u4F60\u7684\u5E94\u6025\u91D1\u3002/Early savings become a safety net.","\u8001\u5E08\u4FDD\u5B58\u7684\u4F5C\u54C1\u5E2E\u4F60\u62FF\u5230\u4E86\u63A8\u8350\u4FE1\u3002/Your teacher writes a reference.|\u540C\u4F34\u81F3\u4ECA\u8BB0\u5F97\u90A3\u4E2A\u590F\u5929\u3002/Your friends still talk about that summer.|\u5F53\u5E74\u7684\u5C0F\u4E70\u5356\u8BA9\u4F60\u5B66\u4F1A\u4E86\u8C08\u4EF7\u3002/Your first deal taught you to negotiate.","\u90A3\u665A\u5B66\u4F1A\u7684\u65B9\u6CD5\uFF0C\u4ECA\u5929\u6D3E\u4E0A\u4E86\u7528\u573A\u3002/That late lesson pays off.|\u4F60\u5B66\u4F1A\u4E86\u4E3A\u559C\u6B22\u7684\u4E8B\u7559\u65F6\u95F4\u3002/You make time for what you love.|\u8001\u540C\u5B66\u6210\u4E86\u4F60\u7684\u7B2C\u4E00\u6279\u987E\u5BA2\u3002/Classmates become your first customers.","\u5F53\u5E74\u7684\u5B66\u4E60\u8BA9\u4F60\u8DE8\u8FC7\u62DB\u8058\u95E8\u69DB\u3002/Your training gets you through screening.|\u65E9\u51E0\u5E74\u4E0A\u73ED\uFF0C\u6512\u51FA\u4E86\u7B2C\u4E00\u6876\u91D1\u3002/Starting early earns a nest egg.|\u8FDC\u65B9\u7ED3\u4EA4\u7684\u670B\u53CB\u5BC4\u6765\u4E86\u9080\u8BF7\u51FD\u3002/Friends from afar invite you back.","\u6280\u672F\u79EF\u7D2F\u6362\u6765\u4E13\u5229\u8D39\u3002/Your technical experience earns royalties.|\u8001\u5BA2\u6237\u5E26\u6765\u4E86\u65B0\u8BA2\u5355\u3002/A client sends new orders.|\u4F60\u7684\u4F5C\u54C1\u88AB\u5370\u4E0A\u57CE\u5E02\u660E\u4FE1\u7247\u3002/Your work appears on postcards.","\u72EC\u7ACB\u5B66\u4E60\u7EC8\u4E8E\u6709\u4E86\u56DE\u62A5\u3002/Private study pays off.|\u7701\u4E0B\u7684\u94B1\u6551\u4E86\u4E00\u6B21\u6025\u3002/Savings cover an emergency.|\u8EAB\u8FB9\u6709\u4EBA\u8BB0\u5F97\u4F60\u7684\u751F\u65E5\u3002/Someone remembers your birthday.","\u4F60\u521B\u529E\u7684\u751F\u610F\u7EC8\u4E8E\u6709\u4E86\u56DE\u5934\u5BA2\u3002/Your venture wins repeat customers.|\u7A33\u5B9A\u7684\u6536\u5165\u5E2E\u4F60\u6E21\u8FC7\u6DE1\u5B63\u3002/Steady income gets you through a slow season.|\u7559\u7ED9\u81EA\u5DF1\u7684\u65F6\u95F4\u6162\u6162\u6709\u4E86\u56DE\u62A5\u3002/Time for yourself starts to pay off.","\u5BA2\u6237\u8BB0\u5F97\u4F60\u5F53\u5E74\u7684\u90A3\u6B21\u5954\u6CE2\u3002/Your client remembers your effort.|\u4E00\u5BB6\u4EBA\u8FD8\u5728\u804A\u90A3\u6B21\u76F8\u805A\u3002/The reunion still comes up at dinner.|\u77ED\u6682\u7684\u5598\u606F\u8BA9\u4F60\u91CD\u65B0\u6709\u4E86\u7CBE\u795E\u3002/A break restores your energy.","\u624B\u5934\u7684\u73B0\u91D1\u5E2E\u4F60\u6293\u4F4F\u4E00\u6B21\u4F4E\u4EF7\u8F6C\u8BA9\u3002/Cash lets you seize a bargain.|\u65B0\u6280\u672F\u6210\u4E86\u4F60\u7684\u62A4\u57CE\u6CB3\u3002/New skills protect your job.|\u540C\u884C\u5F00\u59CB\u4E3B\u52A8\u627E\u4F60\u5408\u4F5C\u3002/Peers seek you out.","\u52A0\u73ED\u8D39\u5230\u8D26\uFF0C\u8170\u4E5F\u5F00\u59CB\u6297\u8BAE\u3002/Overtime pays. Your back protests.|\u6709\u4EBA\u613F\u610F\u966A\u4F60\u53BB\u533B\u9662\u6392\u961F\u3002/Someone waits with you at the clinic.|\u8EAB\u4F53\u8BB0\u4F4F\u4E86\u4F60\u505A\u7684\u6539\u53D8\u3002/Your body rewards the change.","\u90A3\u7B14\u6536\u5165\u8FD8\u5728\u751F\u5229\u606F\u3002/That money still earns interest.|\u6709\u4EBA\u628A\u4F60\u5F53\u5E74\u8BF4\u8FC7\u7684\u8BDD\u5199\u8FDB\u4E86\u4E66\u91CC\u3002/Someone quotes you in a book.|\u65E7\u65E5\u7684\u5174\u8DA3\u627E\u5230\u4E86\u65B0\u89C2\u4F17\u3002/An old passion finds an audience.","\u8D26\u4E0A\u7684\u6570\u5B57\u6210\u4E86\u9000\u4F11\u5E95\u6C14\u3002/Your balance makes retirement easier.|\u4F60\u53C8\u80FD\u4E00\u53E3\u6C14\u722C\u516D\u5C42\u697C\u4E86\u3002/You can climb six flights again.|\u540E\u6765\u6709\u4E2A\u5E74\u8F7B\u4EBA\u4E13\u7A0B\u6765\u611F\u8C22\u4F60\u3002/A young visitor comes to thank you.","\u517B\u8001\u91D1\u4E4B\u5916\u53C8\u6709\u4E86\u6536\u5165\u3002/Extra income supplements your pension.|\u4F60\u8BA4\u8BC6\u4E86\u4E00\u7FA4\u6BCF\u5929\u89C1\u9762\u7684\u670B\u53CB\u3002/You now meet friends every day.|\u4F60\u7B2C\u4E00\u6B21\u6536\u5230\u964C\u751F\u4EBA\u7684\u8BFB\u8005\u6765\u4FE1\u3002/Your first fan letter arrives.","\u7B2C\u4E00\u6B21\u6709\u4EBA\u7528\u624B\u673A\u7ED9\u4F60\u6253\u8D4F\u3002/Your first digital tip arrives.|\u95E8\u53E3\u591A\u4E86\u51E0\u53CC\u5E38\u6765\u7684\u62D6\u978B\u3002/More slippers for regular visitors.|\u60A0\u95F2\u7684\u5348\u540E\u6210\u4E86\u4E60\u60EF\u3002/Slow afternoons become a habit."].map(e=>e.split("|")),Ie=["00040 00303 50000","00050 03003 50000","00040 04000 30002","50030 70000 03004","60000 50002 04003","00050 50000 04003","90000 60000 04300","60000 04004 03500","60000 40040 30005","70-400 03005 00600","50000 04004 03004","60000 00600 03005","50000 00205 05010","40000 03005 04300"],K=`\u4F60\u968F\u624B\u53D1\u7684\u732B\u7167\u8D5A\u4E86\u7B2C\u4E00\u7B14\u7A3F\u8D39\u3002/A cat photo earns royalties.|40000
-\u81EA\u884C\u8F66\u4E22\u4E86\uFF0C\u8D70\u8DEF\u4E00\u4E2A\u6708\u5012\u662F\u7761\u5F97\u66F4\u597D\u4E86\u3002/Bike stolen. Walking helps you sleep.|-20300
-\u4F60\u5728\u96E8\u5929\u501F\u51FA\u4E00\u628A\u4F1E\uFF0C\u6536\u56DE\u4E24\u628A\u3002/You lend one umbrella and get two back.|02002
-\u4F60\u62A2\u5230\u4E00\u4E2A\u5927\u7EA2\u5305\uFF0C\u662F\u7FA4\u4E3B\u53D1\u9519\u4E86\u3002/A generous gift. Wrong group chat.|0-1000
-\u8DEF\u8FB9\u65E7\u4E66\u91CC\u6709\u4E00\u5F20\u5199\u6EE1\u6279\u6CE8\u7684\u5730\u56FE\u3002/A used book hides an annotated map.|01030
-\u7259\u533B\u8BF4\u4F60\u8BE5\u5C11\u5403\u7CD6\uFF0C\u94B1\u5305\u4E5F\u540C\u610F\u3002/Your dentist and wallet agree on less sugar.|-30200
-\u5C0F\u533A\u505C\u7535\uFF0C\u4F60\u7B2C\u4E00\u6B21\u770B\u6E05\u94F6\u6CB3\u3002/A blackout reveals the Milky Way.|03000
-\u8001\u540C\u5B66\u501F\u8D70\u7684\u94B1\u7EC8\u4E8E\u5230\u8D26\uFF0C\u5907\u6CE8\u662F\u300C\u5FD8\u4E86\u300D\u3002/A debt repaid. Memo reads \u201CForgot.\u201D|30001
-\u8FDE\u7EED\u4E0B\u96E8\uFF0C\u6652\u5728\u9633\u53F0\u7684\u8863\u670D\u53C8\u6D17\u4E86\u4E09\u904D\u3002/Rain washes your laundry three more times.|0-2000
-\u9694\u58C1\u88C5\u4FEE\uFF0C\u4F60\u88AB\u8FEB\u6210\u4E3A\u65E9\u8D77\u51A0\u519B\u3002/Renovations next door make you an early bird.|0-1-200
-\u793E\u533A\u4E49\u5356\uFF0C\u4F60\u7684\u624B\u4F5C\u7B2C\u4E00\u4E2A\u552E\u7F44\u3002/Your crafts sell out first at the fair.|21002
-\u4F60\u5E2E\u4EBA\u4FEE\u597D\u4E86\u6253\u5370\u673A\uFF0C\u4ECE\u6B64\u62E5\u6709\u7EC8\u8EAB\u552E\u540E\u5DE5\u4F5C\u3002/You fix a printer and earn a lifetime support job.|00-123
-\u516C\u4EA4\u5750\u8FC7\u7AD9\uFF0C\u53D1\u73B0\u4E00\u5BB6\u7EDD\u597D\u7684\u9762\u9986\u3002/You miss your stop and discover perfect noodles.|02000
-\u624B\u673A\u788E\u5C4F\uFF0C\u610F\u5916\u6212\u6389\u4E86\u7761\u524D\u5237\u89C6\u9891\u3002/A broken screen cures midnight scrolling.|-20300
-\u4F60\u5728\u516C\u56ED\u6361\u5230\u4E00\u679A\u6765\u81EA\u660E\u5E74\u7684\u786C\u5E01\u3002/A coin in the park bears next year's date.|03020`.split(`
-`).map(e=>e.split("|")),q="\u5DE5\u7A0B\u5E08/Engineer|\u7814\u7A76\u5458/Researcher|\u5F00\u53D1\u8005/Developer|\u9500\u552E\u7ECF\u7406/Sales manager|\u8D38\u6613\u5546/Trader|\u7ECF\u7EAA\u4EBA/Broker|\u8BBE\u8BA1\u5E08/Designer|\u7F16\u8F91/Editor|\u6444\u5F71\u5E08/Photographer|\u521B\u59CB\u4EBA/Founder|\u8F6F\u4EF6\u8001\u677F/App owner|\u5E97\u4E3B/Shopkeeper|\u8BB2\u5E08/Lecturer|\u987E\u95EE/Consultant|\u4F5C\u5BB6/Writer".split("|"),P="\u53E6\u4E00\u6247\u95E8/The other door|\u767E\u5C81\u6765\u4FE1/Century letter|\u767D\u624B\u8D77\u5BB6/Self-made|\u5BB6\u6709\u706F\u706B/Home lights|\u4EBA\u95F4\u9526\u9CA4/Lucky star|\u4E00\u4EE3\u5B97\u5E08/Master|\u81EA\u5728\u5982\u98CE/Free spirit|\u8001\u5F53\u76CA\u58EE/Still strong|\u670B\u53CB\u904D\u5929\u4E0B/Friends everywhere|\u91D1\u8272\u5E74\u534E/Golden years|\u5FC3\u6709\u4F59\u6656/Afterglow|\u8857\u89D2\u4F20\u5947/Local legend|\u7EB8\u4E0A\u6625\u79CB/Ink and time|\u6280\u672F\u5148\u950B/Pioneer|\u5546\u6D77\u6D6E\u6C89/Tides of trade|\u521B\u9020\u4E4B\u624B/Maker|\u9000\u800C\u4E0D\u4F11/Encore|\u6EE1\u56ED\u6843\u674E/Mentor|\u5C71\u6D77\u4E4B\u95F4/Far horizons|\u5E73\u51E1\u4E4B\u5149/Everyday light".split("|"),me=e=>e.match(/-?\d/g).map(Number),g=pe.filter((e,t)=>t%3===0).map(e=>+e[0]);function te(e,t){let o=e+Math.imul(t+1,2654435769)|0;return o=Math.imul(o^o>>>16,569420461),o=Math.imul(o^o>>>15,1935289751),((o^o>>>15)>>>0)/4294967296}function V(e,t){const o=Math.floor(e/5);return[10,7,5,4,3,2,1,0][o]*(t===-1)+(t>=0&&[!1,t===3,t===6,t===9,t%5===0,t%4===0,t%3===0,t>=9][o]?[0,5,8,10,4,4,4,4][o]:0)}function T(e,t){const o=a=>te(e.seed,a),s=a=>Math.floor(o(a)*3),n=[10,34,65,8,15].map((a,i)=>a+e.points[i]*2);function l(a){for(const i of e.cards)n[i%5]+=V(i,a)}l(-1);let u=!1,h,p=[],S=n.slice(),F,E;const G=K.slice(0,14).sort((a,i)=>o(90+K.indexOf(a))-o(90+K.indexOf(i)));function c(a){me(a).forEach((i,y)=>n[y]+=i)}for(let a=0;a<=t.length&&a<15;a++){let i=t[a],y=s(a),v=pe[a*3+y],R=n.slice(),A=[];const k=e.rules===2&&ye[a]?Fe(a,t,u):null;k&&(v=k.scene);const I=e.rules===2&&a===5?oe(e.cards):null;if(I){const m=["60-213","-26102","-12401","-22-160","-13016"];v=[...v,"\u2726 "+I+" "+m[Math.min(...e.cards.map(x=>x%5))]]}const O=k?.source;if(i===void 0)return{stats:n,rows:p,scene:v,start:S,job:h,source:O};if(!Number.isInteger(i)||i<0||!v[i+2])throw Error("Invalid decision");A.push([-1,k?k.answers[i]:i===3?"\u4F60\u4EEC\u7684\u7B2C\u4E00\u7B14\u7ECF\u8D39\u6765\u81EA\u4E00\u573A\u65E7\u7269\u4E49\u5356\u3002/A jumble sale funds your first project.":Oe[a*3+y][i]]),c(v[i+2].split(" ").pop()),l(a),a===4&&(h=i*3+y),a===6&&!i&&(h=9+y),a===8&&i===2&&(h=12),k&&a===10&&i===0&&(h=13),a===11&&i===2&&y===1&&(h=13),a===12&&i===2&&(k||!y)&&(h=14);for(const m of[a-3,...a===7?[6]:a===14?[12,13]:[]]){if(m<0||m===6&&a!==7)continue;const x=t[m];if(e.rules===2&&[8,10,12].includes(m)){m===12&&A.push([62,["\u6700\u540E\u4E00\u5F20\u5DE5\u8D44\u5355\u80CC\u9762\uFF0C\u5199\u6EE1\u4E86\u540C\u4E8B\u7684\u795D\u798F\u3002/Your last payslip is covered in good wishes.","\u90A3\u5F20\u5408\u5F71\u91CC\uFF0C\u5DF2\u7ECF\u6709\u4E86\u4E09\u4EE3\u4EBA\u3002/Three generations in one reunion photo.","\u90AE\u5DEE\u9001\u6765\u7B2C\u4E00\u4E2A\u964C\u751F\u8BFB\u8005\u7684\u624B\u5199\u4FE1\u3002/A handwritten letter from a reader arrives."][x]]);continue}if(m===5&&x===3){A.push([25,"\u4F60\u4EEC\u7684\u5C0F\u9879\u76EE\u6536\u5230\u7B2C\u4E00\u7B14\u7EED\u7EA6\u91D1\u3002/The first renewal arrives for your side project."]),c("43002");continue}let X=Ce[m][x],ee=Ie[m].split(" ")[x];if(m===6&&!x){const he=n[3]+n[4]+o(55)*45;he<79?(u=!0,X="\u8BA2\u5355\u6CA1\u7EED\u4E0A\uFF0C\u4F60\u5173\u4E86\u5E97\uFF0C\u7528\u4E86\u4E24\u5E74\u8FD8\u503A\u3002/Orders dry up. Two years paying debts.",ee="-9-5-102",h=t[4]*3+s(4)):he>106&&(X="\u8001\u987E\u5BA2\u5E26\u6765\u4E00\u7B14\u5927\u5355\uFF0C\u4F60\u5F00\u4E86\u7B2C\u4E8C\u5BB6\u5206\u5E97\u3002/A referral funds a second location.",ee="94003",n[0]+=14)}A.push([g[m],X]),c(ee)}if(e.rules===2&&[10,12,14].includes(a)){const m=Le(t,u,a,i);A.push([28,m.text]),c(m.gain),m.resonates&&(c("02001"),A.push([0,"\u9ED8\u5951 \xB7 \u5E78\u798F +2\uFF0C\u4EBA\u7F18 +1/In sync \xB7 Joy +2, Bonds +1"]))}if(a%2===1){const m=G[a>>1];A.push([0,m[0]]),c(m[1])}a===13&&o(42)<.08&&A.push([0,K[14][0]]),a===14&&t[3]===2&&t[6]===2&&i===2&&A.push([0,"\u7EB8\u9875\u80CC\u9762\u5370\u7740\u4F60\u53E6\u4E00\u751F\u7684\u6307\u7EB9\u3002/On the back, fingerprints from your other life."]),n[1]-=a<4?1:2,n[4]-=a<4?0:1,n[2]-=a<8?0:3,n.forEach((m,x)=>n[x]=Math.max(0,Math.min(x===0?999:100,m))),p.push({scene:v,source:O,c:i,notes:A,stats:n.slice(),delta:n.map((m,x)=>m-R[x])})}if(t.length===15){const[a,i,y,v,R]=n;E=79+Math.floor((y-30)*.29+o(65)*5),E=Math.max(79,E),F=[t[3]===2&&t[6]===2&&t[14]===2,E>=100,a>=90&&S[0]<=18,e.rules===2?R>=86&&i>=82:R>=80&&i>=78,i>=93,v>=81,i>=76&&a<67,y>=83,R>=78,a>=100,i>=86,h>=9&&h<=11,h===14,h<3&&v>=60,h>=3&&h<6&&a>=65,h>=6&&h<9&&i>=70,h===13,h===12,t[3]===2,!0].findIndex(Boolean)}return{rows:p,stats:n,start:S,end:F,life:E,job:h}}const Oe=`\u7B2C\u4E00\u5377\u80F6\u5377\u5168\u662F\u7238\u5988\u7684\u80CC\u5F71\u3002/Your first roll is all photos of your parents walking ahead.|\u65B0\u5BB6\u7684\u5899\u4E0A\u591A\u4E86\u4E00\u4E2A\u7403\u5370\u3002/A ball print christens the new wall.|\u642C\u5BB6\u8DEF\u4E0A\uFF0C\u7BB1\u5B50\u54CD\u4E86\u4E00\u8DEF\u3002/The box jingles all the way.
-\u4F60\u7ED9\u6BCF\u4E2A\u4EBA\u90FD\u753B\u4E86\u4E24\u9897\u864E\u7259\u3002/You draw everyone with fangs.|\u4F60\u8F93\u4E86\u5F39\u73E0\uFF0C\u8D62\u4E86\u4E09\u4E2A\u670B\u53CB\u3002/You lose the marbles and win three friends.|\u4F60\u7ED9\u62BD\u5C49\u4E0A\u4E86\u4E24\u628A\u9501\u3002/Two locks on one drawer.
-\u7BA1\u7406\u5458\u66FF\u4F60\u7559\u4E86\u9760\u7A97\u7684\u5EA7\u4F4D\u3002/The librarian saves you a window seat.|\u56DE\u5BB6\u65F6\u819D\u76D6\u4E0A\u591A\u4E86\u5757\u521B\u53EF\u8D34\u3002/You go home with a bandaged knee.|\u8001\u677F\u7ED9\u4F60\u7684\u5DE5\u8D44\u662F\u4E00\u6839\u70E4\u80A0\u3002/Your pay is a sausage.
-\u521B\u520A\u53F7\u5370\u4E86\u516D\u4EFD\uFF0C\u7238\u5988\u5404\u4E70\u4E09\u4EFD\u3002/Six copies sold. Three to each parent.|\u6D77\u6BD4\u8BFE\u672C\u91CC\u7684\u84DD\u5F97\u591A\u3002/Bluer than any textbook.|\u6700\u540E\u4E24\u6839\u878D\u5316\u524D\u88AB\u4F60\u62A2\u6551\u8FDB\u4E86\u5634\u91CC\u3002/You save the last two from melting by eating them.
-\u5B83\u53EA\u4F1A\u8BF4\u300C\u522B\u6254\u4E86\u300D\u3002/It only says \u201CStop littering.\u201D|\u51B2\u7EBF\u65F6\u978B\u5E26\u5DF2\u7ECF\u6563\u4E86\u3002/You cross the line with untied laces.|\u5408\u7167\u91CC\u552F\u4E00\u7F3A\u5E2D\u7684\u4EBA\u662F\u4F60\u3002/You're missing from the group picture.
-\u6765\u7535\u65F6\uFF0C\u8001\u5E08\u4E5F\u5728\u7B49\u7ED3\u5C40\u3002/Even the teacher wants the next panel.|\u6700\u540E\u4E00\u4E2A\u540C\u5B66\u85CF\u5230\u4E86\u4E0A\u8BFE\u3002/One kid hides until class.|\u73ED\u4E3B\u4EFB\u6210\u4E86\u4F60\u7684\u6700\u5927\u5BA2\u6237\u3002/Your teacher rents the most.
-\u7B54\u6848\u662F\u96F6\u3002\u7761\u7720\u65F6\u95F4\u4E5F\u662F\u3002/Answer zero. Sleep also zero.|\u7B2C\u4E8C\u5929\uFF0C\u8001\u5E08\u8BF4\u8FD9\u9898\u8D85\u7EB2\u4E86\u3002/It wasn't even on the syllabus.|\u8BB2\u5230\u6700\u540E\uFF0C\u53EA\u6709\u6697\u604B\u7684\u4EBA\u8FD8\u5728\u7EBF\u3002/Only your crush stays online.
-\u4F60\u542C\u7740\u697C\u4E0B\u7684\u9F13\u58F0\u80CC\u5B8C\u4E86\u5355\u8BCD\u3002/You learn vocabulary to the beat downstairs.|\u4E00\u5171\u6572\u4E86\u4E09\u4E0B\uFF0C\u638C\u58F0\u6BD4\u6B4C\u8FD8\u957F\u3002/Three notes. Applause longer than the song.|\u4F60\u7B2C\u4E00\u6B21\u5728\u4E00\u5F20\u8868\u91CC\u7B97\u6E05\u4E86\u76C8\u4E8F\u3002/Your first profit and loss sheet.
-\u5BF9\u65B9\u5728\u65C1\u8FB9\u5199\u4E86\u300C\u6211\u4E5F\u662F\u300D\u3002/They add \u201CMe too.\u201D|\u7B2C\u4E8C\u5929\u4F60\u7684\u684C\u4E0A\u4E5F\u591A\u4E86\u5C01\u4FE1\u3002/A reply awaits on your desk.|\u5BF9\u65B9\u4E0B\u5355\u4E00\u652F\u7B14\uFF0C\u8981\u6C42\u5F53\u9762\u4EA4\u4ED8\u3002/They order a pen. In-person delivery only.
-\u5BBF\u820D\u516D\u4E2A\u4EBA\uFF0C\u4E94\u79CD\u53E3\u97F3\u3002/Six roommates. Five accents.|\u8868\u54E5\u628A\u4ED3\u5E93\u94A5\u5319\u4EA4\u7ED9\u4E86\u4F60\u3002/Your cousin hands you the warehouse keys.|\u7B2C\u4E00\u665A\u5C31\u5728\u8F66\u7AD9\u7761\u8FC7\u4E86\u5934\u3002/You oversleep at the station.
-\u4F60\u7B2C\u4E00\u6B21\u4FEE\u597D\u4E86\u5BB6\u91CC\u7684\u65E7\u7535\u6247\u3002/The old family fan works again.|\u5E08\u5085\u8BF4\u5148\u5B66\u4F1A\u542C\u673A\u5668\u7684\u58F0\u97F3\u3002/Your mentor teaches you to listen to machines.|\u7B2C\u4E00\u4E2A\u5B66\u751F\u6559\u4F60\u8BA4\u4E86\u5341\u4E8C\u79CD\u9E1F\u3002/Your first student teaches you twelve bird calls.
-\u4F60\u6210\u4E86\u5BB6\u91CC\u7B2C\u4E00\u4E2A\u5927\u5B66\u751F\u3002/First in the family at university.|\u591C\u73ED\u7ED3\u675F\uFF0C\u6D77\u4E0A\u521A\u597D\u65E5\u51FA\u3002/Sunrise at sea after the night shift.|\u7B2C\u4E00\u573A\u6F14\u51FA\u89C2\u4F17\u6BD4\u6F14\u5458\u5C11\u3002/More performers than spectators.
-\u7B2C\u4E00\u9879\u7814\u7A76\u662F\u600E\u4E48\u5F00\u6253\u5370\u673A\u3002/Your first study concerns the printer switch.|\u7B2C\u4E00\u5355\u662F\u5356\u7ED9\u81EA\u5DF1\u7684\u3002/Your first customer is you.|\u4F60\u7ED9\u5BA2\u6237\u505A\u4E86\u5341\u516B\u7248\u521D\u7A3F\u3002/Eighteen first drafts for one client.
-\u5B9E\u9A8C\u5931\u8D25\uFF0C\u8BB0\u5F55\u5374\u88AB\u5BFC\u5E08\u8868\u626C\u3002/Failed test. Excellent notes.|\u4F60\u5B66\u4F1A\u4E86\u7528\u4E09\u79CD\u8BED\u8A00\u50AC\u6B3E\u3002/You learn to chase invoices in three languages.|\u7B2C\u4E00\u6B21\u770B\u5230\u81EA\u5DF1\u7684\u540D\u5B57\u5370\u5728\u7EB8\u4E0A\u3002/Your first printed byline.
-\u4E0A\u7EBF\u7B2C\u4E00\u5929\uFF0C\u4FEE\u590D\u4E86\u81EA\u5DF1\u5199\u7684\u6F0F\u6D1E\u3002/First launch. First bug fix.|\u4F60\u8BB0\u4F4F\u4E86\u534A\u5EA7\u57CE\u7684\u6237\u578B\u3002/You memorize half the city's floor plans.|\u4F60\u625B\u4E86\u4E09\u4E2A\u6708\u706F\u67B6\u624D\u6478\u5230\u5FEB\u95E8\u3002/Three months carrying lights before your first shot.
-\u4E66\u684C\u5230\u8D27\uFF0C\u94B1\u5305\u7A7A\u4E86\u3002/Desk delivered. Wallet empty.|\u7701\u4E86\u623F\u79DF\uFF0C\u591A\u4E86\u665A\u5F52\u95E8\u7981\u3002/No rent. New curfew.|\u51B0\u7BB1\u5F00\u59CB\u6709\u4E24\u79CD\u53E3\u5473\u7684\u725B\u5976\u3002/Two kinds of milk in the fridge.
-\u4E0B\u73ED\u7684\u5730\u94C1\u6210\u4E86\u81EA\u4E60\u5BA4\u3002/Your train becomes a study hall.|\u4F60\u7ED9\u5B58\u6B3E\u8D26\u6237\u53D6\u540D\u53EB\u5BA2\u5385\u3002/You name the account Living Room.|\u5988\u5988\u62CD\u4E86\u4E00\u767E\u5F20\u4E91\u3002/Mum takes a hundred photos of clouds.
-\u6563\u573A\u65F6\uFF0C\u4F60\u62FF\u5230\u4E86\u8BB2\u5E08\u7684\u90AE\u7BB1\u3002/You get the speaker's email.|\u4EA4\u7A3F\u90A3\u4E00\u523B\uFF0C\u5468\u4E00\u4E5F\u5230\u4E86\u3002/Deadline met. Monday arrives.|\u4F60\u4EEC\u804A\u5230\u5E97\u5458\u628A\u6905\u5B50\u642C\u4E0A\u684C\u3002/You talk until the chairs go up.
-\u51B0\u7BB1\u8D34\u4E0A\u4E86\u7B2C\u4E00\u5F20\u8425\u4E1A\u6267\u7167\u3002/A business licence goes on the fridge.|\u4F60\u6309\u65F6\u9886\u5230\u5956\u91D1\uFF0C\u8BF7\u670B\u53CB\u5403\u4E86\u987F\u996D\u3002/You buy dinner with the bonus.|\u5468\u65E5\u7684\u9633\u53F0\u4E0A\u591A\u4E86\u4E00\u5F20\u6298\u53E0\u6905\u3002/A folding chair joins the balcony.
-\u4F60\u4ECE\u5199\u4EE3\u7801\u6539\u6210\u4E86\u5199\u5DE5\u8D44\u5355\u3002/You now write paychecks too.|\u5C3E\u6B3E\u5230\u8D26\uFF0C\u4F60\u5378\u8F7D\u4E86\u81EA\u5DF1\u7684\u8F6F\u4EF6\u3002/Final payment in. App uninstalled.|\u51CC\u6668\u6709\u4EBA\u4ECE\u5730\u7403\u53E6\u4E00\u7AEF\u63D0\u4EA4\u4E86\u66F4\u65B0\u3002/A stranger overseas ships a fix.
-\u5F00\u5F20\u7B2C\u4E00\u5929\uFF0C\u732B\u6BD4\u4F60\u5148\u6709\u4E86\u7C89\u4E1D\u3002/The cat gets fans before you do.|\u6BCF\u5929\u4E0A\u73ED\u8FD8\u662F\u7ED5\u8DEF\u770B\u732B\u3002/You detour past the cat before work.|\u732B\u5360\u4E86\u5E8A\uFF0C\u4F60\u5206\u5230\u4E86\u6C99\u53D1\u3002/The cat gets the bed. You get the sofa.
-\u7B7E\u5B57\u90A3\u652F\u7B14\u88AB\u4F60\u5E26\u56DE\u4E86\u5BB6\u3002/You keep the pen from the signing.|\u7238\u5988\u628A\u4E24\u5F20\u8F66\u7968\u538B\u5728\u73BB\u7483\u4E0B\u3002/Your parents frame the tickets.|\u4E09\u5929\u6CA1\u6709\u6253\u5F00\u5DE5\u4F5C\u7FA4\u3002/Three days without work chat.
-\u4F1A\u8BAE\u7ED3\u675F\u65F6\uFF0C\u86CB\u7CD5\u5DF2\u7ECF\u5207\u5B8C\u3002/The cake is gone by meeting's end.|\u5988\u5988\u8BF4\u54B8\uFF0C\u8FD8\u662F\u5403\u4E86\u4E24\u7897\u3002/Mum calls it salty and takes seconds.|\u5979\u628A\u8155\u5E26\u7559\u4F5C\u7EAA\u5FF5\u3002/She keeps the wristband.
-\u4F60\u5728\u767B\u673A\u53E3\u5F55\u5B8C\u795D\u798F\u89C6\u9891\u3002/You record a toast at the gate.|\u5FF5\u5230\u4E00\u534A\uFF0C\u4F60\u5148\u54ED\u4E86\u3002/You cry halfway through the toast.|\u897F\u88C5\u91CC\u8FD8\u63E3\u7740\u767B\u673A\u724C\u3002/A boarding pass in your suit.
-AI \u5B66\u4F1A\u7684\u7B2C\u4E00\u53E5\u8BDD\u662F\u300C\u6536\u5230\u300D\u3002/The AI learns to say \u201COn it.\u201D|\u6A21\u578B\u6700\u64C5\u957F\u7684\u662F\u6A21\u4EFF\u4F60\u53F9\u6C14\u3002/It perfectly imitates your sigh.|\u7B2C\u4E00\u6392\u5750\u6EE1\u4E86\u4F60\u7684\u524D\u540C\u4E8B\u3002/Former colleagues fill the front row.
-\u4F60\u7B2C\u4E00\u6B21\u5728\u5DE5\u4F5C\u65E5\u770B\u4E86\u5348\u573A\u7535\u5F71\u3002/Your first weekday matinee.|\u529E\u516C\u684C\u4E0B\u591A\u4E86\u5F20\u6298\u53E0\u5E8A\u3002/A folding bed under your desk.|\u4F1A\u8BAE\u5BA4\u8BBE\u5728\u697C\u4E0B\u9762\u9986\u3002/Meetings at the noodle shop.
-\u8BC4\u8BBA\u533A\u90FD\u5728\u95EE\u94FE\u63A5\u3002/Everyone asks for the link.|\u4F60\u7684\u5B66\u751F\u8BC1\u53C8\u80FD\u4E70\u534A\u4EF7\u7968\u4E86\u3002/Student discounts again.|\u8BB2\u5B8C\u540E\uFF0C\u5168\u573A\u7AD9\u8D77\u6765\u9F13\u638C\u3002/The room rises to applaud.
-\u623F\u8D37\u5C11\u4E86\u4E00\u622A\uFF0C\u7761\u7720\u4E5F\u5C11\u4E86\u4E00\u622A\u3002/Smaller mortgage. Shorter nights.|\u4F60\u7EC8\u4E8E\u77E5\u9053\u5C0F\u533A\u7684\u665A\u971E\u662F\u4EC0\u4E48\u989C\u8272\u3002/You finally see the sunset at home.|\u7A97\u5916\u7684\u5587\u53ED\u53D8\u6210\u4E86\u9E1F\u53EB\u3002/Birdsong replaces traffic.
-\u89C6\u9891\u7206\u4E86\uFF0C\u5E7F\u544A\u5374\u662F\u5356\u5047\u53D1\u7684\u3002/Viral clip. Wig sponsor.|\u4F60\u4EEC\u6210\u4E86\u83DC\u5E02\u573A\u6700\u4EAE\u773C\u7684\u4E00\u5BF9\u3002/Brightest couple at the market.|\u7B2C\u4E00\u4E2A\u6708\u53EA\u8DD1\u8D62\u4E86\u905B\u72D7\u7684\u90BB\u5C45\u3002/Only the dog walker is slower.
-\u5408\u540C\u7B7E\u5B8C\uFF0C\u6302\u53F7\u4E5F\u8FC7\u671F\u4E86\u3002/Deal signed. Appointment missed.|\u670B\u53CB\u8FD8\u66FF\u4F60\u5E26\u4E86\u65E9\u996D\u3002/Your friend brings breakfast too.|\u533B\u751F\u7ED9\u4F60\u5F00\u4E86\u4E00\u5F20\u6563\u6B65\u5904\u65B9\u3002/A prescription for walks.
-\u5230\u8D26\u77ED\u4FE1\u53EA\u6709\u4E00\u884C\u3002/One line to confirm the transfer.|\u65B0\u5BB6\u591A\u4E86\u4E00\u628A\u6728\u5934\u505A\u7684\u5C3A\u3002/A wooden ruler for the new home.|\u7247\u5C3E\u662F\u98CE\u5439\u8FC7\u7A7A\u9662\u7684\u58F0\u97F3\u3002/Wind in the empty yard over the credits.
-\u7FA4\u91CC\u518D\u6B21\u9677\u5165\u6C89\u9ED8\u3002/The group falls silent again.|\u4E09\u5341\u5E74\u4E86\uFF0C\u4F60\u4EEC\u8FD8\u5750\u8001\u4F4D\u7F6E\u3002/Same seats after thirty years.|\u7EC8\u4E8E\u770B\u6E05\u4E86\u540E\u6392\u5077\u5077\u6BD4\u8036\u7684\u4EBA\u3002/You spot a secret peace sign.
-\u4ED6\u9886\u4E86\u4F18\u60E0\u5238\uFF0C\u6CA1\u4E0B\u5355\u3002/Coupon claimed. No sale.|\u4F60\u4E5F\u5F00\u59CB\u91CD\u65B0\u6574\u7406\u81EA\u5DF1\u7684\u7B14\u8BB0\u3002/You revisit your own notes.|\u5C71\u9876\u4E0A\uFF0C\u4F60\u4EEC\u90FD\u5FD8\u4E86\u90A3\u4E2A\u95EE\u9898\u3002/At the summit you forget the question.
-\u65B0\u540D\u7247\u7EC8\u4E8E\u5370\u4E0A\u4E86\u603B\u76D1\u4E24\u4E2A\u5B57\u3002/Director on the new cards.|\u661F\u671F\u56DB\u6210\u4E86\u5C0F\u5468\u672B\u3002/Thursday starts your weekend.|\u7B2C\u4E00\u5F20\u501F\u4E66\u8BC1\u53D1\u7ED9\u4E86\u81EA\u5DF1\u3002/You issue yourself card number one.
-\u884C\u674E\u7BB1\u53C8\u6210\u4E86\u534A\u4E2A\u5BB6\u3002/Back to living out of a suitcase.|\u4ECE\u5BB3\u6015\u545B\u6C34\u5230\u6E38\u5B8C\u7B2C\u4E00\u4E2A\u6765\u56DE\u3002/Your first full lap.|\u4F60\u81EA\u5DF1\u5B9A\u4E86\u4E2A\u89C4\u77E9\uFF0C\u5468\u672B\u4E0D\u63A5\u7535\u8BDD\u3002/Your own rule. No weekend calls.
-\u4F60\u8BB0\u5F97\u5229\u7387\uFF0C\u5FD8\u4E86\u5BC6\u7801\u3002/You remember the rate but forget the password.|\u7B2C\u4E00\u4E2A\u76EE\u7684\u5730\u662F\u9644\u8FD1\u7684\u505C\u8F66\u573A\u3002/First destination, a nearby car park.|\u4FE1\u7BB1\u91CC\u591A\u4E86\u51E0\u5F20\u624B\u5199\u660E\u4FE1\u7247\u3002/Handwritten postcards arrive.
-\u5DE5\u53F7\u6CA1\u53D8\uFF0C\u5348\u4F11\u53D8\u957F\u4E86\u3002/Same badge. Longer lunches.|\u8001\u5E08\u6BD4\u4F60\u5927\u4E8C\u5341\u5C81\uFF0C\u817F\u62AC\u5F97\u6BD4\u4F60\u9AD8\u3002/Your teacher is twenty years older and twice as limber.|\u5199\u5230\u5C0F\u5B66\u5C31\u7528\u4E86\u4E24\u4E07\u5B57\u3002/Twenty thousand words by primary school.
-\u7B2C\u4E00\u573A\u76F4\u64AD\uFF0C\u5BB6\u91CC\u4EBA\u4E70\u5149\u4E86\u8D27\u3002/Family buys out your first stream.|\u4F60\u88AB\u63A8\u4E3E\u4E3A\u97F3\u54CD\u7BA1\u7406\u5458\u3002/You are elected speaker operator.|\u4F60\u7EC8\u4E8E\u77E5\u9053\u4E86\u513F\u65F6\u90A3\u9897\u661F\u7684\u540D\u5B57\u3002/A name for your childhood star.
-\u6C99\u53D1\u4ECE\u6B64\u6362\u6210\u4E86\u9632\u6C34\u7684\u3002/Waterproof sofa from now on.|\u72D7\u5148\u7D2F\u4E86\u3002/The dog tires first.|\u90BB\u5C45\u628A\u753B\u6302\u5728\u4E86\u5BA2\u5385\u4E2D\u592E\u3002/Pride of place in the neighbour's lounge.
-\u7B2C\u4E00\u6761\u89C6\u9891\u6559\u4EBA\u5982\u4F55\u4F7F\u7528\u8868\u60C5\u5305\u3002/Your first tutorial covers memes.|\u4F60\u4EEC\u6709\u4E86\u7B2C\u4E00\u4E2A\u5171\u540C\u7684\u7FA4\u804A\u3002/Your first shared group chat.|\u6BCF\u5929\u65E9\u6668\u90FD\u6709\u8001\u670B\u53CB\u56DE\u590D\u3002/Old friends reply every morning.
-\u5FEB\u9012\u5458\u6210\u4E86\u719F\u4EBA\u3002/The courier knows you by name.|\u5BB6\u91CC\u9646\u7EED\u6536\u5230\u4E03\u79CD\u56DE\u793C\u3002/Seven different gifts in return.|\u4F60\u53D1\u73B0\u5348\u7761\u4E0D\u7528\u5B9A\u95F9\u949F\u4E86\u3002/No alarm needed for naps.
-\u5BF9\u65B9\u8BF4\u6CA1\u5E26\u73B0\u91D1\uFF0C\u7535\u68AF\u521A\u597D\u5230\u4E86\u3002/No cash. The lift doors open.|\u8336\u51C9\u4E86\u4E24\u6B21\uFF0C\u5F80\u4E8B\u8FD8\u6CA1\u8BF4\u5B8C\u3002/Two cold pots of tea and still more stories.|\u8D70\u5230\u4E09\u697C\uFF0C\u4F60\u51B3\u5B9A\u6B47\u4E00\u4F1A\u513F\u3002/You pause on the third floor.
-\u4F60\u5728\u4FE1\u5C01\u4E0A\u5199\u4E86\u300C\u8FF7\u8DEF\u65F6\u62C6\u300D\u3002/You write \u201COpen when lost.\u201D|\u56DE\u4FE1\u8BF4\uFF0C\u53F7\u7801\u4E00\u76F4\u6CA1\u6362\u3002/Same number all these years.|\u98CE\u628A\u5B83\u5E26\u8FC7\u4E86\u9662\u5899\u3002/It sails over the wall.
-\u7FFB\u5230\u6700\u540E\u4E00\u9875\uFF0C\u4F60\u7B11\u4E86\u3002/You smile on the last page.|\u5B9A\u65F6\u5668\u54CD\u4E86\uFF0C\u5927\u5BB6\u8FD8\u6CA1\u7AD9\u597D\u3002/The timer beats everyone into position.|\u8FD9\u4E00\u6B21\u4F60\u6CA1\u6709\u52A0\u6EE4\u955C\u3002/No filter this time.
-\u6709\u4EBA\u5750\u5728\u90A3\u91CC\u8BFB\u5B8C\u4E86\u7B2C\u4E00\u672C\u4E66\u3002/Someone finishes a first book there.|\u4E24\u4F4D\u964C\u751F\u4EBA\u804A\u5230\u4E86\u5929\u9ED1\u3002/Two strangers talk until dark.|\u5348\u540E\u7684\u9633\u5149\u6070\u597D\u843D\u5728\u90A3\u51E0\u4E2A\u5B57\u4E0A\u3002/Afternoon light falls on the words.`.split(`
-`).map(e=>e.split("|")),Be=["\u5408\u4F19\u4EBA/Partners","\u70ED\u7231\u53D8\u73B0/Passion project","\u957F\u8DD1\u8BA1\u5212/Endurance","\u4E13\u5229\u642D\u6863/Patent team","\u8857\u574A\u4F17\u7B79/Crowdfunding","\u5FEB\u4E50\u7814\u7A76\u5BA4/Joy lab","\u6D41\u52A8\u5267\u56E2/Touring troupe","\u6545\u4E8B\u7535\u53F0/Story radio","\u670B\u53CB\u9910\u684C/Supper club","\u8FD0\u52A8\u793E\u56E2/Sports club","\u5C71\u91CE\u8003\u5BDF/Field work","\u516C\u76CA\u63A5\u529B/Relay","\u53D1\u660E\u5DE5\u574A/Workshop","\u5E08\u53CB\u8BA1\u5212/Mentorship","\u793E\u533A\u5BA2\u5385/Common room"];function oe(e){if(e.length<2)return;const[t,o]=e.map(s=>s%5).sort((s,n)=>s-n);return Be[t*5-t*(t-1)/2+o-t]}const ye={8:{source:6,actions:"\u6536\u4E0B\u9884\u4ED8\u6B3E/Take the advance|\u4EB2\u81EA\u505A\u539F\u578B/Build a prototype|\u628A\u9879\u76EE\u4EA4\u7ED9\u65B0\u4EBA/Let a newcomer lead",variants:["\u7B2C\u4E00\u4F4D\u8001\u5BA2\u6237\u5E26\u6765\u4E00\u4EFD\u72EC\u5BB6\u5408\u540C\uFF0C\u8981\u628A\u4F60\u5F53\u5E74\u7684\u4EA7\u54C1\u505A\u6210\u5168\u56FD\u7248\u3002/Your first customer offers an exclusive national deal.|90-40-2 \u5168\u56FD\u94FA\u8D27\uFF0C\u4F60\u5374\u5931\u53BB\u4E86\u5B9A\u4EF7\u6743\u3002/Nationwide reach costs you pricing power.|-42-460 \u4F60\u628A\u65E7\u4EA7\u54C1\u62C6\u4E86\uFF0C\u7559\u4E0B\u6700\u53D7\u6B22\u8FCE\u7684\u529F\u80FD\u3002/You rebuild around one beloved feature.|-24025 \u5B9E\u4E60\u751F\u628A\u9879\u76EE\u5E26\u8FDB\u4E86\u7B2C\u4E00\u767E\u5BB6\u95E8\u5E97\u3002/An intern wins your hundredth outlet.","\u5F53\u5E74\u7559\u4E0B\u7684\u540C\u4E8B\u627E\u5230\u4F60\u3002\u90E8\u95E8\u8981\u62C6\u5206\uFF0C\u4ED6\u60F3\u5E26\u8D70\u4F60\u4EEC\u7684\u5185\u90E8\u5DE5\u5177\u3002/An old colleague wants to spin out your team's tools.|70-10-1 \u4F60\u7B7E\u4E86\u6388\u6743\uFF0C\u5DE5\u4F4D\u7B2C\u4E00\u6B21\u7A7A\u4E86\u4E0B\u6765\u3002/You license the tools and clear your desk.|-31-270 \u4F60\u628A\u5341\u5E74\u7684\u5DE5\u4F5C\u7B80\u5316\u6210\u4E86\u4E00\u4E2A\u6309\u94AE\u3002/Ten years of work become one button.|03036 \u65B0\u4EBA\u628A\u4F60\u5199\u7684\u8BF4\u660E\u4E66\u5F53\u6210\u7B2C\u4E00\u672C\u6559\u6750\u3002/Your manual becomes a recruit's first textbook.","\u5468\u672B\u8BA4\u8BC6\u7684\u90BB\u5C45\u5E26\u6765\u4E00\u4E2A\u70B9\u5B50\uFF0C\u60F3\u7ED9\u72EC\u5C45\u8001\u4EBA\u505A\u4E00\u952E\u6C42\u52A9\u5668\u3002/A neighbour proposes a one-button call for help for seniors.|61-100 \u7B2C\u4E00\u6279\u673A\u5668\u5370\u4E0A\u4E86\u8D5E\u52A9\u5546\u7684\u540D\u5B57\u3002/The first batch bears a sponsor's logo.|-53160 \u4F60\u628A\u6309\u94AE\u653E\u5927\u5230\u624B\u638C\u90A3\u4E48\u5927\u3002/You make the button palm-sized.|-15017 \u5E74\u8F7B\u5FD7\u613F\u8005\u6328\u5BB6\u6328\u6237\u8BD5\u7528\u4E86\u8BBE\u5907\u3002/Young volunteers test devices door to door.","\u5F53\u5E74\u7684\u751F\u610F\u5012\u4E86\uFF0C\u66FE\u7ECF\u50AC\u503A\u6700\u51F6\u7684\u4F9B\u8D27\u5546\u5374\u62FF\u7740\u4E00\u4EFD\u65B0\u9879\u76EE\u6765\u627E\u4F60\u3002/Your toughest creditor offers a fresh start after the collapse.|80-200 \u8FD9\u56DE\u4F60\u5148\u628A\u8D26\u671F\u5199\u5728\u5408\u540C\u7B2C\u4E00\u9875\u3002/This time payment terms come first.|-32-260 \u65E7\u4ED3\u5E93\u53C8\u4EAE\u4E86\u4E00\u591C\u7684\u706F\u3002/The old warehouse glows all night.|-13026 \u4F60\u628A\u8E29\u8FC7\u7684\u5751\u5199\u7ED9\u65B0\u4EBA\uFF0C\u8DB3\u8DB3\u516D\u9875\u3002/Six pages of mistakes for a new team."]},10:{source:8,actions:"\u63A5\u53D7\u6536\u8D2D/Accept a buyout|\u7559\u4E0B\u6765\u5B88\u4F4F\u5B83/Stay and protect it|\u4EA4\u7ED9\u793E\u533A/Hand it to the community",variants:["\u51FA\u8D44\u65B9\u8981\u64A4\u8D70\u3002\u9760\u9884\u4ED8\u6B3E\u5EFA\u8D77\u6765\u7684\u56E2\u961F\uFF0C\u8FD8\u80FD\u6491\u4E09\u4E2A\u6708\u3002/Your backer is leaving. The advance covers three more months.|9-300-2 \u56E2\u961F\u6563\u4E86\uFF0C\u6700\u540E\u4E00\u7B14\u6B3E\u51C6\u65F6\u5230\u8D26\u3002/The team splits. The last cheque arrives on time.|-93-304 \u4F60\u5356\u4E86\u8F66\uFF0C\u4FDD\u4F4F\u4E86\u5341\u4E8C\u4E2A\u5C97\u4F4D\u3002/You sell your car to save twelve jobs.|-43016 \u56FE\u4E66\u9986\u63A5\u7BA1\u4E86\u9879\u76EE\uFF0C\u5468\u516D\u514D\u8D39\u5F00\u653E\u3002/The library opens the project on Saturdays.","\u5F53\u5E74\u7684\u539F\u578B\u673A\u8FD8\u5728\u8FD0\u8F6C\u3002\u4E70\u5BB6\u60F3\u8FDE\u4F60\u624B\u7ED8\u7684\u56FE\u7EB8\u4E00\u8D77\u4E70\u4E0B\u3002/The prototype still runs. A buyer wants your sketches too.|91-100 \u4F60\u53EA\u7559\u4E0B\u4E86\u7B2C\u4E00\u9897\u62E7\u574F\u7684\u87BA\u4E1D\u3002/You keep the first stripped screw.|-54-240 \u4F60\u7ED9\u673A\u5668\u6362\u4E0A\u4E86\u7B2C\u4E09\u4EE3\u96F6\u4EF6\u3002/You fit third-generation parts.|-15044 \u516C\u5F00\u56FE\u7EB8\u540E\uFF0C\u4FEE\u7406\u94FA\u591A\u4E86\u5341\u51E0\u4F4D\u5C0F\u5F92\u5F1F\u3002/Open plans attract a dozen apprentices.","\u4F60\u5E26\u8FC7\u7684\u65B0\u4EBA\u56DE\u6765\u4E86\u3002\u4ED6\u4EEC\u6512\u591F\u4E86\u94B1\uFF0C\u60F3\u63A5\u624B\u6574\u4E2A\u9879\u76EE\u3002/Your former trainees return with enough money to take over.|73003 \u4F60\u7B7E\u5B57\u65F6\uFF0C\u5E74\u8F7B\u4EBA\u90D1\u91CD\u53EB\u4E86\u58F0\u8001\u5E08\u3002/They call you teacher as you sign.|-42035 \u6BCF\u5468\u4E09\uFF0C\u4F60\u4EEC\u4E00\u8D77\u7ED9\u65B0\u4EBA\u4E0A\u8BFE\u3002/You teach the next class together.|-26017 \u4ED6\u4EEC\u628A\u7B2C\u4E00\u95F4\u6559\u5BA4\u7528\u4F60\u7684\u540D\u5B57\u547D\u540D\u3002/The first classroom bears your name."]},12:{source:10,actions:"\u7B7E\u4E00\u4EFD\u8FD4\u8058\u5408\u540C/Return on contract|\u529E\u4E00\u573A\u91CD\u805A/Host a reunion|\u5199\u4E0B\u8FD9\u6BB5\u5F80\u4E8B/Write the story",variants:["\u6536\u8D2D\u65B9\u6362\u4E86\u4E09\u6B21\u540D\u5B57\uFF0C\u4ECA\u5929\u5BC4\u6765\u9000\u4F11\u7EAA\u5FF5\u9080\u8BF7\u51FD\uFF0C\u79F0\u4F60\u4E3A\u300C\u524D\u4EFB\u524D\u4EFB\u300D\u3002/After three name changes the buyer invites its \u201Cex-ex-owner\u201D back.|80-200 \u4F60\u7B2C\u4E00\u6B21\u6309\u5C0F\u65F6\u5411\u8001\u4E1C\u5BB6\u6536\u8D39\u3002/You bill the new owners by the hour.|-35005 \u8001\u540C\u4E8B\u5E26\u6765\u4E86\u6CA1\u820D\u5F97\u6254\u7684\u5DE5\u724C\u3002/Old colleagues bring faded badges.|04030 \u4E66\u540D\u5C31\u53EB\u300A\u5356\u6389\u4EE5\u540E\u300B\u3002/Your title is After the Sale.","\u4F60\u5B88\u4E86\u5341\u56DB\u5E74\u7684\u9879\u76EE\uFF0C\u7EC8\u4E8E\u80FD\u5728\u6CA1\u6709\u4F60\u7684\u65F6\u5019\u8FD0\u8F6C\u3002/After fourteen years your project can run without you.|52-102 \u6BCF\u5468\u53EA\u53BB\u4E00\u5929\uFF0C\u5927\u5BB6\u8FD8\u662F\u7ED9\u4F60\u7559\u4E86\u8336\u676F\u3002/One day a week. Your mug stays.|-25006 \u9000\u4F11\u5BB4\u53D8\u6210\u4E86\u4E00\u573A\u70ED\u95F9\u7684\u4EA4\u63A5\u4EEA\u5F0F\u3002/Dinner becomes a joyful handover.|03050 \u4F60\u7684\u7B14\u8BB0\u6210\u4E86\u63A5\u73ED\u4EBA\u7684\u5DE5\u5177\u4E66\u3002/Your notes become a successor's field guide.","\u793E\u533A\u6D3B\u52A8\u5BA4\u642C\u5BB6\uFF0C\u5899\u91CC\u6389\u51FA\u4E00\u5F20\u4F60\u7B7E\u8FC7\u5B57\u7684\u65E7\u6350\u8D60\u5355\u3002/A renovation uncovers your old donation receipt.|43002 \u793E\u533A\u8BF7\u4F60\u56DE\u6765\u505A\u987E\u95EE\u3002/The community hires you as an adviser.|-16007 \u5F53\u5E74\u7684\u5B69\u5B50\u5E26\u7740\u81EA\u5DF1\u7684\u5B69\u5B50\u6765\u4E86\u3002/The children return with their children.|05033 \u624B\u5199\u7684\u5C0F\u518C\u5B50\u88AB\u501F\u8D70\u4E86\u4E00\u767E\u6B21\u3002/Your booklet is borrowed a hundred times."]}};function Fe(e,t,o){const s=ye[e],n=e===8&&o?3:t[s.source],[l,...u]=s.variants[n].split("|"),h=s.actions.split("|").map((p,S)=>p+" "+u[S].split(" ")[0]);return{scene:[String(g[e]),l,...h],answers:u.map(p=>p.slice(p.indexOf(" ")+1)),source:g[s.source]}}const Re=[["\u7B2C\u4E00\u4F4D\u5BA2\u6237\u628A\u5F53\u5E74\u7684\u6536\u636E\u6446\u5728\u684C\u4E0A\uFF0C\u8BF4\u4ED6\u60F3\u518D\u4E0B\u4E00\u5355\u3002/Your first customer brings the original receipt and asks for another order.","\u7EAA\u5FF5\u518C\u7B2C\u4E00\u9875\u662F\u8001\u987E\u5BA2\u5BC4\u6765\u7684\u7167\u7247\uFF0C\u4EA7\u54C1\u5DF2\u7ECF\u7528\u5230\u6389\u6F06\u3002/The first page shows a loyal customer's paint-worn purchase.","\u95E8\u94C3\u54CD\u4E86\u3002\u90A3\u4F4D\u987E\u5BA2\u7684\u5973\u513F\u6765\u95EE\uFF0C\u8FD9\u4EF6\u8001\u4E1C\u897F\u8FD8\u80FD\u4FEE\u5417\uFF1F/Your customer's daughter asks if you can still fix the old thing."],["\u8001\u540C\u4E8B\u9012\u6765\u4E00\u672C\u8D26\u672C\uFF0C\u5708\u51FA\u6BCF\u4E00\u7B14\u4E0D\u8BE5\u82B1\u7684\u94B1\u3002/Your colleague circles every unnecessary expense in the ledger.","\u539F\u6765\u7684\u90E8\u95E8\u65E9\u6CA1\u4E86\uFF0C\u8001\u540C\u4E8B\u5374\u8FD8\u8BB0\u5F97\u4F60\u7684\u5206\u673A\u53F7\u3002/The department is gone. A colleague remembers your extension.","\u66FE\u7ECF\u5750\u5728\u9694\u58C1\u7684\u4EBA\u5BC4\u6765\u4E00\u5F20\u62FC\u597D\u7684\u529E\u516C\u684C\u6A21\u578B\u3002/Your old deskmate sends a miniature of your shared desk."],["\u90BB\u5C45\u5E26\u7740\u4E09\u5341\u6237\u4EBA\u7684\u624B\u5199\u610F\u89C1\u6765\u4E86\uFF0C\u7EB8\u8FB9\u6CBE\u7740\u8471\u82B1\u3002/A neighbour brings thirty handwritten reviews with a trace of scallion.","\u793E\u533A\u628A\u7B2C\u4E00\u53F0\u6C42\u52A9\u5668\u6302\u5728\u5165\u53E3\uFF0C\u4E0A\u9762\u8D34\u7740\u4E00\u9897\u7EA2\u5FC3\u3002/The first emergency button hangs by the entrance with a red heart.","\u9694\u58C1\u7684\u5C0F\u5B69\u6309\u54CD\u4E86\u6C42\u52A9\u5668\u3002\u4ED6\u7684\u7D27\u6025\u60C5\u51B5\u662F\u4E0D\u4F1A\u505A\u5206\u6570\u9898\u3002/A child presses the help button. The emergency is fractions."],["\u5F53\u5E74\u8FFD\u503A\u7684\u4F9B\u8D27\u5546\u4E3B\u52A8\u628A\u4ED8\u6B3E\u671F\u9650\u5EF6\u4E86\u534A\u5E74\u3002/Your old creditor offers six more months to pay.","\u4F9B\u8D27\u5546\u9000\u4F11\u4E86\u3002\u4ED6\u628A\u7B2C\u4E00\u6B21\u50AC\u6B3E\u7684\u4FE1\u6298\u6210\u4E86\u7EB8\u9E64\u3002/Your supplier retires and folds the first overdue notice into a crane.","\u90A3\u53EA\u7EB8\u9E64\u8FD8\u5728\u3002\u7FC5\u8180\u5185\u4FA7\u6709\u884C\u5C0F\u5B57\uFF0C\u5199\u7740\u300C\u8C22\u8C22\u4F60\u6CA1\u8EB2\u300D\u3002/Inside the paper crane you find a note. Thanks for facing me."]];function Le(e,t,o,s){const n=t?3:e[6],l=[10,12,14].indexOf(o),u=[["50000","02002","03000"],["30020","01004","02010"],["00015","04002","01004"],["60000","02003","04000"]];return{text:Re[n][l],gain:u[n][l],resonates:s===[0,1,2,1][n]}}function Pe(e){return fe.map((o,s)=>s).sort((o,s)=>t(o)-t(s)).slice(0,10);function t(o){return te(e,150+o)*(o>=35?2.2:o>=25?1.4:1)}}const z=document.documentElement.lang==="en",r=e=>e.split("/")[+z],w=e=>z?"Age "+e:e+" \u5C81",re="life-reboot.v1";let d={count:0,history:[],unlocked:[],badges:[],mute:!1},N=!1,H;try{if(H=localStorage.getItem(re),H){const e=JSON.parse(H);if(!Array.isArray(e.history)||!Array.isArray(e.badges)||!Array.isArray(e.unlocked)||!Number.isInteger(e.count))throw Error();const t=(o,s)=>Array.isArray(o)&&o.every(n=>Number.isInteger(n)&&n>=0&&n<s);if(!t(e.badges,30)||e.count<0)throw Error();for(const o of[...e.history,...e.active==null?[]:[e.active]]){const s=o===e.active;if(!Number.isInteger(o.seed)||![void 0,2].includes(o.rules)||!t(o.deck,40)||new Set(o.deck).size!==10||o.deck.length!==10||!t(o.cards,40)||o.cards.length>3||new Set(o.cards).size!==o.cards.length||o.cards.some(l=>!o.deck.includes(l))||!t(o.points,11)||o.points.length!==5||!t(o.path,4)||o.path.length>(s?14:15)||!s&&(o.path.length!==15||!Number.isInteger(o.id)||!t(o.earned,30)))throw Error();s&&![0,1,2].includes(o.stage)&&(o.stage=o.path.length?2:o.cards.length===3?1:0);const n=o.points.reduce((l,u)=>l+u,0);if(n>20||(!s||o.stage>0)&&o.cards.length!==3||s&&o.stage<2&&o.path.length||(!s||o.stage===2)&&n!==20)throw Error();if(o.base!=null){if(!t(o.base,4)||o.base.length>15||!Number.isInteger(o.fork)||o.fork<0||o.fork>=Math.min(o.path.length,o.base.length))throw Error();T(o,o.base)}T(o,o.path)}if(e.firstSteps&&!Array.isArray(e.firstSteps))throw Error();d=e}}catch{N=!0}const se=document.querySelector("main");let ge,W,ae=[],Ne,be=0;function U(e){clearTimeout(ge),document.querySelector("output").textContent=e,ge=setTimeout(()=>document.querySelector("output").textContent="",2800)}function j(){try{if(N||localStorage.getItem(re)!==H)throw Error();const e=JSON.stringify(d);localStorage.setItem(re,e),H=e}catch{N=!0,U(r("\u5B58\u6863\u4E0D\u53EF\u7528\u6216\u5DF2\u53D8\u66F4\uFF0C\u672C\u9875\u4EC5\u4E34\u65F6\u6E38\u73A9/Save unavailable or changed. Session only."))}}function we(){if(!d.mute)try{W??=new AudioContext;let e=W.createOscillator(),t=W.createGain();e.frequency.value=620,t.gain.value=.045,t.gain.exponentialRampToValueAtTime(1e-4,W.currentTime+.14),e.connect(t).connect(W.destination),e.start(),e.stop(W.currentTime+.15)}catch{}}function f(e,t,o="",s=!1){return'<button class="'+o+'" data-id="'+(ae.push(t)-1)+'" '+(s?"disabled":"")+">"+e+"</button>"}se.onclick=e=>{const t=e.target.closest("button");if(!t||t.disabled)return;const o=t.matches(".tile, .line .round, .stats button");!o&&performance.now()<be||(be=o?0:performance.now()+220,we(),ae[t.dataset.id]())};function b(e,t=!1){Ne=e,ae=[],se.innerHTML=e(),document.body.toggleAttribute("data-life-playing",[ie,le,ke].includes(e)||!!se.querySelector(".option")&&!!d.active),window.dispatchEvent(new Event("life:screen")),t||scrollTo(0,0)}const M=e=>'<section class="page">'+e+"</section>",C=(e,t="")=>'<div class="row"><small>'+e+"</small>"+t+"</div>",ve=(e,t=!0)=>'<span class="tag '+(t?"new":"")+'">'+e+"</span>",Y=e=>r(e.scene[e.c+2].replace(/ [\d-]+$/,""));function Z(){const e=d.active;return'<div class="cover"><div class="art"><span>01\u3000\uFF0F\u3000THE FORK</span></div><div class="intro"><div class="eyebrow">\u2726\u3000'+(z?"THE LIFE ARCHIVE":"LIFE REBOOT")+"</div><h1>"+r("\u4EBA\u751F\u91CD\u542F\u5C40/Life Reboot")+"</h1><h3>"+r("\u5982\u679C\u4EBA\u751F\u53EF\u4EE5\u91CD\u65B0\u9009\u62E9\u3002/What if you chose differently?")+"</h3><p>"+r("\u8D70\u8FC7\u5341\u4E94\u4E2A\u8DEF\u53E3\uFF0C\u56DE\u5230\u90A3\u4E00\u5E74\u3002<br>\u53EA\u6539\u4E00\u4E2A\u51B3\u5B9A\uFF0C\u770B\u770B\u53E6\u4E00\u79CD\u4EBA\u751F\u3002/Fifteen crossroads. Turn back once and see where the other road leads.")+"</p>"+(e?f(r("\u7EE7\u7EED\u4EBA\u751F/Continue")+"\u3000\u2192",B,"primary"):"")+f(r("\u5F00\u542F\u65B0\u7684\u4EBA\u751F/Start a new life")+"\u3000\u2192",ne,e?"alt":"primary")+(d.history.length?f(r("\u56DE\u6EAF\u4E0A\u6B21\u4EBA\u751F/Rewind last life")+"\u3000\u21B6",()=>b(()=>_(d.history[0])),"alt"):"")+'<div class="row">'+f(r("\u4EBA\u751F\u6863\u6848/Archive")+" \xB7 "+d.count,()=>b(je))+f(r("\u6210\u5C31\u56FE\u9274/Badges")+" \xB7 "+d.badges.length,()=>b(De))+"</div></div></div>"}function D(e){!d.firstSteps||d.firstSteps.includes(e)||N||(d.firstSteps.push(e),j(),N||window.bublaxyEvent?.("life_first_"+e))}function ne(){if(d.active&&!confirm(r("\u653E\u5F03\u5F53\u524D\u672A\u5B8C\u6210\u4EBA\u751F\uFF1F\u5DF2\u7ED3\u7B97\u7684\u4EBA\u751F\u4F1A\u4FDD\u7559\u3002/Discard the unfinished run? Completed lives stay saved.")))return;const e=crypto.getRandomValues(new Uint32Array(1))[0],t=!d.count&&!d.active&&!d.firstSteps;t&&(d.firstSteps=[]),window.bublaxyEvent?.(d.count?"life_replay":"life_start"),d.active={debut:t,rules:2,seed:e,deck:Pe(e),cards:[],points:[4,4,4,4,4],path:[],stage:0},j(),t?D("start"):d.firstSteps?.includes("complete")&&D("replay"),B()}function B(){b([ie,le,ke][d.active.stage])}function ie(){const e=d.active,t=e.cards;return M(C("01\u3000/\u300002",t.length+" / 3")+"<h2>"+r("\u9009\u4E09\u5F20\u5929\u8D4B/Choose three talents")+"</h2>"+(e.rules===2?'<div class="ribbon">'+(oe(t)?"\u2726 "+r(oe(t))+" \xB7 "+r("25 \u5C81\u89E3\u9501\u7B2C\u56DB\u6761\u8DEF/Extra option at 25"):r("\u9009\u4E24\u5F20\u9884\u89C8\u7EC4\u5408\uFF0C\u7B2C\u4E09\u5F20\u53EF\u80FD\u6539\u53D8\u7ED3\u679C/Pick two to preview. The third may change the combo."))+"</div>":"")+'<div class="grid">'+e.deck.map(o=>{const s=t.includes(o),n=g.map((l,u)=>V(o,u)?l:null).filter(Boolean);return f((s?"\u2713 ":"\u2727 ")+r(fe[o])+(e.rules===2?'<small class="rank">'+r(o>=35?"\u4F20\u8BF4/Legendary":o>=25?"\u7A00\u6709/Rare":"\u666E\u901A/Common")+"</small>":"")+"<span>"+r(L[o%5])+" +"+V(o,-1)+(n.length?" \xB7 "+n.join("\xB7")+r(" \u5C81\u5404 +/ yrs +")+V(o,g.indexOf(n[0])):"")+"</span>",()=>{s?t.splice(t.indexOf(o),1):t.push(o),j(),b(ie,!0)},"tile "+(s?"selected":""),!s&&t.length===3)}).join("")+"</div>"+f(r("\u5206\u914D\u5C5E\u6027/Allocate points")+" \u2192",()=>{e.stage=1,j(),B()},"primary",t.length!==3))}function le(){const e=d.active,t=20-e.points.reduce((o,s)=>o+s);return M(C(r("\u8D77\u70B9/Origin")+"\u300002 / 02",f(r("\u91CD\u9009\u5929\u8D4B/Change cards"),()=>{e.stage=0,j(),B()},"round"))+"<h2>"+r("\u4F60\u60F3\u600E\u6837\u51FA\u53D1\uFF1F/Where will you begin?")+"</h2><p>"+r("\u6BCF\u70B9\u589E\u52A0 2 \u5C5E\u6027\u3002\u5269\u4F59/Each point adds 2. Remaining")+" "+t+"</p>"+L.map((o,s)=>{const n=l=>{e.points[s]+=l,j(),b(le,!0)};return'<div class="row line">'+r(o)+"<div>"+f("\u2212",()=>n(-1),"round",!e.points[s])+"\u3000"+e.points[s]+"\u3000"+f("+",()=>n(1),"round",!t||e.points[s]>=10)+"</div></div>"}).join("")+ue(T(e,[]))+f(r("\u51FA\u751F\uFF0C\u5F00\u542F\u4EBA\u751F/Begin my story"),()=>{e.stage=2,j(),B()},"primary",t!==0))}const ce=e=>e>0?"+"+e:e;function ue(e){const t=e.rows.at(-1)?.delta;return'<div class="stats">'+L.map((o,s)=>"<div>"+r(o)+"<b>"+e.stats[s]+"</b>"+(t?'<small class="'+(t[s]>=0?"good":"")+'">'+(t[s]?ce(t[s]):"\xB7")+"</small>":"")+"</div>").join("")+"</div>"}function J(e){return e.notes.map(([t,o])=>"<div><small>"+(t===-1?"\u203A":t?"\u21A9 "+w(t):"\u2726")+"\u3000</small>"+r(o)+"</div>").join("")}function ke(){const e=d.active,t=e.path.length,o=T(e,e.path),s=o.rows.at(-1),n=e.base&&T(e,e.base).rows[t];return M(C((e.base?"B \xB7 ":"")+w(g[t])+"\u3000"+(t+1)+" / 15",t?f(r("\u21B6 \u547D\u8FD0\u56DE\u6EAF/\u21B6 Rewind"),()=>b(()=>_(e)),"round"):"")+'<div class="timeline">'+g.map((l,u)=>'<div class="'+(u<t?"done":u===t?"now":"")+'"></div>').join("")+"</div>"+ue(o)+(s?"<aside>"+w(g[t-1])+" \xB7 "+Y(s)+J(s)+"</aside>":"<aside>"+r(["\u4F60\u51FA\u751F\u5728\u6D77\u8FB9\u3002\u7236\u4EB2\u4FEE\u8239\uFF0C\u6BCD\u4EB2\u5356\u82B1\u3002/Born by the sea to a shipwright and a florist.","\u4F60\u5728\u5C0F\u57CE\u7684\u4E94\u91D1\u5E97\u91CC\u957F\u5927\u3002\u7B2C\u4E00\u4EF6\u73A9\u5177\u662F\u5377\u5C3A\u3002/You grew up in a hardware store. Your first toy was a tape measure.","\u4F60\u5BB6\u4F4F\u5728\u8F66\u7AD9\u65C1\u3002\u5C0F\u65F6\u5019\u4F60\u4EE5\u4E3A\uFF0C\u706B\u8F66\u90FD\u662F\u53BB\u770B\u5916\u5A46\u7684\u3002/You grew up by a station, certain all trains led to Grandma."][Math.floor(te(e.seed,60)*3)])+"</aside>")+(n?'<div class="ribbon">A \xB7 '+Y(n)+(n.scene[1]!==o.scene[1]?"<br>"+r(n.scene[1]):"")+"</div>":"")+(o.source?"<small>\u21B3 "+w(o.source)+" \xB7 "+Y(o.rows[g.indexOf(o.source)])+"</small>":"")+(t===6?"<small>"+r("\u521B\u4E1A\u98CE\u9669\u53D7\u5B66\u8BC6\u548C\u4EBA\u7F18\u5F71\u54CD\uFF0C32 \u5C81\u89C1\u5206\u6653\u3002/Skill and bonds affect venture risk. Results at 32.")+"</small>":"")+"<h3>"+r(o.scene[1])+"</h3>"+Ye(o.scene,l=>We(e,l),e.must)+'<div class="note">'+r("\u9009\u9879\u663E\u793A\u5373\u65F6\u53D8\u5316\u3002\u5E74\u9F84\u3001\u5929\u8D4B\u548C\u540E\u7EED\u4E8B\u4EF6\u4E5F\u4F1A\u5F71\u54CD\u603B\u503C\u3002/Immediate effects shown. Age, talents and events also affect totals.")+"</div>")}function Ye(e,t,o){return e.slice(2).map((s,n)=>{const l=me(s.split(" ").pop());return f("<i>"+String.fromCharCode(65+n)+"</i><b>"+Y({scene:e,c:n})+"</b><span>"+l.map((u,h)=>u?"<em>"+r(L[h])+" "+ce(u)+"</em>":"").filter(Boolean).join(" ")+"</span>",()=>t(n),"option",n===o)}).join("")}function We(e,t){e.path.push(t),delete e.must,e.path.length===15?Te(e):(j(),B())}function $(e){return{5:36,6:32,7:36,8:48,10:62,12:78}[e]}function _(e){const t=T(e,e.path);return M(C(r("\u547D\u8FD0\u56DE\u6EAF/Rewind"),f(r("\u8FD4\u56DE/Back"),()=>e.path.length===15?b(()=>Q(e)):B(),"round"))+"<h2>"+r("\u60F3\u56DE\u5230\u54EA\u4E00\u5E74\uFF1F/Which year would you revisit?")+"</h2><p>"+r("\u539F\u8DEF\u7EBF\u4F1A\u4FDD\u7559\u3002\u51FA\u751F\u3001\u5929\u8D4B\u548C\u6BCF\u5E74\u7684\u8FD0\u6C14\u4E0D\u53D8\u3002/Keep your original path, birth, talents and luck.")+"</p>"+t.rows.map((o,s)=>f(w(g[s])+"\u3000"+Y(o)+"\u3000\u21B6<span>"+r(o.scene[1])+(e.rules===2&&$(s)?"<br><small>\u21B3 "+r("\u7275\u52A8/Affects")+" "+w($(s))+"</small>":"")+"</span>",()=>b(()=>qe(e,s)),"option")).join(""))}function qe(e,t){const o=T(e,e.path).rows[t];function s(u,h){if(d.active&&d.active!==e&&!confirm(r("\u66FF\u6362\u672A\u5B8C\u6210\u7684\u8FDB\u5EA6\uFF1F/Replace unfinished progress?")))return;window.bublaxyEvent?.("life_rewind");const p={...e,path:e.path.slice(0,t),base:e.base?.length===15&&e.path.length<15?e.base:e.path.slice(),fork:t,stage:2};if(e.id&&e.debut&&D("rewind"),p.afterEnding=!!(e.id||e.afterEnding),delete p.compared,delete p.id,delete p.must,h?(p.path=[...e.path],p.path[t]=u):p.path.push(u),p.base!==void 0&&e.path.length<15&&p.base.length===15){const S=p.path.findIndex((F,E)=>F!==p.base[E]);S<0?p.base=e.path.slice():p.fork=S}p.path.length===15?Te(p):(d.active=p,j(),B())}let n=e.path.length===15;const l=()=>M(C("\u21B6 "+w(g[t]),f(r("\u8FD4\u56DE/Back"),()=>b(()=>_(e)),"round"))+(e.rules===2&&$(t)?'<div class="ribbon">'+r("\u53EF\u80FD\u5F71\u54CD/May affect")+" \xB7 "+[g[t],...{6:[32,36,48,62,78],7:[36,48,62,78],8:[48,62,78],10:[62,78]}[t]||[$(t)]].join(" \u2192 ")+"</div>":"")+"<h2>"+r(o.scene[1])+"</h2><aside>A \xB7 "+Y(o)+"</aside>"+(e.path.length===15&&t<14?'<div class="pair">'+[r("\u53EA\u6539\u8FD9\u4E00\u6B21/Change one"),r("\u4EB2\u81EA\u91CD\u8D70/Replay manually")].map((u,h)=>f(u,()=>{n=!h,b(l)},n===!h?"primary":"alt")).join("")+"</div>":"")+"<p>"+r(n?"\u9009\u4E00\u4E2A\u4E0D\u540C\u7684\u51B3\u5B9A\uFF0C\u5176\u4F59\u5E74\u4EFD\u6CBF\u7528\u539F\u9009\u62E9\u3002/Choose differently. Keep every later choice.":"\u9009\u53E6\u4E00\u6761\u8DEF\uFF0C\u63A5\u4E0B\u6765\u7531\u4F60\u4EB2\u81EA\u51B3\u5B9A\u3002/Pick another path and play on.")+"</p>"+Ye(o.scene,u=>s(u,n),o.c));return l()}const Se=["\u521D\u6B21\u4EBA\u751F/First life","\u547D\u8FD0\u5C94\u8DEF/Fork in time","\u8774\u8776\u6548\u5E94/Butterfly","\u4E09\u6B21\u91CD\u542F/Three lives","\u5341\u4E16\u8F6E\u56DE/Ten lives","\u4E0D\u60D1\u521B\u4E1A/Founder","\u5168\u80FD\u9009\u624B/All-rounder","\u77E5\u8DB3\u5E38\u4E50/Enough","\u7B2C\u4E8C\u6625/Second wind","\u5B64\u6CE8\u4E00\u63B7/All in",...P];function Te(e){const t=T(e,e.path);e.id=++d.count;const o=e.afterEnding??e.base?.length===15;window.bublaxyEvent?.(o?"life_rewind_complete":"life_run_complete");const n=[...[!0,!!e.base,e.base?.length===15&&T(e,e.base).end!==t.end,e.id>=3,e.id>=10,e.path[6]===0,t.stats.every(l=>l>=50),t.stats[1]>=80&&t.stats[0]<45,t.life>=95,e.path[3]===1&&e.path[6]===0].flatMap((l,u)=>l?[u]:[]),10+t.end];e.earned=n.filter(l=>!d.badges.includes(l)),d.badges.push(...e.earned),d.history.unshift(e),d.history.length=Math.min(d.history.length,20),delete d.active,j(),e.debut&&D(o?"branch":"complete"),b(()=>Q(e))}function Ae(e,t){const o=Math.max(...t.rows.map(n=>n.stats[0])),s=t.rows.reduce((n,l,u)=>l.delta[1]>t.rows[n].delta[1]?u:n,0);return[[r("\u8D22\u5BCC\u5CF0\u503C/Peak wealth"),o],[r("\u5E78\u798F\u6DA8\u5E45\u6700\u5927/Biggest joy gain"),w(g[s])+" \xB7 "+Y(t.rows[s])],[r("\u4EBA\u751F\u8DEF\u53E3/Crossroads"),w(g[e.fork??6])+" \xB7 "+Y(t.rows[e.fork??6])]]}function ze(e,t){return'<section class="report">'+Ae(e,t).map(([o,s])=>"<div><small>"+o+"</small><b>"+s+"</b></div>").join("")+"</section>"}async function He(e,t){const o=document.createElement("canvas");o.width=1080,o.height=1440;const s=o.getContext("2d");s.fillStyle="#f6eedb",s.fillRect(0,0,1080,1440);const n=new Image;n.src="valley.svg";try{await n.decode(),s.drawImage(n,0,312,800,440,0,0,1080,594)}catch{}function l(u,h,p,S="#144c44"){s.fillStyle=S,s.font="bold "+p+"px system-ui",s.fillText(u,66,h,950)}l(r("\u4EBA\u751F\u91CD\u542F\u5C40/Life Reboot")+"   \xB7   \u2116 "+e.id,677,34,"#ac4727"),l(r(P[t.end]),790,84),l(r(q[t.job])+"   /   "+w(t.life),862,43),Ae(e,t).forEach(([u,h],p)=>{l(u,952+p*130,30,"#ac4727"),l(h,1007+p*130,42)}),l(L.map((u,h)=>r(u)+" "+t.stats[h]).join("    "),1370,32);try{const u=document.createElement("a");u.href=o.toDataURL("image/png"),u.download="life-"+e.id+".png",u.click()}catch{U(r("\u65E0\u6CD5\u5BFC\u51FA\uFF0C\u8BF7\u590D\u5236\u5C0F\u4F20/Export failed. Copy the story instead."))}}function Q(e){const t=T(e,e.path);return M('<div class="strip"></div>'+C("\u2116 "+String(e.id).padStart(3,"0")+"\u3000\xB7\u3000"+r(q[t.job])+"\u3000\xB7\u3000"+w(t.life),f(r("\u6863\u6848/Archive"),()=>b(je),"round"))+"<h2>"+r(P[t.end])+"</h2><aside>"+w(78)+" \xB7 "+Y(t.rows[14])+J(t.rows[14])+"</aside>"+ue(t)+(e.base?f(r("\u5BF9\u7167\u4E24\u6761\u4EBA\u751F/Compare both paths")+"\u3000\u21C4",()=>{b(()=>xe(e)),!e.compared&&(e.compared=!0,j(),window.bublaxyEvent?.("life_compare"),e.debut&&e.afterEnding&&D("compare"))},"primary"):"")+f(r("\u21B6 \u56DE\u5230\u90A3\u4E00\u5E74/Rewind a decision"),()=>b(()=>_(e)),e.base?"alt":"primary")+ze(e,t)+f(r("\u4E0B\u8F7D\u4EBA\u751F\u6D77\u62A5/Download poster"),()=>He(e,t),"alt poster")+(e.earned.length?"<p>"+r("\u672C\u5C40\u65B0\u6210\u5C31/Unlocked this run")+"</p>"+e.earned.map(o=>ve("\u2727 "+r(Se[o]))).join(""):"")+'<div class="row">'+f(r("\u518D\u6D3B\u4E00\u6B21/Play again")+" \u2192",ne)+f(r("\u590D\u5236\u4EBA\u751F\u5C0F\u4F20/Copy story"),()=>Ee([r(P[t.end]),r(q[t.job]),w(t.life),...t.rows.map((o,s)=>w(g[s])+" \xB7 "+Y(o))].join(`
-`)))+"</div><details><summary>"+r("\u5C55\u5F00\u4EBA\u751F\u5E74\u8868/Life timeline")+"</summary>"+t.rows.map((o,s)=>"<aside>"+w(g[s])+" \xB7 "+Y(o)+J(o)+"</aside>").join("")+"</details>")}function xe(e,t){const o=T(e,e.base),s=T(e,e.path),n=o.rows.length,l=e.fork,u=[o,s],h=s.rows[n-1].stats;t??=h.map((c,a)=>Math.abs(c-o.stats[a])).reduce((c,a,i,y)=>a>y[c]?i:c,0);const p=o.rows.flatMap((c,a)=>a>l&&(c.scene[1]!==s.rows[a].scene[1]||JSON.stringify(c.notes)!==JSON.stringify(s.rows[a].notes))?[a]:[]),S=c=>{const a=c.rows.find(i=>i.source===g[l]);return a&&l!==6?a.notes[0][1]:c.rows.slice(l).flatMap(i=>i.notes).find(i=>i[0]===g[l])?.[1]},F=c=>'<div class="pair">'+u.map((a,i)=>'<div class="sheet">'+c(a,i)+"</div>").join("")+"</div>",E=Math.max(100,Math.ceil(Math.max(...u.flatMap(c=>[c.start[t],...c.rows.map(a=>a.stats[t])]))/25)*25),G=(c,a)=>'<polyline fill="none" stroke="'+(a?"#b7552b":"#216a60")+'" stroke-width="3" '+(a?"":'stroke-dasharray="6 4"')+' points="'+[c.start,...c.rows.map(i=>i.stats)].map((i,y)=>8+y*23+","+(123-i[t]*100/E)).join(" ")+'"/>';return M(C(r("\u5E73\u884C\u4EBA\u751F/Parallel lives"),f(r("\u8FD4\u56DE/Back"),()=>b(()=>Q(e)),"round"))+"<h2>"+w(g[l])+" \xB7 "+r("\u90A3\u4E00\u5E74\u7684\u5206\u5C94/The turning point")+"</h2><p>"+r(o.rows[l].scene[1])+'</p><svg class="fork" viewBox="0 0 320 42" aria-hidden="true"><path d="M160 3C160 28 78 8 78 39" stroke="#247265"/><path d="M160 3C160 28 242 8 242 39" stroke="#b7552b"/><circle cx="160" cy="5" r="5" fill="#c27c39"/></svg>'+F((c,a)=>(a?"B \xB7 ":"A \xB7 ")+Y(c.rows[l])+"<h3>"+(c.life?r(P[c.end]):r("\u672A\u5B8C\u5F85\u7EED/Unfinished"))+"</h3>"+(c.job!=null?r(q[c.job])+" \xB7 ":"")+w(c.life||g[n-1])+(S(c)?"<p>"+r(S(c))+"</p>":""))+(p.length?'<div class="jumps"><small>'+r("\u540E\u7EED\u53D8\u5316/Effects")+"</small>"+p.map(c=>f(w(g[c]),()=>document.getElementById("year"+c).scrollIntoView({block:"center"}),"round")).join("")+"</div>":"")+"<p>"+w(g[n-1])+" \xB7 "+r("\u9009\u62E9\u5C5E\u6027\u67E5\u770B\u8D70\u52BF\uFF0C\u865A\u7EBF\u4E3A A/Choose a metric. Dashed line is A.")+'</p><div class="stats">'+L.map((c,a)=>f(r(c)+"<b>"+ce(h[a]-o.stats[a])+"</b>"+o.stats[a]+"\u2192"+h[a],()=>b(()=>xe(e,a),!0),a===t?"selected":"")).join("")+'</div><svg viewBox="0 0 360 135"><text x="5" y="14" font-size="12" fill="#51665d">'+E+'</text><path stroke="#d8cbb3" d="M8 124H353M'+(8+(l+1)*23)+' 5V124"/>'+G(o,0)+G(s,1)+'<text x="8" y="134" font-size="10">0</text><text text-anchor="middle" x="'+(8+(l+1)*23)+'" y="134" font-size="10">'+g[l]+"</text>"+(l<14?'<text x="347" y="134" font-size="10">78</text>':"")+"</svg>"+f(r("\u518D\u8BD5\u4E00\u4E2A\u51B3\u5B9A/Try another decision"),()=>b(()=>_(e)),"primary")+o.rows.slice(l).map((c,a)=>{const i=a+l,y=s.rows[i],v=c.notes.filter(([k,I])=>y.notes.some(([O,m])=>O===k&&m===I)),R=([k,I])=>v.some(([O,m])=>O===k&&m===I),A=c.scene[1]!==y.scene[1]||c.c!==y.c||JSON.stringify(c.notes)!==JSON.stringify(y.notes);return'<div class="line" id="year'+i+'"><small>'+w(g[i])+"\u3000\xB7\u3000"+r(L[t])+"\u3000"+c.stats[t]+" \u2192 "+y.stats[t]+"</small>"+(A?(c.c===y.c?"<p>"+r("\u540C\u4E00\u51B3\u5B9A/Same decision")+" \xB7 "+Y(c)+"</p>":"")+F((k,I)=>"<small>"+(I?"B":"A")+"</small> "+(c.scene[1]!==y.scene[1]?r(k.rows[i].scene[1])+"<br>":"")+(c.c===y.c?"":Y(k.rows[i]))+J({notes:k.rows[i].notes.filter(O=>!R(O))}))+(v.length?'<details class="common"><summary>'+r("\u5171\u540C\u7ECF\u5386/Shared events")+" \xB7 "+v.length+"</summary>"+J({notes:v})+"</details>":""):"\u3000"+Y(c))+"</div>"}).join("")+f(r("\u2191 \u8FD4\u56DE\u5BF9\u7167\u56FE/\u2191 Back to chart"),()=>scrollTo(0,0),"alt"))}function je(){return M(C(r("\u6700\u8FD1 20 \u6761\u4EBA\u751F/Latest 20 lives"),f(r("\u9996\u9875/Home"),()=>b(Z),"round"))+"<h2>"+r("\u4EBA\u751F\u6863\u6848/Archive")+"</h2>"+(d.history.map(e=>{const t=T(e,e.path);return f("\u2116 "+e.id+"\u3000"+r(P[t.end])+(e.base?"\u3000\u21C4":"")+"<span>"+r(q[t.job])+" \xB7 "+w(t.life)+"</span>",()=>b(()=>Q(e)),"option")}).join("")||f(r("\u5F00\u542F\u65B0\u7684\u4EBA\u751F/Start a new life"),ne,"primary")))}function De(){return M(C(d.badges.length+" / 30",f(r("\u9996\u9875/Home"),()=>b(Z),"round"))+"<h2>"+r("\u6210\u5C31\u56FE\u9274/Badges")+"</h2>"+Se.map((e,t)=>(t===10?"<h2>"+r("\u4EBA\u751F\u7ED3\u5C40/Endings")+"</h2>":"")+ve(d.badges.includes(t)?"\u2726 "+r(e):t===10?"???":r(e),d.badges.includes(t))).join("")+"<aside>"+r("\u9690\u85CF\u7EBF\u7D22 \xB7 \u5341\u516B\u5C81\u53BB\u8FDC\u65B9\uFF0C\u4E8C\u5341\u516B\u5C81\u7559\u70B9\u81EA\u7531\uFF0C\u6700\u540E\u4E00\u6B21\u4E5F\u9009\u7B2C\u4E09\u6761\u8DEF\u3002/Secret clue \xB7 Seek distance at 18, freedom at 28, then the third path at 78.")+"</aside>")}async function Ee(e){try{await navigator.clipboard.writeText(e),U(r("\u5DF2\u590D\u5236/Copied"))}catch{prompt(r("\u624B\u52A8\u590D\u5236/Copy manually"),e)}}document.querySelector("#share").onclick=()=>document.querySelector("#copy-game")?document.querySelector("#copy-game").click():Ee(location.origin+location.pathname),document.querySelector("#home").onclick=()=>b(Z),document.querySelector("#lang").onclick=()=>location.href=document.querySelector(".lobby")?z?"/life-reboot/":"/en/life-reboot/":z?"index.html":"en.html";const de=document.querySelector("#mute");function Me(){de.textContent=d.mute?"\xD7 \u266B":"\u266B",de.ariaLabel=r(d.mute?"\u5F00\u542F\u97F3\u6548/Enable sound":"\u9759\u97F3/Mute")}de.onclick=()=>{d.mute=!d.mute,Me(),j(),we()},Me(),b(Z),N&&U(r("\u5B58\u6863\u65E0\u6CD5\u8BFB\u53D6\uFF0C\u5DF2\u542F\u7528\u4E34\u65F6\u6A21\u5F0F/Save unavailable. Temporary mode."));
+// age | situation | three choices with signed changes to money, joy, health, skill, ties
+const scenes =
+  `6|搬家那天，纸箱只剩一个空位。你带走什么？/One last space in the moving box. What goes in?|旧相机/Old camera 03020|足球/Football 01401|存钱罐/Piggy bank 40000
+6|外婆给你留了一个抽屉。里面藏着什么？/Grandma saved a drawer for you. What's inside?|一摞画册/Sketchbooks 02030|一袋弹珠，叫上邻居/Marbles to share 01203|压岁钱/New Year money 50000
+6|放学后，爸妈还没下班。去哪等他们？/Your parents work late. Where do you wait?|图书馆/Library 02040|操场/Playground 02302|帮小卖部数零钱/Count change at the shop 30020
+12|暑假很长，零花钱很少。/A long summer with very little pocket money.|跟同桌做校刊/Start a school paper 01043|骑车去看海/Cycle to the sea -15300|摆摊卖冰棍/Sell ice pops 50-102
+12|班主任要选一个代表参加区里的比赛。/Your teacher needs a contestant for the district fair.|做个会说话的垃圾桶/Build a talking bin -12050|报名长跑/Run the race 01501|替大家拍纪念照/Take team portraits 22003
+12|学校突然停电，全班欢呼。/Power cut! The whole class cheers.|在黑板画连环画/Draw a comic 03032|组织捉迷藏/Organize hide-and-seek 03303|出租手电筒/Rent out flashlights 5000-2
+16|凌晨一点，班级群还在讨论最后一道题。/At 1 AM the class chat is stuck on one last problem.|再算一遍/Keep trying 0-2-350|关机睡觉/Switch off and sleep 03500|开语音给大家讲题/Tutor the class 01-234
+16|校园乐队缺一个人，离期末考还有七天。/The band needs a member a week before finals.|留校复习/Study 0-1-150|登台，哪怕只会敲三角铁/Play the triangle 050-24|帮忙卖票/Sell tickets 40013
+16|你喜欢的人递来一本同学录。/Your crush hands you a yearbook.|写下目标大学/Write your dream college 01040|夹一封信/Slip in a letter 05004|贴上自己小店的二维码/Plug your online store 50-10-2
+18|录取通知书到了。表哥也发来一张去深圳的车票。/An admission letter arrives with a ticket to join your cousin in Shenzhen.|读大学/Go to college -61-272|跟表哥做生意/Join your cousin 80-223|带上背包去远方/Take a gap year -57412
+18|家里只够支持你做一件事。/Your family can fund one big move.|学一门技术/Learn a trade -41080|进城当学徒/Apprentice in town 60-133|去山村支教/Teach in a village -25325
+18|毕业典礼上，校长说世界很大。你想先去哪里？/The principal says the world is vast. First stop?|省城的大学/City university -52070|海边的工厂/Coastal factory 71-321|巡演的大巴/Tour bus -36024
+22|第一张工牌挂在胸前。上面印着什么？/Your first work badge. What does it say?|研发部/Research 30-250|销售部/Sales 60-215|创意工作室/Creative studio -15032
+22|招聘会快散场了，手里有三张名片。/Three business cards left at the job fair.|实验室/Laboratory 2-1-160|贸易公司/Trading company 71-303|独立杂志/Indie magazine 14033
+22|房租明天到期，今天收到三份邀请。/Rent is due tomorrow. Three offers arrive.|软件工程师/Developer 50-340|房产经纪/Broker 70-314|摄影助理/Photo assistant 24023
+25|合租的室友要搬走了。/Your flatmate is moving out.|独住，书房终于归我/Keep a private study -63030|搬回家住/Move home 6-1202|邀请朋友合租/Share with friends 03004
+25|你第一次拿到年终奖。/Your first annual bonus.|报夜校/Take night classes -30-260|存首付/Save for a home 70000|带爸妈坐飞机/Fly with your parents -45405
+25|周末的闹钟响了，手机有三条未读。/Saturday alarm. Three unread messages.|去听行业讲座/Attend a seminar 00043|接个急单/Take a rush job 7-2-300|赴一场久违的约/Meet an old flame -25205
+28|朋友想拉你创业。办公室在他家厨房，会议室是阳台。/A friend wants to start up in his kitchen. Meetings on the balcony.|辞职入伙/Go all in -82-443|保住工资/Keep the salary 70-110|只做周末顾问/Advise on weekends 32-224
+28|你写的工具一夜爆红，有人愿意收购。/Your little app went viral. Someone wants to buy it.|自己成立公司/Found a company -73-442|卖掉版权/Sell the rights 92000|免费开源/Open source it 04046
+28|巷口的老店要转让，老板连猫一起送。/The corner shop is for sale. Cat included.|接手小店/Buy the shop -94-323|继续上班/Stay employed 60110|领养猫，店就算了/Just take the cat -26202
+32|一张两人份的车票，目的地由你决定。/A ticket for two. Pick a destination.|去外地谈大单/Pitch a big client 7-1-32-2|回老家看父母/Visit family -24206|去海岛休个长假/Island break -66501
+32|亲友群突然安静了，今天是妈妈生日。/The family chat goes quiet. It's Mum's birthday.|转大红包，继续开会/Send cash, keep working 40-12-2|买菜回家做饭/Cook at home -14207|带她去泡温泉/Hot springs -45503
+32|婚礼请柬和出差通知撞了日期。/A wedding and a work trip clash.|赶飞机/Take the flight 80-22-4|给老友当证婚人/Toast the couple -15006|两头都去/Do both 43-514
+36|公司要用 AI 接管你的工作，请你负责培训它。/Train the AI taking over your job.|教完拿补偿/Take severance 9-2000|转去开发 AI/Build AI 30-370|开课教大家跟 AI 相处/Teach AI etiquette 34024
+36|行业洗牌，老板把你叫进办公室。/A shake-up. The boss calls you in.|拿钱离开/Take a payout 81-100|接手最难的项目/Lead the hardest project 4-1-56-1|带团队独立/Spin out a team -33045
+36|你被邀请去母校讲成功经验，可你昨晚刚失业。/Your old school wants a success story. You lost your job yesterday.|接下带货广告/Sell sponsored goods 8-100-3|闭关学习/Go back to school -32080|讲一次失败的经验/Talk about failure 05036
+41|银行说你可以提前还贷。孩子说你可以早点回家。/The bank wants early repayment. Your kid wants you home early.|多接项目/Work double shifts 9-2-41-3|每天六点离开/Leave at six -25306|换去郊区生活/Move out of town -44512
+41|镜子里发现第一根白头发。/Your first grey hair.|拍成短视频接广告/Monetize the moment 62001|和伴侣染一头蓝发/Go blue together -26005|开始晨跑/Start jogging 02700
+41|你在医院排队时接到客户电话。/A client calls while you wait at the clinic.|改天再来/Come back later 70-600|请朋友替班/Ask a friend to cover -12304|关机做全面检查/Get a full checkup -41800
+48|老家的院子要拆了，门框上还有你小时候的身高。/Your childhood home faces demolition. Your height marks are still there.|签字拿钱/Take the money 9-300-2|拆下门框带回家/Save the doorframe -14004|拍一部纪录片/Film a documentary -35053
+48|小学同学群里有人发了一张模糊的合影。/A blurry school photo appears in the group chat.|顺手发名片/Send a business card 50-10-1|组织聚会/Plan a reunion -25006|修复旧照片/Restore the photo 04042
+48|一位年轻人问你，怎样才能少走弯路？/A young colleague asks for a shortcut.|推荐付费课程/Sell a course 6-100-2|做他的导师/Become a mentor 03-136|约他一起去爬山/Hike together -14502
+55|新来的主管比你小了整整一轮。/Your new boss is twelve years younger.|再拼一次晋升/Push for promotion 9-2-44-1|改成每周工作三天/Work three days a week -45403|开一家社区书店/Open a bookshop -75035
+55|体检报告和猎头邮件同时到达。/A health report and a job offer arrive together.|接受外派/Relocate for work 90-42-3|开始游泳/Take up swimming -23701|做独立顾问/Consult independently 33033
+55|一笔定期存款到期了。/Your savings mature.|继续存钱/Keep saving 70000|买辆房车/Buy a camper -86404|资助学生/Fund a scholarship -65026
+62|退休第一天，早上六点自然醒了。/First day retired. Wide awake at six.|回去返聘/Go back part time 60-220|去公园练拳/Try tai chi 03603|写回忆录/Write a memoir 05051
+62|老年大学报名，只剩三个名额。/Three spots left in community college.|直播卖货/Live selling 61-101|广场舞/Dance 04505|天文学/Astronomy -15050
+62|邻居请你帮忙照顾一周的狗。/The neighbour needs a dog sitter.|开宠物寄养店/Board pets for pay 52-102|每天遛三遍/Walk three times daily 04503|给狗画肖像/Paint dog portraits -14042
+70|孙辈说你的表情包过时了。/The kids say your memes are ancient.|成立银发自媒体/Launch a senior channel 43-123|让他们教你/Learn from them 04125|继续发开花的早安图/Keep sending flowers 05200
+70|院子里那棵树今年结了好多果子。/A bumper crop on your old tree.|上网卖果酱/Sell jam online 52020|挨家挨户送/Share with neighbours 03206|树下搭个吊床/Put up a hammock -15300
+70|电梯里有人认出你，说是你年轻时的粉丝。/Someone in the lift remembers your glory days.|签名收费/Charge for autographs 5-100-2|请他喝茶/Invite them for tea -15005|笑着走楼梯回家/Smile and take the stairs 03500
+78|整理抽屉时，翻出一封写给未来的信。/A letter to your future self turns up.|给下一代留一封/Write to the next generation 03025|寄给失联的老朋友/Mail an old friend 05006|折成纸飞机放飞/Fold a paper plane 06300
+78|最后一本相册还差一张照片。/One empty space in the last album.|拍下毕生作品/Photograph your life's work 04041|拍一张全家福/Gather the family 05005|拍窗外的日落/Capture the sunset 06300
+78|小区征集一句话，刻在新长椅上。/The park needs words for a new bench.|好奇心没有退休年龄/Curiosity never retires 04040|坐近一点，听你说说/Come closer, tell me more 04006|今天也值得晒太阳/Enjoy the sun today 05400`
+    .split("\n")
+    .map((s) => s.split("|"));
+const names = "财富/Money|幸福/Joy|健康/Health|学识/Skill|人缘/Bonds".split(
+  "|",
+);
+const talents =
+  "理财高手/Saver|乐天派/Optimist|铁人/Iron lungs|神童/Prodigy|万人迷/Charmer|点石成金/Midas|笑口常开/Joker|耐力王/Runner|书虫/Bookworm|热心肠/Helper|继承人/Heir|松弛感/Zen|运动健将/Athlete|过目不忘/Recall|社交达人/Connector|商业鬼才/Trader|浪漫主义/Romantic|养生专家/Wellness|研究狂/Scholar|天生领袖/Leader|精打细算/Thrifty|开心果/Sunshine|早睡达人/Early bird|自学成才/Self-taught|好邻居/Neighbour|金饭碗/Job security|幽默感/Wit|长寿基因/Longevity|好奇心/Curiosity|人脉王/Networker|创业家/Founder|知足常乐/Contentment|健身狂/Fitness fan|发明家/Inventor|老好人/Kind soul|财运亨通/Fortune|大器晚成/Late bloom|越老越强/Second wind|终身学习/Lifelong learner|忘年交/Old soul".split(
+    "|",
+  );
+const echoes = [
+  "多年后，你还在用童年的画面讲故事。/Childhood images still feed your stories.|你在操场认识的人拉你进了球队。/Playground friends recruit you.|第一笔积蓄成了你的应急金。/Early savings become a safety net.",
+  "老师保存的作品帮你拿到了推荐信。/Your teacher writes a reference.|同伴至今记得那个夏天。/Your friends still talk about that summer.|当年的小买卖让你学会了谈价。/Your first deal taught you to negotiate.",
+  "那晚学会的方法，今天派上了用场。/That late lesson pays off.|你学会了为喜欢的事留时间。/You make time for what you love.|老同学成了你的第一批顾客。/Classmates become your first customers.",
+  "当年的学习让你跨过招聘门槛。/Your training gets you through screening.|早几年上班，攒出了第一桶金。/Starting early earns a nest egg.|远方结交的朋友寄来了邀请函。/Friends from afar invite you back.",
+  "技术积累换来专利费。/Your technical experience earns royalties.|老客户带来了新订单。/A client sends new orders.|你的作品被印上城市明信片。/Your work appears on postcards.",
+  "独立学习终于有了回报。/Private study pays off.|省下的钱救了一次急。/Savings cover an emergency.|身边有人记得你的生日。/Someone remembers your birthday.",
+  "你创办的生意终于有了回头客。/Your venture wins repeat customers.|稳定的收入帮你渡过淡季。/Steady income gets you through a slow season.|留给自己的时间慢慢有了回报。/Time for yourself starts to pay off.",
+  "客户记得你当年的那次奔波。/Your client remembers your effort.|一家人还在聊那次相聚。/The reunion still comes up at dinner.|短暂的喘息让你重新有了精神。/A break restores your energy.",
+  "手头的现金帮你抓住一次低价转让。/Cash lets you seize a bargain.|新技术成了你的护城河。/New skills protect your job.|同行开始主动找你合作。/Peers seek you out.",
+  "加班费到账，腰也开始抗议。/Overtime pays. Your back protests.|有人愿意陪你去医院排队。/Someone waits with you at the clinic.|身体记住了你做的改变。/Your body rewards the change.",
+  "那笔收入还在生利息。/That money still earns interest.|有人把你当年说过的话写进了书里。/Someone quotes you in a book.|旧日的兴趣找到了新观众。/An old passion finds an audience.",
+  "账上的数字成了退休底气。/Your balance makes retirement easier.|你又能一口气爬六层楼了。/You can climb six flights again.|后来有个年轻人专程来感谢你。/A young visitor comes to thank you.",
+  "养老金之外又有了收入。/Extra income supplements your pension.|你认识了一群每天见面的朋友。/You now meet friends every day.|你第一次收到陌生人的读者来信。/Your first fan letter arrives.",
+  "第一次有人用手机给你打赏。/Your first digital tip arrives.|门口多了几双常来的拖鞋。/More slippers for regular visitors.|悠闲的午后成了习惯。/Slow afternoons become a habit.",
+].map((x) => x.split("|"));
+const bonuses = [
+  "00040 00303 50000",
+  "00050 03003 50000",
+  "00040 04000 30002",
+  "50030 70000 03004",
+  "60000 50002 04003",
+  "00050 50000 04003",
+  "90000 60000 04300",
+  "60000 04004 03500",
+  "60000 40040 30005",
+  "70-400 03005 00600",
+  "50000 04004 03004",
+  "60000 00600 03005",
+  "50000 00205 05010",
+  "40000 03005 04300",
+];
+const surprises =
+  `你随手发的猫照赚了第一笔稿费。/A cat photo earns royalties.|40000
+自行车丢了，走路一个月倒是睡得更好了。/Bike stolen. Walking helps you sleep.|-20300
+你在雨天借出一把伞，收回两把。/You lend one umbrella and get two back.|02002
+你抢到一个大红包，是群主发错了。/A generous gift. Wrong group chat.|0-1000
+路边旧书里有一张写满批注的地图。/A used book hides an annotated map.|01030
+牙医说你该少吃糖，钱包也同意。/Your dentist and wallet agree on less sugar.|-30200
+小区停电，你第一次看清银河。/A blackout reveals the Milky Way.|03000
+老同学借走的钱终于到账，备注是「忘了」。/A debt repaid. Memo reads “Forgot.”|30001
+连续下雨，晒在阳台的衣服又洗了三遍。/Rain washes your laundry three more times.|0-2000
+隔壁装修，你被迫成为早起冠军。/Renovations next door make you an early bird.|0-1-200
+社区义卖，你的手作第一个售罄。/Your crafts sell out first at the fair.|21002
+你帮人修好了打印机，从此拥有终身售后工作。/You fix a printer and earn a lifetime support job.|00-123
+公交坐过站，发现一家绝好的面馆。/You miss your stop and discover perfect noodles.|02000
+手机碎屏，意外戒掉了睡前刷视频。/A broken screen cures midnight scrolling.|-20300
+你在公园捡到一枚来自明年的硬币。/A coin in the park bears next year's date.|03020`
+    .split("\n")
+    .map((x) => x.split("|"));
+const jobs =
+  "工程师/Engineer|研究员/Researcher|开发者/Developer|销售经理/Sales manager|贸易商/Trader|经纪人/Broker|设计师/Designer|编辑/Editor|摄影师/Photographer|创始人/Founder|软件老板/App owner|店主/Shopkeeper|讲师/Lecturer|顾问/Consultant|作家/Writer".split(
+    "|",
+  );
+const titles =
+  "另一扇门/The other door|百岁来信/Century letter|白手起家/Self-made|家有灯火/Home lights|人间锦鲤/Lucky star|一代宗师/Master|自在如风/Free spirit|老当益壮/Still strong|朋友遍天下/Friends everywhere|金色年华/Golden years|心有余晖/Afterglow|街角传奇/Local legend|纸上春秋/Ink and time|技术先锋/Pioneer|商海浮沉/Tides of trade|创造之手/Maker|退而不休/Encore|满园桃李/Mentor|山海之间/Far horizons|平凡之光/Everyday light".split(
+    "|",
+  );
+const vec = (s) => s.match(/-?\d/g).map(Number);
+const ages = scenes.filter((_, i) => i % 3 === 0).map((r) => +r[0]);
+function rand(seed, i) {
+  let x = (seed + Math.imul(i + 1, 0x9e3779b9)) | 0;
+  x = Math.imul(x ^ (x >>> 16), 0x21f0aaad);
+  x = Math.imul(x ^ (x >>> 15), 0x735a2d97);
+  return ((x ^ (x >>> 15)) >>> 0) / 4294967296;
+}
+function talent(t, i) {
+  const phase = Math.floor(t / 5);
+  return (
+    [10, 7, 5, 4, 3, 2, 1, 0][phase] * (i === -1) +
+    (i >= 0 &&
+    [
+      false,
+      i === 3,
+      i === 6,
+      i === 9,
+      i % 5 === 0,
+      i % 4 === 0,
+      i % 3 === 0,
+      i >= 9,
+    ][phase]
+      ? [0, 5, 8, 10, 4, 4, 4, 4][phase]
+      : 0)
+  );
+}
+function run(g, path) {
+  const r = (i) => rand(g.seed, i),
+    variant = (i) => Math.floor(r(i) * 3);
+  const stats = [10, 34, 65, 8, 15].map((x, j) => x + g.points[j] * 2);
+  function boost(i) {
+    for (const t of g.cards) stats[t % 5] += talent(t, i);
+  }
+  boost(-1);
+  let failed = false,
+    job,
+    rows = [],
+    start = stats.slice(),
+    end,
+    life;
+  const deck = surprises
+    .slice(0, 14)
+    .sort(
+      (a, b) => r(90 + surprises.indexOf(a)) - r(90 + surprises.indexOf(b)),
+    );
+  function add(s) {
+    vec(s).forEach((x, j) => (stats[j] += x));
+  }
+  for (let i = 0; i <= path.length && i < 15; i++) {
+    let c = path[i],
+      v = variant(i),
+      scene = scenes[i * 3 + v],
+      before = stats.slice(),
+      notes = [];
+    const link = g.rules === 2 && linked[i] ? chapter(i, path, failed) : null;
+    if (link) scene = link.scene;
+    const combo = g.rules === 2 && i === 5 ? affinity(g.cards) : null;
+    if (combo) {
+      const effects = ["60-213", "-26102", "-12401", "-22-160", "-13016"];
+      scene = [
+        ...scene,
+        "✦ " + combo + " " + effects[Math.min(...g.cards.map((t) => t % 5))],
+      ];
+    }
+    const source = link?.source;
+    if (c === undefined) return { stats, rows, scene, start, job, source };
+    if (!Number.isInteger(c) || c < 0 || !scene[c + 2])
+      throw Error("Invalid decision");
+    notes.push([
+      -1,
+      link
+        ? link.answers[c]
+        : c === 3
+          ? "你们的第一笔经费来自一场旧物义卖。/A jumble sale funds your first project."
+          : replies[i * 3 + v][c],
+    ]);
+    add(scene[c + 2].split(" ").pop());
+    boost(i);
+    if (i === 4) job = c * 3 + v;
+    if (i === 6 && !c) job = 9 + v;
+    if (i === 8 && c === 2) job = 12;
+    if (link && i === 10 && c === 0) job = 13;
+    if (i === 11 && c === 2 && v === 1) job = 13;
+    if (i === 12 && c === 2 && (link || !v)) job = 14;
+    // Resolve old decisions three stops later. Final choices echo at the next stop.
+    for (const k of [i - 3, ...(i === 7 ? [6] : i === 14 ? [12, 13] : [])]) {
+      if (k < 0 || (k === 6 && i !== 7)) continue;
+      const a = path[k];
+      if (g.rules === 2 && [8, 10, 12].includes(k)) {
+        if (k === 12)
+          notes.push([
+            62,
+            [
+              "最后一张工资单背面，写满了同事的祝福。/Your last payslip is covered in good wishes.",
+              "那张合影里，已经有了三代人。/Three generations in one reunion photo.",
+              "邮差送来第一个陌生读者的手写信。/A handwritten letter from a reader arrives.",
+            ][a],
+          ]);
+        continue;
+      }
+      if (k === 5 && a === 3) {
+        notes.push([
+          25,
+          "你们的小项目收到第一笔续约金。/The first renewal arrives for your side project.",
+        ]);
+        add("43002");
+        continue;
+      }
+      let note = echoes[k][a],
+        gain = bonuses[k].split(" ")[a];
+      if (k === 6 && !a) {
+        const score = stats[3] + stats[4] + r(55) * 45;
+        if (score < 79) {
+          failed = true;
+          note =
+            "订单没续上，你关了店，用了两年还债。/Orders dry up. Two years paying debts.";
+          gain = "-9-5-102";
+          job = path[4] * 3 + variant(4);
+        } else if (score > 106) {
+          note =
+            "老顾客带来一笔大单，你开了第二家分店。/A referral funds a second location.";
+          gain = "94003";
+          stats[0] += 14;
+        }
+      }
+      notes.push([ages[k], note]);
+      add(gain);
+    }
+    if (g.rules === 2 && [10, 12, 14].includes(i)) {
+      const friend = companionEffect(path, failed, i, c);
+      notes.push([28, friend.text]);
+      add(friend.gain);
+      if (friend.resonates) {
+        add("02001");
+        notes.push([0, "默契 · 幸福 +2，人缘 +1/In sync · Joy +2, Bonds +1"]);
+      }
+    }
+    if (i % 2 === 1) {
+      const event = deck[i >> 1];
+      notes.push([0, event[0]]);
+      add(event[1]);
+    }
+    if (i === 13 && r(42) < 0.08) notes.push([0, surprises[14][0]]);
+    if (i === 14 && path[3] === 2 && path[6] === 2 && c === 2)
+      notes.push([
+        0,
+        "纸页背面印着你另一生的指纹。/On the back, fingerprints from your other life.",
+      ]);
+    // Time passes between scenes. Daily demands offset cumulative gains.
+    stats[1] -= i < 4 ? 1 : 2;
+    stats[4] -= i < 4 ? 0 : 1;
+    stats[2] -= i < 8 ? 0 : 3;
+    stats.forEach(
+      (n, j) => (stats[j] = Math.max(0, Math.min(j === 0 ? 999 : 100, n))),
+    );
+    rows.push({
+      scene,
+      source,
+      c,
+      notes,
+      stats: stats.slice(),
+      delta: stats.map((x, j) => x - before[j]),
+    });
+  }
+  if (path.length === 15) {
+    const [m, h, b, s, f] = stats;
+    life = 79 + Math.floor((b - 30) * 0.29 + r(65) * 5);
+    life = Math.max(79, life);
+    end = [
+      path[3] === 2 && path[6] === 2 && path[14] === 2,
+      life >= 100,
+      m >= 90 && start[0] <= 18,
+      g.rules === 2 ? f >= 86 && h >= 82 : f >= 80 && h >= 78,
+      h >= 93,
+      s >= 81,
+      h >= 76 && m < 67,
+      b >= 83,
+      f >= 78,
+      m >= 100,
+      h >= 86,
+      job >= 9 && job <= 11,
+      job === 14,
+      job < 3 && s >= 60,
+      job >= 3 && job < 6 && m >= 65,
+      job >= 6 && job < 9 && h >= 70,
+      job === 13,
+      job === 12,
+      path[3] === 2,
+      true,
+    ].findIndex(Boolean);
+  }
+  return { rows, stats, start, end, life, job };
+}
+// Immediate consequences in the same order as the choices.
+const replies =
+  `第一卷胶卷全是爸妈的背影。/Your first roll is all photos of your parents walking ahead.|新家的墙上多了一个球印。/A ball print christens the new wall.|搬家路上，箱子响了一路。/The box jingles all the way.
+你给每个人都画了两颗虎牙。/You draw everyone with fangs.|你输了弹珠，赢了三个朋友。/You lose the marbles and win three friends.|你给抽屉上了两把锁。/Two locks on one drawer.
+管理员替你留了靠窗的座位。/The librarian saves you a window seat.|回家时膝盖上多了块创可贴。/You go home with a bandaged knee.|老板给你的工资是一根烤肠。/Your pay is a sausage.
+创刊号印了六份，爸妈各买三份。/Six copies sold. Three to each parent.|海比课本里的蓝得多。/Bluer than any textbook.|最后两根融化前被你抢救进了嘴里。/You save the last two from melting by eating them.
+它只会说「别扔了」。/It only says “Stop littering.”|冲线时鞋带已经散了。/You cross the line with untied laces.|合照里唯一缺席的人是你。/You're missing from the group picture.
+来电时，老师也在等结局。/Even the teacher wants the next panel.|最后一个同学藏到了上课。/One kid hides until class.|班主任成了你的最大客户。/Your teacher rents the most.
+答案是零。睡眠时间也是。/Answer zero. Sleep also zero.|第二天，老师说这题超纲了。/It wasn't even on the syllabus.|讲到最后，只有暗恋的人还在线。/Only your crush stays online.
+你听着楼下的鼓声背完了单词。/You learn vocabulary to the beat downstairs.|一共敲了三下，掌声比歌还长。/Three notes. Applause longer than the song.|你第一次在一张表里算清了盈亏。/Your first profit and loss sheet.
+对方在旁边写了「我也是」。/They add “Me too.”|第二天你的桌上也多了封信。/A reply awaits on your desk.|对方下单一支笔，要求当面交付。/They order a pen. In-person delivery only.
+宿舍六个人，五种口音。/Six roommates. Five accents.|表哥把仓库钥匙交给了你。/Your cousin hands you the warehouse keys.|第一晚就在车站睡过了头。/You oversleep at the station.
+你第一次修好了家里的旧电扇。/The old family fan works again.|师傅说先学会听机器的声音。/Your mentor teaches you to listen to machines.|第一个学生教你认了十二种鸟。/Your first student teaches you twelve bird calls.
+你成了家里第一个大学生。/First in the family at university.|夜班结束，海上刚好日出。/Sunrise at sea after the night shift.|第一场演出观众比演员少。/More performers than spectators.
+第一项研究是怎么开打印机。/Your first study concerns the printer switch.|第一单是卖给自己的。/Your first customer is you.|你给客户做了十八版初稿。/Eighteen first drafts for one client.
+实验失败，记录却被导师表扬。/Failed test. Excellent notes.|你学会了用三种语言催款。/You learn to chase invoices in three languages.|第一次看到自己的名字印在纸上。/Your first printed byline.
+上线第一天，修复了自己写的漏洞。/First launch. First bug fix.|你记住了半座城的户型。/You memorize half the city's floor plans.|你扛了三个月灯架才摸到快门。/Three months carrying lights before your first shot.
+书桌到货，钱包空了。/Desk delivered. Wallet empty.|省了房租，多了晚归门禁。/No rent. New curfew.|冰箱开始有两种口味的牛奶。/Two kinds of milk in the fridge.
+下班的地铁成了自习室。/Your train becomes a study hall.|你给存款账户取名叫客厅。/You name the account Living Room.|妈妈拍了一百张云。/Mum takes a hundred photos of clouds.
+散场时，你拿到了讲师的邮箱。/You get the speaker's email.|交稿那一刻，周一也到了。/Deadline met. Monday arrives.|你们聊到店员把椅子搬上桌。/You talk until the chairs go up.
+冰箱贴上了第一张营业执照。/A business licence goes on the fridge.|你按时领到奖金，请朋友吃了顿饭。/You buy dinner with the bonus.|周日的阳台上多了一张折叠椅。/A folding chair joins the balcony.
+你从写代码改成了写工资单。/You now write paychecks too.|尾款到账，你卸载了自己的软件。/Final payment in. App uninstalled.|凌晨有人从地球另一端提交了更新。/A stranger overseas ships a fix.
+开张第一天，猫比你先有了粉丝。/The cat gets fans before you do.|每天上班还是绕路看猫。/You detour past the cat before work.|猫占了床，你分到了沙发。/The cat gets the bed. You get the sofa.
+签字那支笔被你带回了家。/You keep the pen from the signing.|爸妈把两张车票压在玻璃下。/Your parents frame the tickets.|三天没有打开工作群。/Three days without work chat.
+会议结束时，蛋糕已经切完。/The cake is gone by meeting's end.|妈妈说咸，还是吃了两碗。/Mum calls it salty and takes seconds.|她把腕带留作纪念。/She keeps the wristband.
+你在登机口录完祝福视频。/You record a toast at the gate.|念到一半，你先哭了。/You cry halfway through the toast.|西装里还揣着登机牌。/A boarding pass in your suit.
+AI 学会的第一句话是「收到」。/The AI learns to say “On it.”|模型最擅长的是模仿你叹气。/It perfectly imitates your sigh.|第一排坐满了你的前同事。/Former colleagues fill the front row.
+你第一次在工作日看了午场电影。/Your first weekday matinee.|办公桌下多了张折叠床。/A folding bed under your desk.|会议室设在楼下面馆。/Meetings at the noodle shop.
+评论区都在问链接。/Everyone asks for the link.|你的学生证又能买半价票了。/Student discounts again.|讲完后，全场站起来鼓掌。/The room rises to applaud.
+房贷少了一截，睡眠也少了一截。/Smaller mortgage. Shorter nights.|你终于知道小区的晚霞是什么颜色。/You finally see the sunset at home.|窗外的喇叭变成了鸟叫。/Birdsong replaces traffic.
+视频爆了，广告却是卖假发的。/Viral clip. Wig sponsor.|你们成了菜市场最亮眼的一对。/Brightest couple at the market.|第一个月只跑赢了遛狗的邻居。/Only the dog walker is slower.
+合同签完，挂号也过期了。/Deal signed. Appointment missed.|朋友还替你带了早饭。/Your friend brings breakfast too.|医生给你开了一张散步处方。/A prescription for walks.
+到账短信只有一行。/One line to confirm the transfer.|新家多了一把木头做的尺。/A wooden ruler for the new home.|片尾是风吹过空院的声音。/Wind in the empty yard over the credits.
+群里再次陷入沉默。/The group falls silent again.|三十年了，你们还坐老位置。/Same seats after thirty years.|终于看清了后排偷偷比耶的人。/You spot a secret peace sign.
+他领了优惠券，没下单。/Coupon claimed. No sale.|你也开始重新整理自己的笔记。/You revisit your own notes.|山顶上，你们都忘了那个问题。/At the summit you forget the question.
+新名片终于印上了总监两个字。/Director on the new cards.|星期四成了小周末。/Thursday starts your weekend.|第一张借书证发给了自己。/You issue yourself card number one.
+行李箱又成了半个家。/Back to living out of a suitcase.|从害怕呛水到游完第一个来回。/Your first full lap.|你自己定了个规矩，周末不接电话。/Your own rule. No weekend calls.
+你记得利率，忘了密码。/You remember the rate but forget the password.|第一个目的地是附近的停车场。/First destination, a nearby car park.|信箱里多了几张手写明信片。/Handwritten postcards arrive.
+工号没变，午休变长了。/Same badge. Longer lunches.|老师比你大二十岁，腿抬得比你高。/Your teacher is twenty years older and twice as limber.|写到小学就用了两万字。/Twenty thousand words by primary school.
+第一场直播，家里人买光了货。/Family buys out your first stream.|你被推举为音响管理员。/You are elected speaker operator.|你终于知道了儿时那颗星的名字。/A name for your childhood star.
+沙发从此换成了防水的。/Waterproof sofa from now on.|狗先累了。/The dog tires first.|邻居把画挂在了客厅中央。/Pride of place in the neighbour's lounge.
+第一条视频教人如何使用表情包。/Your first tutorial covers memes.|你们有了第一个共同的群聊。/Your first shared group chat.|每天早晨都有老朋友回复。/Old friends reply every morning.
+快递员成了熟人。/The courier knows you by name.|家里陆续收到七种回礼。/Seven different gifts in return.|你发现午睡不用定闹钟了。/No alarm needed for naps.
+对方说没带现金，电梯刚好到了。/No cash. The lift doors open.|茶凉了两次，往事还没说完。/Two cold pots of tea and still more stories.|走到三楼，你决定歇一会儿。/You pause on the third floor.
+你在信封上写了「迷路时拆」。/You write “Open when lost.”|回信说，号码一直没换。/Same number all these years.|风把它带过了院墙。/It sails over the wall.
+翻到最后一页，你笑了。/You smile on the last page.|定时器响了，大家还没站好。/The timer beats everyone into position.|这一次你没有加滤镜。/No filter this time.
+有人坐在那里读完了第一本书。/Someone finishes a first book there.|两位陌生人聊到了天黑。/Two strangers talk until dark.|午后的阳光恰好落在那几个字上。/Afternoon light falls on the words.`
+    .split("\n")
+    .map((s) => s.split("|"));
+
+// Rules 2. At each linked crossroads both worlds offer identical actions.
+// The people, costs and consequences depend on the preceding decision.
+const pairNames = [
+  "合伙人/Partners",
+  "热爱变现/Passion project",
+  "长跑计划/Endurance",
+  "专利搭档/Patent team",
+  "街坊众筹/Crowdfunding",
+  "快乐研究室/Joy lab",
+  "流动剧团/Touring troupe",
+  "故事电台/Story radio",
+  "朋友餐桌/Supper club",
+  "运动社团/Sports club",
+  "山野考察/Field work",
+  "公益接力/Relay",
+  "发明工坊/Workshop",
+  "师友计划/Mentorship",
+  "社区客厅/Common room",
+];
+function affinity(cards) {
+  if (cards.length < 2) return;
+  const [a, b] = cards.map((t) => t % 5).sort((x, y) => x - y);
+  return pairNames[a * 5 - (a * (a - 1)) / 2 + b - a];
+}
+const linked = {
+  8: {
+    source: 6,
+    actions:
+      "收下预付款/Take the advance|亲自做原型/Build a prototype|把项目交给新人/Let a newcomer lead",
+    variants: [
+      "第一位老客户带来一份独家合同，要把你当年的产品做成全国版。/Your first customer offers an exclusive national deal.|90-40-2 全国铺货，你却失去了定价权。/Nationwide reach costs you pricing power.|-42-460 你把旧产品拆了，留下最受欢迎的功能。/You rebuild around one beloved feature.|-24025 实习生把项目带进了第一百家门店。/An intern wins your hundredth outlet.",
+      "当年留下的同事找到你。部门要拆分，他想带走你们的内部工具。/An old colleague wants to spin out your team's tools.|70-10-1 你签了授权，工位第一次空了下来。/You license the tools and clear your desk.|-31-270 你把十年的工作简化成了一个按钮。/Ten years of work become one button.|03036 新人把你写的说明书当成第一本教材。/Your manual becomes a recruit's first textbook.",
+      "周末认识的邻居带来一个点子，想给独居老人做一键求助器。/A neighbour proposes a one-button call for help for seniors.|61-100 第一批机器印上了赞助商的名字。/The first batch bears a sponsor's logo.|-53160 你把按钮放大到手掌那么大。/You make the button palm-sized.|-15017 年轻志愿者挨家挨户试用了设备。/Young volunteers test devices door to door.",
+      "当年的生意倒了，曾经催债最凶的供货商却拿着一份新项目来找你。/Your toughest creditor offers a fresh start after the collapse.|80-200 这回你先把账期写在合同第一页。/This time payment terms come first.|-32-260 旧仓库又亮了一夜的灯。/The old warehouse glows all night.|-13026 你把踩过的坑写给新人，足足六页。/Six pages of mistakes for a new team.",
+    ],
+  },
+  10: {
+    source: 8,
+    actions:
+      "接受收购/Accept a buyout|留下来守住它/Stay and protect it|交给社区/Hand it to the community",
+    variants: [
+      "出资方要撤走。靠预付款建起来的团队，还能撑三个月。/Your backer is leaving. The advance covers three more months.|9-300-2 团队散了，最后一笔款准时到账。/The team splits. The last cheque arrives on time.|-93-304 你卖了车，保住了十二个岗位。/You sell your car to save twelve jobs.|-43016 图书馆接管了项目，周六免费开放。/The library opens the project on Saturdays.",
+      "当年的原型机还在运转。买家想连你手绘的图纸一起买下。/The prototype still runs. A buyer wants your sketches too.|91-100 你只留下了第一颗拧坏的螺丝。/You keep the first stripped screw.|-54-240 你给机器换上了第三代零件。/You fit third-generation parts.|-15044 公开图纸后，修理铺多了十几位小徒弟。/Open plans attract a dozen apprentices.",
+      "你带过的新人回来了。他们攒够了钱，想接手整个项目。/Your former trainees return with enough money to take over.|73003 你签字时，年轻人郑重叫了声老师。/They call you teacher as you sign.|-42035 每周三，你们一起给新人上课。/You teach the next class together.|-26017 他们把第一间教室用你的名字命名。/The first classroom bears your name.",
+    ],
+  },
+  12: {
+    source: 10,
+    actions:
+      "签一份返聘合同/Return on contract|办一场重聚/Host a reunion|写下这段往事/Write the story",
+    variants: [
+      "收购方换了三次名字，今天寄来退休纪念邀请函，称你为「前任前任」。/After three name changes the buyer invites its “ex-ex-owner” back.|80-200 你第一次按小时向老东家收费。/You bill the new owners by the hour.|-35005 老同事带来了没舍得扔的工牌。/Old colleagues bring faded badges.|04030 书名就叫《卖掉以后》。/Your title is After the Sale.",
+      "你守了十四年的项目，终于能在没有你的时候运转。/After fourteen years your project can run without you.|52-102 每周只去一天，大家还是给你留了茶杯。/One day a week. Your mug stays.|-25006 退休宴变成了一场热闹的交接仪式。/Dinner becomes a joyful handover.|03050 你的笔记成了接班人的工具书。/Your notes become a successor's field guide.",
+      "社区活动室搬家，墙里掉出一张你签过字的旧捐赠单。/A renovation uncovers your old donation receipt.|43002 社区请你回来做顾问。/The community hires you as an adviser.|-16007 当年的孩子带着自己的孩子来了。/The children return with their children.|05033 手写的小册子被借走了一百次。/Your booklet is borrowed a hundred times.",
+    ],
+  },
+};
+function chapter(i, path, failed) {
+  const item = linked[i],
+    index = i === 8 && failed ? 3 : path[item.source];
+  const [question, ...effects] = item.variants[index].split("|");
+  const actions = item.actions
+    .split("|")
+    .map((label, j) => label + " " + effects[j].split(" ")[0]);
+  return {
+    scene: [String(ages[i]), question, ...actions],
+    answers: effects.map((s) => s.slice(s.indexOf(" ") + 1)),
+    source: ages[item.source],
+  };
+}
+
+// A person from the original fork comes back even if later choices are identical.
+const companions = [
+  [
+    "第一位客户把当年的收据摆在桌上，说他想再下一单。/Your first customer brings the original receipt and asks for another order.",
+    "纪念册第一页是老顾客寄来的照片，产品已经用到掉漆。/The first page shows a loyal customer's paint-worn purchase.",
+    "门铃响了。那位顾客的女儿来问，这件老东西还能修吗？/Your customer's daughter asks if you can still fix the old thing.",
+  ],
+  [
+    "老同事递来一本账本，圈出每一笔不该花的钱。/Your colleague circles every unnecessary expense in the ledger.",
+    "原来的部门早没了，老同事却还记得你的分机号。/The department is gone. A colleague remembers your extension.",
+    "曾经坐在隔壁的人寄来一张拼好的办公桌模型。/Your old deskmate sends a miniature of your shared desk.",
+  ],
+  [
+    "邻居带着三十户人的手写意见来了，纸边沾着葱花。/A neighbour brings thirty handwritten reviews with a trace of scallion.",
+    "社区把第一台求助器挂在入口，上面贴着一颗红心。/The first emergency button hangs by the entrance with a red heart.",
+    "隔壁的小孩按响了求助器。他的紧急情况是不会做分数题。/A child presses the help button. The emergency is fractions.",
+  ],
+  [
+    "当年追债的供货商主动把付款期限延了半年。/Your old creditor offers six more months to pay.",
+    "供货商退休了。他把第一次催款的信折成了纸鹤。/Your supplier retires and folds the first overdue notice into a crane.",
+    "那只纸鹤还在。翅膀内侧有行小字，写着「谢谢你没躲」。/Inside the paper crane you find a note. Thanks for facing me.",
+  ],
+];
+function companionEffect(path, failed, i, c) {
+  const who = failed ? 3 : path[6],
+    step = [10, 12, 14].indexOf(i);
+  const gains = [
+    ["50000", "02002", "03000"],
+    ["30020", "01004", "02010"],
+    ["00015", "04002", "01004"],
+    ["60000", "02003", "04000"],
+  ];
+  return {
+    text: companions[who][step],
+    gain: gains[who][step],
+    resonates: c === [0, 1, 2, 1][who],
+  };
+}
+function drawCards(seed) {
+  return talents
+    .map((_, i) => i)
+    .sort((a, b) => priority(a) - priority(b))
+    .slice(0, 10);
+  function priority(i) {
+    return rand(seed, 150 + i) * (i >= 35 ? 2.2 : i >= 25 ? 1.4 : 1);
+  }
+}
+const en = document.documentElement.lang === "en",
+  L = (x) => x.split("/")[+en],
+  age = (n) => (en ? "Age " + n : n + " 岁");
+const key = "life-reboot.v1";
+let db = { count: 0, history: [], unlocked: [], badges: [], mute: false },
+  temp = false,
+  raw;
+try {
+  raw = localStorage.getItem(key);
+  if (raw) {
+    const data = JSON.parse(raw);
+    if (
+      !Array.isArray(data.history) ||
+      !Array.isArray(data.badges) ||
+      !Array.isArray(data.unlocked) ||
+      !Number.isInteger(data.count)
+    )
+      throw Error();
+    const ids = (v, max) =>
+      Array.isArray(v) &&
+      v.every((n) => Number.isInteger(n) && n >= 0 && n < max);
+    if (!ids(data.badges, 30) || data.count < 0) throw Error();
+    for (const g of [
+      ...data.history,
+      ...(data.active == null ? [] : [data.active]),
+    ]) {
+      const active = g === data.active;
+      if (
+        !Number.isInteger(g.seed) ||
+        ![undefined, 2].includes(g.rules) ||
+        !ids(g.deck, 40) ||
+        new Set(g.deck).size !== 10 ||
+        g.deck.length !== 10 ||
+        !ids(g.cards, 40) ||
+        g.cards.length > 3 ||
+        new Set(g.cards).size !== g.cards.length ||
+        g.cards.some((t) => !g.deck.includes(t)) ||
+        !ids(g.points, 11) ||
+        g.points.length !== 5 ||
+        !ids(g.path, 4) ||
+        g.path.length > (active ? 14 : 15) ||
+        (!active &&
+          (g.path.length !== 15 ||
+            !Number.isInteger(g.id) ||
+            !ids(g.earned, 30)))
+      )
+        throw Error();
+      if (active && ![0, 1, 2].includes(g.stage))
+        g.stage = g.path.length ? 2 : g.cards.length === 3 ? 1 : 0;
+      const total = g.points.reduce((a, b) => a + b, 0);
+      if (
+        total > 20 ||
+        ((!active || g.stage > 0) && g.cards.length !== 3) ||
+        (active && g.stage < 2 && g.path.length) ||
+        ((!active || g.stage === 2) && total !== 20)
+      )
+        throw Error();
+      if (g.base != null) {
+        if (
+          !ids(g.base, 4) ||
+          g.base.length > 15 ||
+          !Number.isInteger(g.fork) ||
+          g.fork < 0 ||
+          g.fork >= Math.min(g.path.length, g.base.length)
+        )
+          throw Error();
+        run(g, g.base);
+      }
+      run(g, g.path);
+    }
+    if(data.firstSteps && !Array.isArray(data.firstSteps)) throw Error();
+    db = data;
+  }
+} catch {
+  temp = true;
+}
+const app = document.querySelector("main");
+let timer,
+  ctx,
+  actions = [],
+  view,
+  lockedUntil = 0;
+function toast(s) {
+  clearTimeout(timer);
+  document.querySelector("output").textContent = s;
+  timer = setTimeout(
+    () => (document.querySelector("output").textContent = ""),
+    2800,
+  );
+}
+function save() {
+  try {
+    if (temp || localStorage.getItem(key) !== raw) throw Error();
+    const next = JSON.stringify(db);
+    localStorage.setItem(key, next);
+    raw = next;
+  } catch {
+    temp = true;
+    toast(
+      L(
+        "存档不可用或已变更，本页仅临时游玩/Save unavailable or changed. Session only.",
+      ),
+    );
+  }
+}
+function ding() {
+  if (db.mute) return;
+  try {
+    ctx ??= new AudioContext();
+    let o = ctx.createOscillator(),
+      a = ctx.createGain();
+    o.frequency.value = 620;
+    a.gain.value = 0.045;
+    a.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.14);
+    o.connect(a).connect(ctx.destination);
+    o.start();
+    o.stop(ctx.currentTime + 0.15);
+  } catch {}
+}
+function btn(label, fn, cls = "", off = false) {
+  return (
+    '<button class="' +
+    cls +
+    '" data-id="' +
+    (actions.push(fn) - 1) +
+    '" ' +
+    (off ? "disabled" : "") +
+    ">" +
+    label +
+    "</button>"
+  );
+}
+app.onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b || b.disabled) return;
+  // Reversible edits must accept rapid taps. Guard transitions against double submission.
+  const edit = b.matches(".tile, .line .round, .stats button");
+  if (!edit && performance.now() < lockedUntil) return;
+  lockedUntil = edit ? 0 : performance.now() + 220;
+  ding();
+  actions[b.dataset.id]();
+};
+function show(fn, keep = false) {
+  view = fn;
+  actions = [];
+  app.innerHTML = fn();
+  document.body.toggleAttribute("data-life-playing", [draft,points,play].includes(fn)||!!app.querySelector(".option")&&!!db.active);
+  window.dispatchEvent(new Event("life:screen"));
+  if (!keep) scrollTo(0, 0);
+}
+const page = (s) => '<section class="page">' + s + "</section>";
+const topLine = (s, b = "") =>
+  '<div class="row"><small>' + s + "</small>" + b + "</div>";
+const tag = (s, on = true) =>
+  '<span class="tag ' + (on ? "new" : "") + '">' + s + "</span>";
+const pick = (row) => L(row.scene[row.c + 2].replace(/ [\d-]+$/, ""));
+function homePage() {
+  const a = db.active;
+  return (
+    '<div class="cover"><div class="art"><span>01　／　THE FORK</span></div><div class="intro"><div class="eyebrow">✦　' +
+    (en ? "THE LIFE ARCHIVE" : "LIFE REBOOT") +
+    "</div><h1>" +
+    L("人生重启局/Life Reboot") +
+    "</h1><h3>" +
+    L("如果人生可以重新选择。/What if you chose differently?") +
+    "</h3><p>" +
+    L(
+      "走过十五个路口，回到那一年。<br>只改一个决定，看看另一种人生。/Fifteen crossroads. Turn back once and see where the other road leads.",
+    ) +
+    "</p>" +
+    (a ? btn(L("继续人生/Continue") + "　→", resume, "primary") : "") +
+    btn(
+      L("开启新的人生/Start a new life") + "　→",
+      start,
+      a ? "alt" : "primary",
+    ) +
+    (db.history.length
+      ? btn(
+          L("回溯上次人生/Rewind last life") + "　↶",
+          () => show(() => rewind(db.history[0])),
+          "alt",
+        )
+      : "") +
+    '<div class="row">' +
+    btn(L("人生档案/Archive") + " · " + db.count, () => show(archive)) +
+    btn(L("成就图鉴/Badges") + " · " + db.badges.length, () =>
+      show(collection),
+    ) +
+    "</div></div></div>"
+  );
+}
+// First-run milestones persist across reloads and both languages.
+function milestone(name) {
+  if (!db.firstSteps || db.firstSteps.includes(name) || temp) return;
+  db.firstSteps.push(name);
+  save();
+  if (!temp) window.bublaxyEvent?.("life_first_" + name);
+}
+async function start() {
+  if (!db.active && window.GameAds) await window.GameAds.next()
+  if (
+    db.active &&
+    !confirm(
+      L(
+        "放弃当前未完成人生？已结算的人生会保留。/Discard the unfinished run? Completed lives stay saved.",
+      ),
+    )
+  )
+    return;
+  const seed = crypto.getRandomValues(new Uint32Array(1))[0];
+  const debut = !db.count && !db.active && !db.firstSteps;
+  if (debut) db.firstSteps = [];
+  window.bublaxyEvent?.(db.count ? "life_replay" : "life_start");
+  db.active = {
+    debut,
+    rules: 2,
+    seed,
+    deck: drawCards(seed),
+    cards: [],
+    points: [4, 4, 4, 4, 4],
+    path: [],
+    stage: 0,
+  };
+  save();
+  if(debut) milestone("start");
+  else if(db.firstSteps?.includes("complete")) milestone("replay");
+  resume();
+}
+function resume() {
+  show([draft, points, play][db.active.stage]);
+}
+function draft() {
+  const g = db.active,
+    a = g.cards;
+  return page(
+    topLine("01　/　02", a.length + " / 3") +
+      "<h2>" +
+      L("选三张天赋/Choose three talents") +
+      "</h2>" +
+      (window.GameAds && !a.length && !g.adReroll ? btn(window.GameAds.label(), async () => {
+        if (!await window.GameAds.reward() || db.active !== g) return;
+        g.deck = drawCards(crypto.getRandomValues(new Uint32Array(1))[0]);
+        g.adReroll = true;
+        save();
+        show(draft);
+      }) : "") +
+      (g.rules === 2
+        ? '<div class="ribbon">' +
+          (affinity(a)
+            ? "✦ " +
+              L(affinity(a)) +
+              " · " +
+              L("25 岁解锁第四条路/Extra option at 25")
+            : L(
+                "选两张预览组合，第三张可能改变结果/Pick two to preview. The third may change the combo.",
+              )) +
+          "</div>"
+        : "") +
+      '<div class="grid">' +
+      g.deck
+        .map((t) => {
+          const yes = a.includes(t);
+          const times = ages
+            .map((x, i) => (talent(t, i) ? x : null))
+            .filter(Boolean);
+          return btn(
+            (yes ? "✓ " : "✧ ") +
+              L(talents[t]) +
+              (g.rules === 2
+                ? '<small class="rank">' +
+                  L(
+                    t >= 35
+                      ? "传说/Legendary"
+                      : t >= 25
+                        ? "稀有/Rare"
+                        : "普通/Common",
+                  ) +
+                  "</small>"
+                : "") +
+              "<span>" +
+              L(names[t % 5]) +
+              " +" +
+              talent(t, -1) +
+              (times.length
+                ? " · " +
+                  times.join("·") +
+                  L(" 岁各 +/ yrs +") +
+                  talent(t, ages.indexOf(times[0]))
+                : "") +
+              "</span>",
+            () => {
+              yes ? a.splice(a.indexOf(t), 1) : a.push(t);
+              save();
+              show(draft, true);
+            },
+            "tile " + (yes ? "selected" : ""),
+            !yes && a.length === 3,
+          );
+        })
+        .join("") +
+      "</div>" +
+      btn(
+        L("分配属性/Allocate points") + " →",
+        () => {
+          g.stage = 1;
+          save();
+          resume();
+        },
+        "primary",
+        a.length !== 3,
+      ),
+  );
+}
+function points() {
+  const g = db.active,
+    left = 20 - g.points.reduce((x, y) => x + y);
+  return page(
+    topLine(
+      L("起点/Origin") + "　02 / 02",
+      btn(
+        L("重选天赋/Change cards"),
+        () => {
+          g.stage = 0;
+          save();
+          resume();
+        },
+        "round",
+      ),
+    ) +
+      "<h2>" +
+      L("你想怎样出发？/Where will you begin?") +
+      "</h2><p>" +
+      L("每点增加 2 属性。剩余/Each point adds 2. Remaining") +
+      " " +
+      left +
+      "</p>" +
+      names
+        .map((n, i) => {
+          const adjust = (d) => {
+            g.points[i] += d;
+            save();
+            show(points, true);
+          };
+          return (
+            '<div class="row line">' +
+            L(n) +
+            "<div>" +
+            btn("−", () => adjust(-1), "round", !g.points[i]) +
+            "　" +
+            g.points[i] +
+            "　" +
+            btn("+", () => adjust(1), "round", !left || g.points[i] >= 10) +
+            "</div></div>"
+          );
+        })
+        .join("") +
+      stats(run(g, [])) +
+      btn(
+        L("出生，开启人生/Begin my story"),
+        () => {
+          g.stage = 2;
+          save();
+          resume();
+        },
+        "primary",
+        left !== 0,
+      ),
+  );
+}
+const signed = (x) => (x > 0 ? "+" + x : x);
+function stats(r) {
+  const d = r.rows.at(-1)?.delta;
+  return (
+    '<div class="stats">' +
+    names
+      .map(
+        (n, i) =>
+          "<div>" +
+          L(n) +
+          "<b>" +
+          r.stats[i] +
+          "</b>" +
+          (d
+            ? '<small class="' +
+              (d[i] >= 0 ? "good" : "") +
+              '">' +
+              (d[i] ? signed(d[i]) : "·") +
+              "</small>"
+            : "") +
+          "</div>",
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function notes(row) {
+  return row.notes
+    .map(
+      ([n, s]) =>
+        "<div><small>" +
+        (n === -1 ? "›" : n ? "↩ " + age(n) : "✦") +
+        "　</small>" +
+        L(s) +
+        "</div>",
+    )
+    .join("");
+}
+function play() {
+  const g = db.active,
+    i = g.path.length,
+    r = run(g, g.path),
+    last = r.rows.at(-1),
+    old = g.base && run(g, g.base).rows[i];
+  return page(
+    topLine(
+      (g.base ? "B · " : "") + age(ages[i]) + "　" + (i + 1) + " / 15",
+      i
+        ? btn(L("↶ 命运回溯/↶ Rewind"), () => show(() => rewind(g)), "round")
+        : "",
+    ) +
+      '<div class="timeline">' +
+      ages
+        .map(
+          (_, k) =>
+            '<div class="' +
+            (k < i ? "done" : k === i ? "now" : "") +
+            '"></div>',
+        )
+        .join("") +
+      "</div>" +
+      stats(r) +
+      (last
+        ? "<aside>" +
+          age(ages[i - 1]) +
+          " · " +
+          pick(last) +
+          notes(last) +
+          "</aside>"
+        : "<aside>" +
+          L(
+            [
+              "你出生在海边。父亲修船，母亲卖花。/Born by the sea to a shipwright and a florist.",
+              "你在小城的五金店里长大。第一件玩具是卷尺。/You grew up in a hardware store. Your first toy was a tape measure.",
+              "你家住在车站旁。小时候你以为，火车都是去看外婆的。/You grew up by a station, certain all trains led to Grandma.",
+            ][Math.floor(rand(g.seed, 60) * 3)],
+          ) +
+          "</aside>") +
+      (old
+        ? '<div class="ribbon">A · ' +
+          pick(old) +
+          (old.scene[1] !== r.scene[1] ? "<br>" + L(old.scene[1]) : "") +
+          "</div>"
+        : "") +
+      (r.source
+        ? "<small>↳ " +
+          age(r.source) +
+          " · " +
+          pick(r.rows[ages.indexOf(r.source)]) +
+          "</small>"
+        : "") +
+      (i === 6
+        ? "<small>" +
+          L(
+            "创业风险受学识和人缘影响，32 岁见分晓。/Skill and bonds affect venture risk. Results at 32.",
+          ) +
+          "</small>"
+        : "") +
+      "<h3>" +
+      L(r.scene[1]) +
+      "</h3>" +
+      options(r.scene, (c) => choose(g, c), g.must) +
+      '<div class="note">' +
+      L(
+        "选项显示即时变化。年龄、天赋和后续事件也会影响总值。/Immediate effects shown. Age, talents and events also affect totals.",
+      ) +
+      "</div>",
+  );
+}
+function options(scene, fn, exclude) {
+  return scene
+    .slice(2)
+    .map((s, c) => {
+      const v = vec(s.split(" ").pop());
+      return btn(
+        "<i>" +
+          String.fromCharCode(65 + c) +
+          "</i><b>" +
+          pick({ scene, c }) +
+          "</b><span>" +
+          v
+            .map((x, i) =>
+              x ? "<em>" + L(names[i]) + " " + signed(x) + "</em>" : "",
+            )
+            .filter(Boolean)
+            .join(" ") +
+          "</span>",
+        () => fn(c),
+        "option",
+        c === exclude,
+      );
+    })
+    .join("");
+}
+function choose(g, c) {
+  g.path.push(c);
+  delete g.must;
+  if (g.path.length === 15) finish(g);
+  else {
+    save();
+    resume();
+  }
+}
+function nextAge(i) {
+  return { 5: 36, 6: 32, 7: 36, 8: 48, 10: 62, 12: 78 }[i];
+}
+function rewind(g) {
+  const r = run(g, g.path);
+  return page(
+    topLine(
+      L("命运回溯/Rewind"),
+      btn(
+        L("返回/Back"),
+        () => (g.path.length === 15 ? show(() => result(g)) : resume()),
+        "round",
+      ),
+    ) +
+      "<h2>" +
+      L("想回到哪一年？/Which year would you revisit?") +
+      "</h2><p>" +
+      L(
+        "原路线会保留。出生、天赋和每年的运气不变。/Keep your original path, birth, talents and luck.",
+      ) +
+      "</p>" +
+      r.rows
+        .map((row, i) =>
+          btn(
+            age(ages[i]) +
+              "　" +
+              pick(row) +
+              "　↶<span>" +
+              L(row.scene[1]) +
+              (g.rules === 2 && nextAge(i)
+                ? "<br><small>↳ " +
+                  L("牵动/Affects") +
+                  " " +
+                  age(nextAge(i)) +
+                  "</small>"
+                : "") +
+              "</span>",
+            () => show(() => fork(g, i)),
+            "option",
+          ),
+        )
+        .join(""),
+  );
+}
+function fork(g, i) {
+  const row = run(g, g.path).rows[i];
+  function branch(c, auto) {
+    if (
+      db.active &&
+      db.active !== g &&
+      !confirm(L("替换未完成的进度？/Replace unfinished progress?"))
+    )
+      return;
+    window.bublaxyEvent?.("life_rewind");
+    const b = {
+      ...g,
+      path: g.path.slice(0, i),
+      base:
+        g.base?.length === 15 && g.path.length < 15 ? g.base : g.path.slice(),
+      fork: i,
+      stage: 2,
+    };
+    if (g.id && g.debut) milestone("rewind");
+    b.afterEnding = Boolean(g.id || g.afterEnding);
+    delete b.compared;
+    delete b.id;
+    delete b.must;
+    if (auto) {
+      b.path = [...g.path];
+      b.path[i] = c;
+    } else b.path.push(c);
+    if (b.base !== undefined && g.path.length < 15 && b.base.length === 15) {
+      const first = b.path.findIndex((x, j) => x !== b.base[j]);
+      if (first < 0) b.base = g.path.slice();
+      else b.fork = first;
+    }
+    if (b.path.length === 15) finish(b);
+    else {
+      db.active = b;
+      save();
+      resume();
+    }
+  }
+  let auto = g.path.length === 15;
+  const render = () =>
+    page(
+      topLine(
+        "↶ " + age(ages[i]),
+        btn(L("返回/Back"), () => show(() => rewind(g)), "round"),
+      ) +
+        (g.rules === 2 && nextAge(i)
+          ? '<div class="ribbon">' +
+            L("可能影响/May affect") +
+            " · " +
+            [
+              ages[i],
+              ...({
+                6: [32, 36, 48, 62, 78],
+                7: [36, 48, 62, 78],
+                8: [48, 62, 78],
+                10: [62, 78],
+              }[i] || [nextAge(i)]),
+            ].join(" → ") +
+            "</div>"
+          : "") +
+        "<h2>" +
+        L(row.scene[1]) +
+        "</h2><aside>A · " +
+        pick(row) +
+        "</aside>" +
+        (g.path.length === 15 && i < 14
+          ? '<div class="pair">' +
+            [L("只改这一次/Change one"), L("亲自重走/Replay manually")]
+              .map((v, k) =>
+                btn(
+                  v,
+                  () => {
+                    auto = !k;
+                    show(render);
+                  },
+                  auto === !k ? "primary" : "alt",
+                ),
+              )
+              .join("") +
+            "</div>"
+          : "") +
+        "<p>" +
+        L(
+          auto
+            ? "选一个不同的决定，其余年份沿用原选择。/Choose differently. Keep every later choice."
+            : "选另一条路，接下来由你亲自决定。/Pick another path and play on.",
+        ) +
+        "</p>" +
+        options(row.scene, (c) => branch(c, auto), row.c),
+    );
+  return render();
+}
+const badges = [
+  "初次人生/First life",
+  "命运岔路/Fork in time",
+  "蝴蝶效应/Butterfly",
+  "三次重启/Three lives",
+  "十世轮回/Ten lives",
+  "不惑创业/Founder",
+  "全能选手/All-rounder",
+  "知足常乐/Enough",
+  "第二春/Second wind",
+  "孤注一掷/All in",
+  ...titles,
+];
+function finish(g) {
+  const r = run(g, g.path);
+  g.id = ++db.count;
+  const branch = g.afterEnding ?? (g.base?.length === 15);
+  window.bublaxyEvent?.(branch ? "life_rewind_complete" : "life_run_complete");
+  const flags = [
+    true,
+    !!g.base,
+    g.base?.length === 15 && run(g, g.base).end !== r.end,
+    g.id >= 3,
+    g.id >= 10,
+    g.path[6] === 0,
+    r.stats.every((x) => x >= 50),
+    r.stats[1] >= 80 && r.stats[0] < 45,
+    r.life >= 95,
+    g.path[3] === 1 && g.path[6] === 0,
+  ];
+  const earned = [...flags.flatMap((x, i) => (x ? [i] : [])), 10 + r.end];
+  g.earned = earned.filter((x) => !db.badges.includes(x));
+  db.badges.push(...g.earned);
+  db.history.unshift(g);
+  db.history.length = Math.min(db.history.length, 20);
+  delete db.active;
+  save();
+  if(g.debut) milestone(branch ? "branch" : "complete");
+  show(() => result(g));
+}
+function highlights(g, r) {
+  const peak = Math.max(...r.rows.map((row) => row.stats[0]));
+  const rise = r.rows.reduce(
+    (best, row, i) => (row.delta[1] > r.rows[best].delta[1] ? i : best),
+    0,
+  );
+  return [
+    [L("财富峰值/Peak wealth"), peak],
+    [
+      L("幸福涨幅最大/Biggest joy gain"),
+      age(ages[rise]) + " · " + pick(r.rows[rise]),
+    ],
+    [
+      L("人生路口/Crossroads"),
+      age(ages[g.fork ?? 6]) + " · " + pick(r.rows[g.fork ?? 6]),
+    ],
+  ];
+}
+function report(g, r) {
+  return (
+    '<section class="report">' +
+    highlights(g, r)
+      .map(
+        ([title, v]) =>
+          "<div><small>" + title + "</small><b>" + v + "</b></div>",
+      )
+      .join("") +
+    "</section>"
+  );
+}
+async function poster(g, r) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 1440;
+  const c = canvas.getContext("2d");
+  c.fillStyle = "#f6eedb";
+  c.fillRect(0, 0, 1080, 1440);
+  const art = new Image();
+  art.src = "valley.svg";
+  try {
+    await art.decode();
+    c.drawImage(art, 0, 312, 800, 440, 0, 0, 1080, 594);
+  } catch {}
+  function label(s, y, size, color = "#144c44") {
+    c.fillStyle = color;
+    c.font = "bold " + size + "px system-ui";
+    c.fillText(s, 66, y, 950);
+  }
+  label(L("人生重启局/Life Reboot") + "   ·   № " + g.id, 677, 34, "#ac4727");
+  label(L(titles[r.end]), 790, 84);
+  label(L(jobs[r.job]) + "   /   " + age(r.life), 862, 43);
+  highlights(g, r).forEach(([title, v], i) => {
+    label(title, 952 + i * 130, 30, "#ac4727");
+    label(v, 1007 + i * 130, 42);
+  });
+  label(names.map((n, i) => L(n) + " " + r.stats[i]).join("    "), 1370, 32);
+  try {
+    const download = document.createElement("a");
+    download.href = canvas.toDataURL("image/png");
+    download.download = "life-" + g.id + ".png";
+    download.click();
+  } catch {
+    toast(L("无法导出，请复制小传/Export failed. Copy the story instead."));
+  }
+}
+function result(g) {
+  const r = run(g, g.path);
+  return page(
+    '<div class="strip"></div>' +
+      topLine(
+        "№ " +
+          String(g.id).padStart(3, "0") +
+          "　·　" +
+          L(jobs[r.job]) +
+          "　·　" +
+          age(r.life),
+        btn(L("档案/Archive"), () => show(archive), "round"),
+      ) +
+      "<h2>" +
+      L(titles[r.end]) +
+      "</h2><aside>" +
+      age(78) +
+      " · " +
+      pick(r.rows[14]) +
+      notes(r.rows[14]) +
+      "</aside>" +
+      stats(r) +
+      (g.base
+        ? btn(
+            L("对照两条人生/Compare both paths") + "　⇄",
+            () => {
+              show(() => compare(g));
+              if (g.compared) return;
+              g.compared = true;
+              save();
+              window.bublaxyEvent?.("life_compare");
+              if(g.debut && g.afterEnding) milestone("compare");
+            },
+            "primary",
+          )
+        : "") +
+      btn(
+        L("↶ 回到那一年/Rewind a decision"),
+        () => show(() => rewind(g)),
+        g.base ? "alt" : "primary",
+      ) +
+      report(g, r) +
+      btn(L("下载人生海报/Download poster"), () => poster(g, r), "alt poster") +
+      (g.earned.length
+        ? "<p>" +
+          L("本局新成就/Unlocked this run") +
+          "</p>" +
+          g.earned.map((i) => tag("✧ " + L(badges[i]))).join("")
+        : "") +
+      '<div class="row">' +
+      btn(L("再活一次/Play again") + " →", start) +
+      btn(L("复制人生小传/Copy story"), () =>
+        copy(
+          [
+            L(titles[r.end]),
+            L(jobs[r.job]),
+            age(r.life),
+            ...r.rows.map((row, i) => age(ages[i]) + " · " + pick(row)),
+          ].join("\n"),
+        ),
+      ) +
+      "</div>" +
+      "<details><summary>" +
+      L("展开人生年表/Life timeline") +
+      "</summary>" +
+      r.rows
+        .map(
+          (row, i) =>
+            "<aside>" +
+            age(ages[i]) +
+            " · " +
+            pick(row) +
+            notes(row) +
+            "</aside>",
+        )
+        .join("") +
+      "</details>",
+  );
+}
+function compare(g, k) {
+  const a = run(g, g.base),
+    b = run(g, g.path),
+    len = a.rows.length,
+    idx = g.fork,
+    both = [a, b],
+    at = b.rows[len - 1].stats;
+  k ??= at
+    .map((x, j) => Math.abs(x - a.stats[j]))
+    .reduce((best, d, j, arr) => (d > arr[best] ? j : best), 0);
+  const changed = a.rows.flatMap((row, i) =>
+    i > idx &&
+    (row.scene[1] !== b.rows[i].scene[1] ||
+      JSON.stringify(row.notes) !== JSON.stringify(b.rows[i].notes))
+      ? [i]
+      : [],
+  );
+  const echo = (r) => {
+    const reaction = r.rows.find((row) => row.source === ages[idx]);
+    if (reaction && idx !== 6) return reaction.notes[0][1];
+    return r.rows
+      .slice(idx)
+      .flatMap((row) => row.notes)
+      .find((n) => n[0] === ages[idx])?.[1];
+  };
+  const pair = (f) =>
+    '<div class="pair">' +
+    both.map((r, i) => '<div class="sheet">' + f(r, i) + "</div>").join("") +
+    "</div>";
+  const ceiling = Math.max(
+    100,
+    Math.ceil(
+      Math.max(
+        ...both.flatMap((r) => [
+          r.start[k],
+          ...r.rows.map((row) => row.stats[k]),
+        ]),
+      ) / 25,
+    ) * 25,
+  );
+  const line = (r, i) =>
+    '<polyline fill="none" stroke="' +
+    (i ? "#b7552b" : "#216a60") +
+    '" stroke-width="3" ' +
+    (i ? "" : 'stroke-dasharray="6 4"') +
+    ' points="' +
+    [r.start, ...r.rows.map((row) => row.stats)]
+      .map((s, j) => 8 + j * 23 + "," + (123 - (s[k] * 100) / ceiling))
+      .join(" ") +
+    '"/>';
+  return page(
+    topLine(
+      L("平行人生/Parallel lives"),
+      btn(L("返回/Back"), () => show(() => result(g)), "round"),
+    ) +
+      "<h2>" +
+      age(ages[idx]) +
+      " · " +
+      L("那一年的分岔/The turning point") +
+      "</h2><p>" +
+      L(a.rows[idx].scene[1]) +
+      "</p>" +
+      '<svg class="fork" viewBox="0 0 320 42" aria-hidden="true"><path d="M160 3C160 28 78 8 78 39" stroke="#247265"/><path d="M160 3C160 28 242 8 242 39" stroke="#b7552b"/><circle cx="160" cy="5" r="5" fill="#c27c39"/></svg>' +
+      pair(
+        (r, i) =>
+          (i ? "B · " : "A · ") +
+          pick(r.rows[idx]) +
+          "<h3>" +
+          (r.life ? L(titles[r.end]) : L("未完待续/Unfinished")) +
+          "</h3>" +
+          (r.job != null ? L(jobs[r.job]) + " · " : "") +
+          age(r.life || ages[len - 1]) +
+          (echo(r) ? "<p>" + L(echo(r)) + "</p>" : ""),
+      ) +
+      (changed.length
+        ? '<div class="jumps"><small>' +
+          L("后续变化/Effects") +
+          "</small>" +
+          changed
+            .map((i) =>
+              btn(
+                age(ages[i]),
+                () =>
+                  document
+                    .getElementById("year" + i)
+                    .scrollIntoView({ block: "center" }),
+                "round",
+              ),
+            )
+            .join("") +
+          "</div>"
+        : "") +
+      "<p>" +
+      age(ages[len - 1]) +
+      " · " +
+      L("选择属性查看走势，虚线为 A/Choose a metric. Dashed line is A.") +
+      "</p>" +
+      '<div class="stats">' +
+      names
+        .map((n, i) =>
+          btn(
+            L(n) +
+              "<b>" +
+              signed(at[i] - a.stats[i]) +
+              "</b>" +
+              a.stats[i] +
+              "→" +
+              at[i],
+            () => show(() => compare(g, i), true),
+            i === k ? "selected" : "",
+          ),
+        )
+        .join("") +
+      "</div>" +
+      '<svg viewBox="0 0 360 135"><text x="5" y="14" font-size="12" fill="#51665d">' +
+      ceiling +
+      '</text><path stroke="#d8cbb3" d="M8 124H353M' +
+      (8 + (idx + 1) * 23) +
+      ' 5V124"/>' +
+      line(a, 0) +
+      line(b, 1) +
+      '<text x="8" y="134" font-size="10">0</text><text text-anchor="middle" x="' +
+      (8 + (idx + 1) * 23) +
+      '" y="134" font-size="10">' +
+      ages[idx] +
+      "</text>" +
+      (idx < 14 ? '<text x="347" y="134" font-size="10">78</text>' : "") +
+      "</svg>" +
+      btn(
+        L("再试一个决定/Try another decision"),
+        () => show(() => rewind(g)),
+        "primary",
+      ) +
+      a.rows
+        .slice(idx)
+        .map((row, j) => {
+          const i = j + idx,
+            other = b.rows[i];
+          const shared = row.notes.filter(([from, text]) =>
+            other.notes.some(([n, t]) => n === from && t === text),
+          );
+          const isShared = ([from, text]) =>
+            shared.some(([n, t]) => n === from && t === text);
+          const changes =
+            row.scene[1] !== other.scene[1] ||
+            row.c !== other.c ||
+            JSON.stringify(row.notes) !== JSON.stringify(other.notes);
+          return (
+            '<div class="line" id="year' +
+            i +
+            '"><small>' +
+            age(ages[i]) +
+            "　·　" +
+            L(names[k]) +
+            "　" +
+            row.stats[k] +
+            " → " +
+            other.stats[k] +
+            "</small>" +
+            (changes
+              ? (row.c === other.c
+                  ? "<p>" +
+                    L("同一决定/Same decision") +
+                    " · " +
+                    pick(row) +
+                    "</p>"
+                  : "") +
+                pair(
+                  (r, j) =>
+                    "<small>" +
+                    (j ? "B" : "A") +
+                    "</small> " +
+                    (row.scene[1] !== other.scene[1]
+                      ? L(r.rows[i].scene[1]) + "<br>"
+                      : "") +
+                    (row.c === other.c ? "" : pick(r.rows[i])) +
+                    notes({
+                      notes: r.rows[i].notes.filter((n) => !isShared(n)),
+                    }),
+                ) +
+                (shared.length
+                  ? '<details class="common"><summary>' +
+                    L("共同经历/Shared events") +
+                    " · " +
+                    shared.length +
+                    "</summary>" +
+                    notes({ notes: shared }) +
+                    "</details>"
+                  : "")
+              : "　" + pick(row)) +
+            "</div>"
+          );
+        })
+        .join("") +
+      btn(L("↑ 返回对照图/↑ Back to chart"), () => scrollTo(0, 0), "alt"),
+  );
+}
+function archive() {
+  return page(
+    topLine(
+      L("最近 20 条人生/Latest 20 lives"),
+      btn(L("首页/Home"), () => show(homePage), "round"),
+    ) +
+      "<h2>" +
+      L("人生档案/Archive") +
+      "</h2>" +
+      (db.history
+        .map((g) => {
+          const r = run(g, g.path);
+          return btn(
+            "№ " +
+              g.id +
+              "　" +
+              L(titles[r.end]) +
+              (g.base ? "　⇄" : "") +
+              "<span>" +
+              L(jobs[r.job]) +
+              " · " +
+              age(r.life) +
+              "</span>",
+            () => show(() => result(g)),
+            "option",
+          );
+        })
+        .join("") || btn(L("开启新的人生/Start a new life"), start, "primary")),
+  );
+}
+function collection() {
+  return page(
+    topLine(
+      db.badges.length + " / 30",
+      btn(L("首页/Home"), () => show(homePage), "round"),
+    ) +
+      "<h2>" +
+      L("成就图鉴/Badges") +
+      "</h2>" +
+      badges
+        .map(
+          (x, i) =>
+            (i === 10 ? "<h2>" + L("人生结局/Endings") + "</h2>" : "") +
+            tag(
+              db.badges.includes(i) ? "✦ " + L(x) : i === 10 ? "???" : L(x),
+              db.badges.includes(i),
+            ),
+        )
+        .join("") +
+      "<aside>" +
+      L(
+        "隐藏线索 · 十八岁去远方，二十八岁留点自由，最后一次也选第三条路。/Secret clue · Seek distance at 18, freedom at 28, then the third path at 78.",
+      ) +
+      "</aside>",
+  );
+}
+async function copy(s) {
+  try {
+    await navigator.clipboard.writeText(s);
+    toast(L("已复制/Copied"));
+  } catch {
+    prompt(L("手动复制/Copy manually"), s);
+  }
+}
+document.querySelector("#share").onclick = () =>
+  document.querySelector("#copy-game") ? document.querySelector("#copy-game").click() : copy(location.origin + location.pathname);
+document.querySelector("#home").onclick = () => show(homePage);
+document.querySelector("#lang").onclick = () =>
+  (location.href = document.querySelector(".lobby") ? (en ? "/life-reboot/" : "/en/life-reboot/") : (en ? "index.html" : "en.html"));
+const mute = document.querySelector("#mute");
+function sound() {
+  mute.textContent = db.mute ? "× ♫" : "♫";
+  mute.ariaLabel = L(db.mute ? "开启音效/Enable sound" : "静音/Mute");
+}
+mute.onclick = () => {
+  db.mute = !db.mute;
+  sound();
+  save();
+  ding();
+};
+sound();
+show(homePage);
+if (temp)
+  toast(L("存档无法读取，已启用临时模式/Save unavailable. Temporary mode."));

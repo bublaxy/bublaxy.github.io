@@ -1,0 +1,12 @@
+from check_preview import *
+page.on('console',lambda m:print(m.text[:120],flush=True) if 'H5' in m.text else None)
+page.goto('http://127.0.0.1:5196/pop/?ads=test')
+page.wait_for_function('!!window.GameAds')
+page.evaluate("GameAds.next()")
+page.evaluate("void GameAds.next()")
+page.wait_for_timeout(6000)
+page.screenshot(path='break-check.png')
+print(page.evaluate("document.body.querySelector('iframe')?.src"),errors,flush=True)
+page.mouse.click(362,35)
+page.wait_for_timeout(900)
+print(page.evaluate("sessionStorage.getItem('local-ad-preview-v1')"))
