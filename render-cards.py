@@ -44,5 +44,5 @@ with sync_playwright() as p:
     card('luna','Luna','Draw a tarot card.<br>Make a wish.','docs/social/luna-en.jpg')
     card('','云朵泡泡','抓娃娃 · 塔罗 · 许愿<br>打开就玩，无需下载','docs/social/home-zh.jpg')
     card('','BUBLAXY','Plushies, tarot and wishes.<br>Play in your browser.','docs/social/home-en.jpg')
-    card('pop','泡泡进化岛','合并同款泡泡<br>解锁皇冠云云','docs/social/pop-zh.jpg')
+    card('pop','泡泡对对碰','瞄准投放，让同款泡泡相撞合成<br>和伙伴一起闯百关','docs/social/pop-zh.jpg')
     browser.close()

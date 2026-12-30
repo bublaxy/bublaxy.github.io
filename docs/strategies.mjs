@@ -46,7 +46,7 @@ export const games = {
       reward('theme_selected','claw_theme','本次体验限定抓爪','Try a limited claw this session')]
   },
   pop: {
-    name:'泡泡进化岛', interstitial:next('restart_after_loss',2),
+    name:'泡泡对对碰', interstitial:next('restart_after_loss',2),
     avoid:['拖动瞄准','合成连锁','越线倒计时','复活后立即插屏'],
     rewards:[
       reward('lost','revive','清除顶部泡泡并继续本局','Clear the top layer and continue'),
