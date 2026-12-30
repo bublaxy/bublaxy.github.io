@@ -3,6 +3,40 @@ export const limits = {graceMs:180000, cooldownMs:180000, hourly:6}
 const next = (event, every) => ({event,every})
 const reward = (event,id,zh,en) => ({event,id,zh,en})
 export const games = {
+  spark:{
+  "name": "眼里有光",
+  "interstitial": {
+    "event": "next_scene_after_report",
+    "every": 3
+  },
+  "avoid": [
+    "找不同与提示",
+    "放弃与退出",
+    "加时",
+    "答案与人格报告",
+    "分享与保存"
+  ],
+  "rewards": [
+    {
+      "event": "hint_requested",
+      "id": "spark_hint",
+      "zh": "看广告获得一次提示",
+      "en": "Watch an ad for one hint"
+    },
+    {
+      "event": "time_up",
+      "id": "spark_time",
+      "zh": "看广告加时 30 秒",
+      "en": "Watch an ad for 30 more seconds"
+    },
+    {
+      "event": "card_style",
+      "id": "spark_card",
+      "zh": "看广告解锁本局星夜卡面",
+      "en": "Watch an ad for a starlit card this round"
+    }
+  ]
+},
   claw: {
     name:'云端玩偶屋', interstitial:next('next_order',3),
     avoid:['自由抓取插屏','移动或下爪','公仔特写','收藏柜浏览'],
