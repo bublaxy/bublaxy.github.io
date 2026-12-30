@@ -2,13 +2,21 @@ const games=Array.from(document.querySelectorAll("#library article"),card=>({
  card,id:card.querySelector(".start").getAttribute("href").replace(/^\/en\//,"/"),title:card.querySelector("h2").textContent,path:card.querySelector(".start").getAttribute("href")
 }))
 // Sample once so filtering keeps each game's size and flight path.
-for(const {card} of games){
+const sizes=[]
+const stagger=Math.random()<.5?1:-1
+const lean=Array.from({length:3},()=>Math.random()<.5?-1:1)
+for(const [index,{card}] of games.entries()){
  const set=(name,value)=>card.style.setProperty("--"+name,value)
- set("factor",.68+Math.random()*.31)
+ // Draw without replacement so each trio has a clear size contrast.
+ if(!sizes.length)sizes.push(.59,.77,.95)
+ const [size]=sizes.splice(Math.floor(Math.random()*sizes.length),1)
+ set("factor",size+Math.random()*.05)
  set("period",12+Math.random()*10+"s")
  set("phase",-Math.random()*22+"s")
  set("direction",Math.random()<.5?"normal":"reverse")
- set("range",.55+Math.random()*.43)
+ set("range",.5+Math.random()*.46)
+ set("lean",lean[index%3]*(index%6<3?1:-1)*(.56+Math.random()*.18))
+ set("rise",stagger*(index%3===1?-1:1)*(.55+Math.random()*.44))
 }
 const $=s=>document.querySelector(s)
 const key="bublaxy:favorites"
@@ -60,6 +68,10 @@ function render(){
  const url=new URL(g.path,location.href).href
  try{await navigator.clipboard.writeText(url);window.bublaxyEvent?.("share",g.id.split("/")[1]);toast("Link copied")}catch{prompt("Copy game link",url)}
  }
+ const group=document.createElement("div")
+ group.className="game-group"
+ group.append(el(".info"),el(".planet"))
+ node.append(group)
  root.append(node)
  })
  if(!root.children.length){
@@ -99,7 +111,6 @@ function frame(t){
  const dt=paused?0:Math.min(.045,(t-last)/1000)
  last=t;elapsed+=dt;c.clearRect(0,0,w,h)
  const orb=$('.planet')?.getBoundingClientRect()
- if(orb&&orb.top>0&&host.offsetWidth){for(let k=0;k<7;k++){const p=((elapsed*.14+k/7)%1),x=x0+(orb.left+orb.width*.19-x0)*p-(w<850?Math.sin(p*Math.PI)*w*.12:0),y=y0+(orb.top+orb.height*.44-y0)*p-32*Math.sin(p*Math.PI);c.globalAlpha=Math.min(.92,p*8,(1-p)*5);draw({x,y,hue:335},3+orb.width*.071*p*p)}}
  for(const b of balls){
  b.age+=dt
  const dx=b.x-mouse.x,dy=b.y-mouse.y,d=Math.hypot(dx,dy)+1
@@ -153,39 +164,55 @@ function finishFlights(){
 function blowGames(){
  if(paused||flights.size)return
  const area=$("#library").getBoundingClientRect()
- const mouth=$(".gum").getBoundingClientRect()
- let i=0
- for(const link of document.querySelectorAll(".planet")){
-  const box=link.getBoundingClientRect()
-  if(box.top<area.top||box.bottom>area.bottom)continue
-  const orb=link.querySelector(".orb")
-  const copy=orb.cloneNode(true)
+ const gum=$(".gum")
+ const mouth=gum.getBoundingClientRect()
+ const startX=mouth.left+mouth.width*.68,startY=mouth.top+mouth.height*.5
+ const links=Array.from(document.querySelectorAll(".planet"))
+ const shots=links.map(link=>({link,box:link.getBoundingClientRect()}))
+  .filter(({box})=>box.top>=area.top&&box.bottom<=area.bottom)
+  .sort((a,b)=>b.box.left-a.box.left)
+ const beat=330
+ if(!shots.length)return
+ const breath=gum.animate([{scale:".86"},{scale:"1.09",offset:.58},{scale:".83",offset:.86},{scale:".86"}],
+  {duration:beat,iterations:shots.length,easing:"ease-in-out"})
+ flights.add(breath)
+ breath.onfinish=()=>flights.delete(breath)
+ for(const [i,{link,box}] of shots.entries()){
+  const copy=link.querySelector(".orb").cloneNode(true)
   copy.setAttribute("aria-hidden","true")
-  const x=mouth.left+mouth.width/2-box.width/2,y=mouth.top+mouth.height/2-box.height/2
-  Object.assign(copy.style,{position:"fixed",inset:"auto",left:"0",top:"0",width:box.width+"px",height:box.height+"px",zIndex:5})
+  const radius=box.width/2
+  const dx=box.left+radius-startX,dy=box.top+radius-startY
+  const neck=Math.min(mouth.width*.76,dx*.36)
+  Object.assign(copy.style,{position:"fixed",inset:"auto",left:startX-radius+"px",top:startY-radius+"px",width:box.width+"px",height:box.height+"px",zIndex:5})
   document.body.append(copy)
-  orb.style.opacity=0
-  link.style.animationPlayState="paused"
-  const point=(a,b,k)=>"translate("+a+"px,"+b+"px) scale("+k+")"
-  const flight=copy.animate([
-   {transform:point(x,y,.05),opacity:0},
-   {transform:point(x+mouth.width*.65,y,.23),opacity:1,offset:.2},
-   {transform:point(x+(box.left-x)*.65,y+(box.top-y)*.5-32,.62),offset:.62},
-   {transform:point(box.left,box.top,1),opacity:1}
-  ],{duration:720,delay:i++*105,easing:"ease-out",fill:"both"})
+  const group=link.closest(".game-group")
+  group.classList.add("arriving")
+  // Form a small pink bubble, then follow a curved path with a soft landing.
+  const seed=mouth.width*.55/box.width
+  const frames=Array.from({length:61},(_,j)=>{
+   const t=j/60,u=Math.max(0,(t-.18)/.82),v=1-u
+   const swell=Math.min(1,t/.18)
+   const x=neck*swell+(dx-neck)*(1-v*v*(1+u*.55))
+   const y=dy*u*u*(3-2*u)-Math.min(64,Math.abs(dx)*.15)*4*u*v
+   const k=seed*swell+(1-seed)*u*u*(3-2*u)
+   const stretch=.14*Math.sin(Math.PI*swell)
+   return {transform:"translate("+x+"px,"+y+"px) scale("+k*(1+stretch)+","+k*(1-stretch)+")"}
+  })
+  const timing={duration:1050+Math.abs(dx)*.25,delay:i*beat,fill:"both"}
+  const flight=copy.animate(frames,timing)
+  const reveal=copy.querySelector("img").animate([{opacity:0},{opacity:0,offset:.24},{opacity:1,offset:.62},{opacity:1}],timing)
   flights.add(flight)
-  copy.onmouseenter=()=>{if(flight.currentTime>flight.effect.getTiming().delay+120)flight.pause()}
-  copy.onmouseleave=()=>{if(flight.playState==="paused")flight.play()}
+  copy.onmouseenter=()=>{if(flight.currentTime>timing.delay+timing.duration*.32){flight.pause();reveal.pause()}}
+  copy.onmouseleave=()=>{if(flight.playState==="paused"){flight.play();reveal.play()}}
   copy.onclick=()=>link.click()
   flight.onfinish=()=>{
    flights.delete(flight)
    copy.remove()
-   orb.style.opacity=""
-   link.style.animationPlayState=""
+   group.classList.remove("arriving")
   }
  }
 }
 $("#library").addEventListener("scroll",finishFlights)
 render();resize();addEventListener("resize",resize)
 if(!paused)blowGames()
-$(".host").onclick=()=>{if(!paused){pop({x:x0,y:y0,hue:330});blowGames()}}
+$(".host").onclick=()=>{if(!paused){blowGames()}}
