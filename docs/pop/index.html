@@ -1,16 +1,16 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BUBLAXY Pop 泡泡进化岛｜在线玩云朵泡泡合成游戏</title>
-<meta name="description" content="合成泡泡，探索四座主题岛屿，收集稀有伙伴。玩每日挑战、限时、闯关等六种模式，完成任务、点亮徽章，分享你的成绩卡。">
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BUBLAXY Pop 泡泡梦幻家园｜在线玩云朵泡泡合成游戏</title>
+<meta name="description" content="合成泡泡，布置四座岛屿的家园，喂养并进化稀有伙伴。玩每日挑战、限时、闯关等六种模式，完成任务、点亮徽章，分享你的成绩卡。">
 <link rel="canonical" href="https://bublaxy.github.io/pop/">
 <link rel="alternate" hreflang="zh-CN" href="https://bublaxy.github.io/pop/">
 <link rel="alternate" hreflang="en" href="https://bublaxy.github.io/en/pop/">
-<meta property="og:title" content="BUBLAXY Pop 泡泡进化岛｜在线玩云朵泡泡合成游戏">
-<meta property="og:description" content="合成泡泡，探索四座主题岛屿，收集稀有伙伴。玩每日挑战、限时、闯关等六种模式，完成任务、点亮徽章，分享你的成绩卡。">
+<meta property="og:title" content="BUBLAXY Pop 泡泡梦幻家园｜在线玩云朵泡泡合成游戏">
+<meta property="og:description" content="合成泡泡，布置四座岛屿的家园，喂养并进化稀有伙伴。玩每日挑战、限时、闯关等六种模式，完成任务、点亮徽章，分享你的成绩卡。">
 <meta property="og:url" content="https://bublaxy.github.io/pop/">
 <meta property="og:image" content="https://bublaxy.github.io/social/pop-zh.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://bublaxy.github.io/social/pop-zh.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"BUBLAXY Pop","url":"https://bublaxy.github.io/pop/","description":"合成泡泡，探索四座主题岛屿，收集稀有伙伴。玩每日挑战、限时、闯关等六种模式，完成任务、点亮徽章，分享你的成绩卡。","image":"https://bublaxy.github.io/social/pop-zh.jpg","inLanguage":"zh-CN","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"BUBLAXY Pop","url":"https://bublaxy.github.io/pop/","description":"合成泡泡，布置四座岛屿的家园，喂养并进化稀有伙伴。玩每日挑战、限时、闯关等六种模式，完成任务、点亮徽章，分享你的成绩卡。","image":"https://bublaxy.github.io/social/pop-zh.jpg","inLanguage":"zh-CN","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
 <script src="/metrics.js"></script><link rel="stylesheet" href="/game-links.css"><script defer src="/game-links.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#643d55;background:linear-gradient(#fff2ed55,#fff1df3d),url(/pop/sky.webp) center/cover;height:100dvh;display:grid;place-items:center;font:bold 15px system-ui,'PingFang SC',sans-serif;user-select:none}
@@ -179,12 +179,29 @@ body[data-island="3"] #tabs{background:#fffafff0}
 .cardStatus input{width:100%}
 @media(max-width:360px),(max-height:545px){#travel,#book,#sound{padding-inline:5px;font-size:12px}#hint{font-size:11px}.medalGrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-height:740px){.petsGrid canvas,.medalGrid canvas{width:52px}}
+#menu.journey .sections button{font-size:13px;min-width:0;padding:0 1px}
+.forecast,.care,.petInfo,.furnish{display:flex;align-items:center;gap:6px}
+.forecast{justify-content:space-between;margin:0 6px 7px;font-size:13px;color:#885477}
+#garden{width:100%;display:block;border-radius:20px;touch-action:none;cursor:grab}
+#garden:active{cursor:grabbing}
+.furnish,.care,.petInfo{margin:9px 0}
+#menu.journey .decor,#menu.journey .care button{flex:1;min-width:0;font-size:12px;padding:3px}
+.decor canvas{display:block;width:44px;height:41px;margin:auto}
+#menu.journey .decor[aria-pressed=true]{border-color:var(--isle);background:#fff1f4}
+#menu.journey .chest,#menu.journey .power,#menu.journey .choosePal{width:100%;font-size:13px;margin:6px 0 0}
+#menu.journey .chest{background:linear-gradient(110deg,#ffeaad,#ffcc94);color:#874524}
+#menu.journey .power{background:#8254be;color:white}
+#menu.journey :is(.power,.care button,.chest):disabled{background:#eee7ef;color:#765d75;box-shadow:none}
+.petInfo,.homeNote{font-size:12px;color:#884768}
+.petInfo progress{width:24px;flex:1;accent-color:var(--isle)}
+#menu.journey .care button:first-child,#menu.journey .choosePal{color:white;background:var(--isle)}
+#menu.journey .care button:first-child:disabled{color:#765d75;background:#eee7ef}
 </style>
-<canvas id="vista" aria-hidden="true"></canvas><main><aside><small>BUBLAXY</small><h1>Pop</h1><div id="title">泡泡进化岛</div><button id="visit"><canvas id="isleCover" width="360" height="190"></canvas><span id="where"></span></button><img id="hero" src="/pop/cloud.png" alt="云云和朵朵"><p id="how">拖动瞄准，松手落下。同款相碰就升级，越线两秒结束。</p><button id="postcard"></button><button id="lang"></button></aside>
+<canvas id="vista" aria-hidden="true"></canvas><main><aside><small>BUBLAXY</small><h1>Pop</h1><div id="title">泡泡梦幻家园</div><button id="visit"><canvas id="isleCover" width="360" height="190"></canvas><span id="where"></span></button><img id="hero" src="/pop/cloud.png" alt="云云和朵朵"><p id="how">拖动瞄准，松手落下。同款相碰就升级，越线两秒结束。</p><button id="postcard"></button><button id="lang"></button></aside>
 <section><nav id="modes"><span id="mini">Pop</span><div id="tabs"></div><button id="guide">?</button></nav><header><a id="home" aria-label="返回大厅" href="/">⌂</a><div class="panel"><b id="points"></b><strong id="score">0</strong></div><div class="panel"><b id="record"></b><strong id="best">0</strong></div><div class="panel" id="preview"><b id="next"></b><canvas id="peek" width="96" height="96" style="width:48px"></canvas></div><button id="pause" aria-label="暂停">❚❚</button></header>
 <button id="goal" hidden><span id="caption"></span><canvas id="target" width="80" height="80" hidden></canvas><span id="remain"></span><i id="progress"></i></button>
 <canvas id="field" width="1280" height="1960"></canvas>
 <div id="rack" hidden></div>
 <footer><button id="travel"><span id="travelText"></span> <b>★ <span id="starCount"></span></b></button><button id="book"></button><div id="hint"></div><button id="sound"></button></footer></section>
 <aside><b id="album"></b><div id="list"></div></aside></main>
-<dialog id="menu"></dialog><script type="module" src="/pop/play.js?v=2.0.0"></script></html>
+<dialog id="menu"></dialog><script type="module" src="/pop/play.js?v=2.5.0"></script></html>
