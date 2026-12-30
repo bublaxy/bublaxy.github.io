@@ -19,7 +19,7 @@ function render(){
  const el=s=>node.querySelector(s)
  el("h1").textContent=g.title
  el("p").textContent=g.intro
- el("small").textContent="✦　游戏 "+String(i+1).padStart(2,"0")+"　·　"+g.type
+ el("small").textContent="LUNA"
  el(".planet").setAttribute("aria-label","进入"+g.title)
  el(".planet").href=el(".start").href=g.path
  const scene=document.createElement("iframe")
@@ -61,7 +61,7 @@ let w,h,x0,y0,last=0,id,elapsed=0
 const balls=[],drops=[],mouse={x:-500,y:-500}
 function bubble(initial){
  const r=10+Math.random()**2*Math.min(w*.06,68)
- return {x:initial?Math.random()*w:x0,y:initial?Math.random()*h:y0,r,age:initial?4:0,vx:20+Math.random()*165,vy:35+Math.random()*58,phase:Math.random()*7,hue:Math.random()*140+185}
+ return {x:initial?Math.random()*w:x0,y:initial?Math.random()*h:y0,r,age:initial?4:0,vx:90+Math.random()*w*.43,vy:35+Math.random()*58,phase:Math.random()*7,hue:Math.random()*115+228}
 }
 function pop(b){
  for(let k=0;k<15;k++){
@@ -73,7 +73,7 @@ function pop(b){
 function draw(b,r){
  c.save();c.translate(b.x,b.y)
  const g=c.createRadialGradient(0,0,0,0,0,r)
- const color='hsla('+b.hue+',95%,78%,'
+ const color='hsla('+b.hue+',60%,78%,'
  g.addColorStop(0,color+'.09)');g.addColorStop(.73,color+'.23)');g.addColorStop(.91,color+'.59)');g.addColorStop(1,'#fff9')
  c.fillStyle=g;c.strokeStyle='#fffd';c.lineWidth=1.4
  c.beginPath();c.arc(0,0,r,0,7);c.fill();c.stroke()
@@ -85,6 +85,7 @@ function frame(t){
  const dt=paused?0:Math.min(.045,(t-last)/1000)
  last=t;elapsed+=dt;c.clearRect(0,0,w,h)
  const orb=$('.planet')?.getBoundingClientRect()
+ if(orb){for(let k=0;k<7;k++){const p=((elapsed*.14+k/7)%1),x=x0+(orb.left+orb.width*.19-x0)*p-(w<850?Math.sin(p*Math.PI)*w*.12:0),y=y0+(orb.top+orb.height*.44-y0)*p-32*Math.sin(p*Math.PI);c.globalAlpha=Math.min(.92,p*8,(1-p)*5);draw({x,y,hue:335},3+orb.width*.071*p*p)}}
  for(const b of balls){
  b.age+=dt
  const dx=b.x-mouse.x,dy=b.y-mouse.y,d=Math.hypot(dx,dy)+1
@@ -93,7 +94,9 @@ function frame(t){
  b.y+=dt*(-b.vy+dy/d*force)
  if(b.y< -b.r||b.x>w+b.r||b.x< -b.r)Object.assign(b,bubble(false))
  const r=b.r*Math.min(1,b.age*1.7)*(1+.045*Math.sin(3*elapsed+b.phase))
- c.globalAlpha=orb&&Math.abs(b.x-w/2)<orb.width*.62&&b.y<orb.bottom+190?.13:.88
+ const nearFace=Math.hypot(b.x-x0,b.y-y0)<x0*.74
+ const nearGame=orb&&Math.abs(b.x-w/2)<orb.width*.57+r&&b.y<orb.bottom+190
+ c.globalAlpha=nearGame?.05:nearFace?.08:.48
  draw(b,r)
  }
  c.globalAlpha=1
@@ -108,9 +111,9 @@ function resize(){
  const scale=Math.min(devicePixelRatio,2)
  canvas.width=w*scale;canvas.height=h*scale;c.setTransform(scale,0,0,scale,0,0)
  const box=host.getBoundingClientRect()
- x0=box.left+box.width*.5;y0=box.top+scrollY+box.height*.56
+ x0=box.left+box.width*.64;y0=box.top+scrollY+box.height*.465
  balls.length=0
- for(let i=0;i<Math.min(42,Math.ceil(w/32));i++)balls.push(bubble(true))
+ for(let i=0;i<Math.min(12,Math.ceil(w/95));i++)balls.push(bubble(true))
  reset()
 }
 function reset(){
@@ -129,3 +132,4 @@ addEventListener("pageshow",()=>document.body.classList.remove("enter"))
 $("#motion").onclick=()=>{paused=!paused;reset()}
 render();resize();addEventListener("resize",resize)
 addEventListener("message",e=>{if(e.origin===location.origin&&e.data==="luna-ready")reset()})
+$(".host").onclick=()=>{if(!paused)pop({x:x0,y:y0,hue:330})}
