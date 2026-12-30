@@ -3,7 +3,9 @@
   const id = document.querySelector('meta[name="ga4"]')?.content ||
     (location.hostname === 'bublaxy.github.io' ? 'G-C5Y42MLZWE' : '')
   const en = location.pathname.startsWith('/en/')
-  const events = new Set('site_view open_luna open_claw favorite_toggle game_ready grab_start grab_win grab_miss draw_start draw_complete wish_saved'.split(' '))
+  const game = location.pathname.match(/^\/(?:en\/)?(claw|luna)\/(?:index.html)?$/)?.[1]
+  if (game) import('/game-tools.js').then(m=>m.install(game,en)).catch(console.warn)
+  const events = new Set('site_view open_luna open_claw favorite_toggle game_ready grab_start grab_win grab_miss draw_start draw_complete wish_saved share'.split(' '))
   const key = 'bublaxy:analytics'
   let active = false
   function enable() {
@@ -18,9 +20,13 @@
     script.src = 'https://www.googletagmanager.com/gtag/js?id='+id
     document.head.append(script)
   }
-  window.bublaxyEvent = name => {
+  window.bublaxyEvent = (name, target) => {
     if (!events.has(name)) return
     const info = {page_path:location.pathname,locale:en?'en':'zh'}
+    const item = game || (name==='open_claw'?'claw':name==='open_luna'?'luna':null)
+      || (['claw','luna'].includes(target) ? target : null)
+    if(item) Object.assign(info,{game_id:item,content_type:'game',item_id:item})
+    if(name==='share') info.method='copy_link'
     window.dispatchEvent(new CustomEvent('bublaxy:event',{detail:{name,...info}}))
     if (active) window.gtag('event',name === 'site_view' ? 'page_view' : name,info)
   }

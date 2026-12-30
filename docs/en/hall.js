@@ -39,7 +39,7 @@ function render(){
  const heart=el(".heart")
  heart.setAttribute("aria-pressed",saved.has(g.id))
  heart.onclick=()=>{
- window.bublaxyEvent?.("favorite_toggle")
+ window.bublaxyEvent?.("favorite_toggle",g.id.split("/")[1])
  const add=!saved.has(g.id)
  if(add)saved.add(g.id);else saved.delete(g.id)
  try{localStorage.setItem(key,JSON.stringify([...saved]));toast(add?"Saved":"Removed")}catch{toast("Saved for this visit only")}
@@ -47,7 +47,7 @@ function render(){
  }
  el(".share").onclick=async()=>{
  const url=new URL(g.path,location.href).href
- try{await navigator.clipboard.writeText(url);toast("Link copied")}catch{prompt("Copy game link",url)}
+ try{await navigator.clipboard.writeText(url);window.bublaxyEvent?.("share",g.id.split("/")[1]);toast("Link copied")}catch{prompt("Copy game link",url)}
  }
  root.append(node)
  })
