@@ -1,18 +1,31 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://bublaxy.github.io/claw/">
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-adsense-account" content="ca-pub-9070966226679837"><link rel="canonical" href="https://bublaxy.github.io/claw/">
 <link rel="alternate" hreflang="zh-CN" href="https://bublaxy.github.io/claw/">
 <link rel="alternate" hreflang="en" href="https://bublaxy.github.io/en/claw/">
 <script src="/metrics.js"></script><title>云朵抓娃娃 Claw｜在线抓娃娃机小游戏 · 云朵泡泡</title>
 <meta name="description" content="在线玩 3D 抓娃娃机，无需下载。拖动摇杆或点选公仔，瞄准后按抓取，挑战集齐七款公仔。电脑上也可以用方向键移动、空格键抓取。">
-<script type="module" crossorigin src="./assets/index-BbX5Gzs0.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BGxSrZNi.css">
+<script type="module" crossorigin src="./assets/index-x6gQpP4b.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-GyYiNqsO.css">
 </head>
 <body><main></main>
-<header><a href="/">‹　云朵泡泡</a><div><button id="view">俯视</button> <button id="book" disabled>收藏柜 0 / 7</button></div></header>
+<header><a href="/">‹　云朵泡泡</a><div><button id="sound">🔊</button> <button id="view">俯视</button> <button id="book" disabled>收藏柜 0 / 7</button></div></header>
 <section><h1>云朵抓娃娃</h1><div id="status" role="status">正在装入公仔…</div></section>
-<aside><h2>想抓哪一只？</h2><div id="items"></div><small>点头像靠近娃娃，再微调位置</small></aside>
+<aside><button id="themes" disabled aria-haspopup="dialog">☁️</button><h2>想抓哪一只？</h2><div id="items"></div><small>点头像靠近娃娃，再微调位置</small></aside>
 <footer><div id="pad" aria-label="拖动摇杆"><i></i></div><div class="tips">摇杆或方向键微调<br>圈变绿后按抓取</div><button id="go" disabled>抓取</button></footer>
 <div id="gallery" role="dialog" aria-modal="true" aria-labelledby="headline" hidden>
- <div class="caption"><small id="badge"></small><h2 id="headline"></h2><div id="note"></div></div>
+ <div class="caption"><small id="badge"></small><h2 id="headline"></h2><div id="note"></div><div id="awards"></div><div id="nextReward"></div></div>
  <div id="slots"></div>
- <div class="actions"><button id="back">查看收藏柜</button> <button id="again">继续抓</button></div>
-</div></body></html>
+ <div class="actions"><button id="back">查看收藏柜</button> <button id="home"></button> <button id="again">继续抓</button></div>
+</div>
+<div id="cottage" hidden role="dialog" aria-modal="true" aria-labelledby="roomTitle">
+ <div class="roomBar"><button id="leaveRoom"></button><strong id="roomTitle"></strong><button id="snapshot"></button></div>
+ <canvas id="photo" width="1200" height="900"></canvas>
+ <div class="roomTools">
+  <div id="decor"><button id="gift" hidden></button></div>
+  <div class="residentRow"><select id="residents"></select><strong id="resident"></strong></div>
+  <div id="closet"></div><div id="roomHint" role="status"></div>
+ </div>
+</div>
+<dialog id="festival" aria-labelledby="seasonTitle">
+ <h2 id="seasonTitle"></h2><p id="seasonNote"></p><strong id="stamps"></strong>
+ <div id="machines"></div><p id="themeRule"></p><button id="dismiss"></button>
+</dialog></body></html>
