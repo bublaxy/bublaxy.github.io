@@ -1,0 +1,31 @@
+body[data-links-game] {--link-bar:calc(36px + env(safe-area-inset-bottom,0px))}
+.game-links {
+  display:flex; justify-content:center; align-items:center; gap:clamp(10px,3vw,20px);
+  padding-bottom:env(safe-area-inset-bottom,0px); color:inherit;
+  position:relative; z-index:3; pointer-events:auto
+}
+.game-links a {
+  font:600 clamp(12px,3vw,14px)/1.3 system-ui,sans-serif;
+  display:inline-flex; align-items:center; min-height:36px; white-space:nowrap;
+  color:inherit; text-decoration:none; letter-spacing:normal; background:none;
+  border:0; padding:0; margin:0; pointer-events:auto
+}
+.game-links a:is(:first-child,:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+body:is([data-links-game=forest],[data-links-game=dream],[data-links-game=claw]) > .game-links {
+  position:fixed; bottom:0; left:0; right:0; width:max-content; margin:auto
+}
+body:is([data-links-game=forest],[data-links-game=dream]) > .game-links {
+  color:#fff5db; text-shadow:0 1px 5px #000,0 0 8px #000
+}
+body[data-links-game=claw] footer {bottom:max(3%,var(--link-bar))}
+body[data-links-game=claw] .game-links {color:#642644}
+body[data-links-game=forest] main footer {bottom:max(6%,var(--link-bar))}
+body[data-links-game=dream] #room footer {bottom:var(--link-bar)}
+body[data-links-game=life-reboot] .game-links {color:#124e45}
+body[data-links-game=pop] .game-links {color:#572539;gap:9px}
+body[data-links-game=pop] .game-links a {font-size:12px}
+body:has(dialog[open],#room.dreaming) > .game-links {display:none}
+@media(min-height:546px){
+ body[data-links-game=pop]:not(.bubble) #field {max-height:calc(100dvh - 236px)}
+ body[data-links-game=pop].magic #field {max-height:calc(100dvh - 310px)}
+}

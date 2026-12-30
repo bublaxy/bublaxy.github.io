@@ -1,0 +1,16 @@
+.luna-links {
+  position:absolute; bottom:max(5px,env(safe-area-inset-bottom)); left:3%;
+  display:flex; align-items:center; gap:16px; z-index:3;
+}
+.luna-links a {
+  display:inline-flex; align-items:center; min-height:40px; padding:0;
+  font:500 14px system-ui,sans-serif; letter-spacing:normal; text-decoration:none;
+  background:none; border:none; color:#e5e4d9; text-shadow:0 1px 5px #05131f;
+}
+.luna-links a:first-child,.luna-links a:hover,.luna-links a:focus-visible {color:#ffda96;text-decoration:underline;text-underline-offset:4px}
+#root:has(dialog[open],main[hidden]) ~ .luna-links,.play-guide[open] ~ .luna-links {display:none}
+@media(max-width:900px){
+  .luna-links{left:0;right:0;justify-content:center;gap:clamp(9px,3.5vw,18px)}
+  .luna-links a{font-size:13px}
+  body:has(.luna-links) .play-guide:not([open]){bottom:calc(40px + max(5px,env(safe-area-inset-bottom)))}
+}
