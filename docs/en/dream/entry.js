@@ -1,1 +1,1 @@
-if(self===top&&!new URLSearchParams(location.search).has('bubble'))import('./assets/index-DvaH9PV0.js');else document.body.replaceChildren(Object.assign(new Image(),{src:'/social/dream-en.jpg',style:'position:fixed;inset:0;width:100%;height:100%;object-fit:cover'}))
+if(self===top&&!new URLSearchParams(location.search).has('bubble'))import('./assets/index-D8sKanIl.js');else document.body.replaceChildren(Object.assign(new Image(),{src:'/social/dream-en.jpg',style:'position:fixed;inset:0;width:100%;height:100%;object-fit:cover'}))
