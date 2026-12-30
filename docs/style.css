@@ -48,7 +48,7 @@ footer button:before{content:"Ⅱ  "}
 output{position:absolute;bottom:9%;left:50%;translate:-50%;z-index:5;background:#432736;color:white;border-radius:22px;padding:10px 20px}
 output:empty{display:none}
 .paused *,.paused *:before{animation-play-state:paused!important}
-body.enter .planet{animation:none;scale:5;opacity:0;transition:scale .65s ease-in,opacity .65s ease-in}
+body.enter .launch .planet{animation:none;scale:5;opacity:0;transition:scale .65s ease-in,opacity .65s ease-in}
 @media(max-width:850px){
 .logo span,footer span{display:none}.logo{gap:6px;font-size:15px}.logo img{width:33px}button{font-size:13px;padding:9px}nav{padding:2px}
 header{top:2%}footer{justify-content:end}
@@ -57,3 +57,22 @@ main{inset:11% 0 21% 0}.planet{width:min(76vw,43svh)}
 .actions{gap:10px}.actions>*{height:46px;width:46px}.start{width:162px;font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.host i{display:none}}
+main:has(article+article){left:22%;gap:4vw}
+article:not(:only-child) .planet{width:min(32vw,49svh)}
+article:not(:only-child) h1{font-size:clamp(28px,3.1vw,47px)}
+article:not(:only-child) .actions{gap:10px}
+article:not(:only-child) .start{width:150px}
+.launch{z-index:5}
+@media(max-width:950px){
+main:has(article+article){left:0;gap:3vw;top:12%;bottom:23%}
+article:not(:only-child) .planet{width:42vw}
+article:not(:only-child) .actions{gap:6px}
+article:not(:only-child) .start{width:120px;font-size:14px}
+article:not(:only-child) .actions button{width:44px;height:44px}
+}
+@media(max-width:610px){
+main:has(article+article){justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;pointer-events:auto}
+article:not(:only-child){flex:0 0 86vw;scroll-snap-align:center}
+article:not(:only-child) .planet{width:min(69vw,39svh)}
+article:not(:only-child) .start{width:150px}
+}
