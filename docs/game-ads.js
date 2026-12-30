@@ -47,7 +47,7 @@ export function createAds(push,notify,timeout=8000){
 // Test-only build. No publisher credentials or production loader.
 export function loadGoogleTest(){
   const url=new URL(location.href)
-  if(self!==top||!['localhost','127.0.0.1'].includes(url.hostname)||
+  if(self!==top||(url.origin!=='https://bublaxy.github.io'&&!['localhost','127.0.0.1'].includes(url.hostname))||
      url.searchParams.has('bubble')||url.searchParams.getAll('ads').join()!=='test'||
      window.adsbygoogle||document.querySelector('script[src*="adsbygoogle.js"]'))return null
   const sdk=document.createElement('script')

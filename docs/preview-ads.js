@@ -2,10 +2,10 @@ import {games,decide,limits} from './strategies.mjs'
 
 import {loadGoogleTest} from './game-ads.js'
 export function install(game,en){
-  if(!['localhost','127.0.0.1'].includes(location.hostname)||self!==top||
+  if((location.origin!=='https://bublaxy.github.io'&&!['localhost','127.0.0.1'].includes(location.hostname))||self!==top||
      new URLSearchParams(location.search).getAll('ads').join()!=='test')return
   const t=(zh,eng)=>en?eng:zh
-  const mock=new URLSearchParams(location.search).get('mock')==='1'
+  const mock=location.hostname!=='bublaxy.github.io'&&new URLSearchParams(location.search).get('mock')==='1'
   const google=mock?null:loadGoogleTest()
   const rule=games[game]
   const offer=rule.rewards[Number(game==='dream'||game==='luna')]
