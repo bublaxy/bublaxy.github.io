@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BUBLAXY">
+ <defs>
+  <linearGradient id="glass" x1=".22" y1="0" x2=".68" y2="1">
+   <stop stop-color="#ccffff"/><stop offset=".25" stop-color="#61ecff"/>
+   <stop offset=".51" stop-color="#8497ff"/><stop offset=".74" stop-color="#bc8aff"/><stop offset="1" stop-color="#ffb2ea"/>
+  </linearGradient>
+  <linearGradient id="edge" x2="1" y2=".25">
+   <stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+ </defs>
+ <g transform="rotate(-11 30 33)">
+  <path fill="url(#glass)" fill-rule="evenodd" d="M7 22C7 10 15 5 28 5C47 5 53 20 43 30C61 36 55 60 35 60H23C13 60 7 54 7 44Z
+  M21 22a7 7 0 1 0 14 0a7 7 0 1 0-14 0
+  M22 43a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0"/>
+  <path fill="url(#edge)" d="M9 33Q17 37 28 30Q17 41 9 43Z"/>
+  <path d="M12 21Q12 11 23 10" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M35 56Q47 55 48 44" fill="none" stroke="#fff" opacity=".54" stroke-width="2.3" stroke-linecap="round"/>
+ </g>
+ <path fill="#fff7cb" d="M53 3Q54 13 63 14Q54 15 53 25Q52 15 43 14Q52 13 53 3"/>
+ <circle cx="56" cy="30" r="2.6" fill="#81f3ff"/>
+</svg>

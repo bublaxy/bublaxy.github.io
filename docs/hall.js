@@ -1,4 +1,6 @@
-const games=[{title:"今日宜",path:"/luna/",cover:"brand.jpg",type:"LUNA · 东方幻想",intro:"泛舟月下，抽一张塔罗，求一支灵签。\n在金色神树下，留个愿望给明天。"},{title:"云朵抓娃娃",path:"/claw/",intro:"对准公仔，抓住你的云朵。"}]
+const games=Array.from(document.querySelectorAll("#library article"),card=>({
+ card,id:card.querySelector(".start").getAttribute("href").replace(/^\/en\//,"/"),title:card.querySelector("h2").textContent,path:card.querySelector(".start").getAttribute("href")
+}))
 const $=s=>document.querySelector(s)
 const key="bublaxy:favorites"
 let saved=new Set(),only=false,timer
@@ -14,12 +16,11 @@ function render(){
  $("#all").setAttribute("aria-pressed",!only)
  $("#favorites").setAttribute("aria-pressed",only)
  games.forEach((g,i)=>{
- if(only&&!saved.has(g.path))return
- const node=$("template").content.cloneNode(true)
+ if(only&&!saved.has(g.id))return
+ const node=g.card.cloneNode(true)
  const el=s=>node.querySelector(s)
- el("h1").textContent=g.title
- el("p").textContent=g.intro
- el("small").textContent=g.path.split("/")[1].toUpperCase()
+ el(".actions").append($("template").content.cloneNode(true))
+ node.append($("#preview").content.cloneNode(true))
  el(".planet").setAttribute("aria-label","进入"+g.title)
  el(".planet").href=el(".start").href=g.path
  const scene=document.createElement("iframe")
@@ -29,16 +30,18 @@ function render(){
  scene.setAttribute("aria-hidden","true")
  el(".orb").append(scene)
  for(const link of [el(".planet"),el(".start")])link.onclick=e=>{
+   window.bublaxyEvent?.(g.id==="/claw/"?"open_claw":"open_luna")
    if(paused||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
    e.preventDefault()
    link.closest("article").classList.add("launch");document.body.classList.add("enter")
    setTimeout(()=>location.assign(g.path),610)
  }
  const heart=el(".heart")
- heart.setAttribute("aria-pressed",saved.has(g.path))
+ heart.setAttribute("aria-pressed",saved.has(g.id))
  heart.onclick=()=>{
- const add=!saved.has(g.path)
- if(add)saved.add(g.path);else saved.delete(g.path)
+ window.bublaxyEvent?.("favorite_toggle")
+ const add=!saved.has(g.id)
+ if(add)saved.add(g.id);else saved.delete(g.id)
  try{localStorage.setItem(key,JSON.stringify([...saved]));toast(add?"已收藏":"已取消收藏")}catch{toast("收藏仅在本次访问有效")}
  if(only)render();else heart.setAttribute("aria-pressed",add)
  }

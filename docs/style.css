@@ -7,9 +7,10 @@ body{margin:0;height:100svh;min-height:620px;position:relative;isolation:isolate
 canvas{z-index:2}
 header,footer,.logo,nav,.actions{display:flex;align-items:center;justify-content:space-between}
 header,footer{position:absolute;left:4%;width:92%;z-index:4;top:4%}
-.logo{font-size:clamp(18px,1.65vw,28px);font-weight:950;letter-spacing:2px;gap:14px}
-.logo img{width:clamp(40px,3.5vw,58px);border:2px solid white;border-radius:50%}
-.logo span{font-size:.7em}
+.logo{color:#54352f;font-size:clamp(20px,1.65vw,28px);gap:.32em}
+.logo img{width:6.35em;height:auto;transform:translateY(-12.5%)}
+.logo span{font:700 .62em/1 "Yuanti SC","PingFang SC",sans-serif;letter-spacing:.11em;white-space:nowrap}
+
 button,a{color:inherit;cursor:pointer;font:inherit;text-decoration:none;border:0;background:none;transition:transform .25s}
 button{min-height:44px;padding:10px 20px;font-weight:600}
 button:hover,a:hover{transform:translateY(-3px)}
@@ -27,8 +28,9 @@ iframe{position:absolute;top:0;left:-27%;width:154%;height:100%;pointer-events:n
 @keyframes float{from{translate:0 -5px}to{translate:0 6px}}
 small{font-weight:700;letter-spacing:9px;color:#603331}
 small:before,small:after{content:"✦";color:#bb7620;margin:0 12px}
-h1{font:700 clamp(38px,6.6vh,72px)/1.16 "Songti SC",serif;letter-spacing:.13em;text-indent:.13em;margin:5px 0 14px;color:#482619;text-shadow:0 1px 10px #fff}
-p{display:none}
+article .info h2{font:700 clamp(38px,6.6vh,72px)/1.16 "Songti SC",serif;letter-spacing:.13em;text-indent:.13em;margin:5px 0 14px;color:#482619;text-shadow:0 1px 10px #fff}
+article p{font:14px/1.5 sans-serif;color:#54352f;margin:-6px 0 10px}
+h1.logo{margin:0;font-weight:inherit}
 .actions{gap:18px}
 .actions>*{display:grid;place-items:center;width:54px;height:54px;box-shadow:0 6px 12px #90554e38,inset 0 2px 3px white}
 .start{width:205px;color:#fff;font-size:18px;letter-spacing:2px;font-weight:700;border-radius:36px;background:linear-gradient(#ff689a,#c21553 45%,#aa1246 86%,#f25280);border:1px solid #ff9cba}
@@ -50,7 +52,7 @@ output:empty{display:none}
 .paused *,.paused *:before{animation-play-state:paused!important}
 body.enter .launch .planet{animation:none;scale:5;opacity:0;transition:scale .65s ease-in,opacity .65s ease-in}
 @media(max-width:850px){
-.logo span,footer span{display:none}.logo{gap:6px;font-size:15px}.logo img{width:33px}button{font-size:13px;padding:9px}nav{padding:2px}
+.logo span,footer span{display:none}.logo{font-size:clamp(16px,5vw,21px)}button{font-size:13px;padding:9px}nav{padding:2px}
 header{top:2%}footer{justify-content:end}
 main{inset:11% 0 21% 0}.planet{width:min(76vw,43svh)}
 .host{width:min(36vw,19svh);bottom:0;left:1%}
@@ -59,7 +61,7 @@ main{inset:11% 0 21% 0}.planet{width:min(76vw,43svh)}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.host i{display:none}}
 main:has(article+article){left:22%;gap:4vw}
 article:not(:only-child) .planet{width:min(32vw,49svh)}
-article:not(:only-child) h1{font-size:clamp(28px,3.1vw,47px)}
+article:not(:only-child) .info h2{font-size:clamp(28px,3.1vw,47px)}
 article:not(:only-child) .actions{gap:10px}
 article:not(:only-child) .start{width:150px}
 .launch{z-index:5}
@@ -76,3 +78,10 @@ article:not(:only-child){flex:0 0 86vw;scroll-snap-align:center}
 article:not(:only-child) .planet{width:min(69vw,39svh)}
 article:not(:only-child) .start{width:150px}
 }
+
+footer .links{display:flex;gap:clamp(8px,1.3vw,20px);align-items:center;font-size:clamp(12px,1vw,15px)}
+.links a{color:#542c28;text-decoration:none;padding:8px 0}
+.links a:hover{text-decoration:underline}
+html:lang(en) article .info h2{letter-spacing:0;text-indent:0;font-size:clamp(26px,4.6vw,54px)}
+@media(max-width:1000px){footer span{display:none}footer{justify-content:space-between}}
+@media(max-width:420px){footer .links{gap:7px}#motion{font-size:11px;padding:6px}}

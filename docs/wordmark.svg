@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 178 40">
+  <defs>
+    <radialGradient id="pearl" cx=".32" cy=".24" r=".82">
+      <stop stop-color="#fff" stop-opacity=".7"/>
+      <stop offset=".55" stop-color="#ffc0da" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#ed87ac"/>
+    </radialGradient>
+    <path id="b" d="M5 23V5h6c8 0 8 8.6 0 8.6H5h7c8 0 8 9.4 0 9.4Z"/>
+  </defs>
+  <g transform="translate(0 11)" fill="none" stroke="#54352f" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#b"/>
+    <path d="M26 5v11a7 7 0 0 0 14 0V5"/>
+    <use href="#b" x="43"/>
+    <path d="M69 5v18h11M87 23l7.5-18 7.5 18m-12-5h9M110 5l14 18m0-18-14 18M132 5l7 10 7-10m-7 10v8"/>
+  </g>
+  <g fill="url(#pearl)" stroke="white" stroke-width="1.3">
+    <circle cx="160" cy="12" r="8"/>
+    <circle cx="173" cy="4.5" r="3.6"/>
+    <path d="M155 11q.5-3 4-4" fill="none" stroke-linecap="round"/>
+  </g>
+  <path fill="#c87b56" d="M157 23q.7 5.3 5.5 6-4.8.7-5.5 6-.7-5.3-5.5-6 4.8-.7 5.5-6"/>
+</svg>
