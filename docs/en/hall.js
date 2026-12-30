@@ -30,7 +30,7 @@ function render(){
  scene.setAttribute("aria-hidden","true")
  el(".orb").append(scene)
  for(const link of [el(".planet"),el(".start")])link.onclick=e=>{
-   window.bublaxyEvent?.(g.id==="/claw/"?"open_claw":"open_luna")
+   window.bublaxyEvent?.("open_"+g.id.split("/")[1])
    if(paused||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
    e.preventDefault()
    link.closest("article").classList.add("launch");document.body.classList.add("enter")

@@ -66,8 +66,8 @@ export function startTest(game,en){
   window.GameAds=ads
   addEventListener('bublaxy:event',e=>{
     const name=e.detail.name
-    if(['grab_start','draw_start'].includes(name))playing=true
-    if(['grab_win','grab_miss','draw_complete'].includes(name))playing=false
+    if(['pop_start','grab_start','draw_start'].includes(name))playing=true
+    if(['pop_complete','pop_replay','grab_win','grab_miss','draw_complete'].includes(name))playing=false
     update()
   })
   addEventListener('keydown',e=>{if(locked||panel.contains(e.target))e.stopImmediatePropagation()},true)

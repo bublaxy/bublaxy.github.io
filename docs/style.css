@@ -85,3 +85,15 @@ footer .links{display:flex;gap:clamp(8px,1.3vw,20px);align-items:center;font-siz
 html:lang(en) article .info h2{letter-spacing:0;text-indent:0;font-size:clamp(26px,4.6vw,54px)}
 @media(max-width:1000px){footer span{display:none}footer{justify-content:space-between}}
 @media(max-width:420px){footer .links{gap:7px}#motion{font-size:11px;padding:6px}}
+
+/* Keep three cards reachable on smaller laptops and touch screens. */
+@media(min-width:611px){
+ #library:has(article:nth-child(3)){left:17%;gap:1.4vw;overflow-x:auto;pointer-events:auto;justify-content:safe center}
+ #library:has(article:nth-child(3)) article{flex:0 0 max(238px,25vw)}
+ #library:has(article:nth-child(3)) .planet{width:min(23vw,43svh)}
+ #library:has(article:nth-child(3)) .info h2{font-size:clamp(26px,2.6vw,44px)}
+ #library:has(article:nth-child(3)) .actions{gap:6px;justify-content:center}
+ #library:has(article:nth-child(3)) .actions button{width:44px;height:44px}
+ #library:has(article:nth-child(3)) .start{width:134px}
+}
+@media(min-width:611px) and (max-width:950px){#library:has(article:nth-child(3)){left:0}}

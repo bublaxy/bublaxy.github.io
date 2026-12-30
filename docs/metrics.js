@@ -3,22 +3,22 @@
   const id = document.querySelector('meta[name="ga4"]')?.content ||
     (location.hostname === 'bublaxy.github.io' ? 'G-C5Y42MLZWE' : '')
   const en = location.pathname.startsWith('/en/')
-  const game = location.pathname.match(/^\/(?:en\/)?(claw|luna)\/(?:index.html)?$/)?.[1]
+  const game = location.pathname.match(/^\/(?:en\/)?(pop|claw|luna)\/(?:index.html)?$/)?.[1]
   if (game) import('/game-tools.js').then(m=>m.install(game,en)).catch(console.warn)
-  const events = new Set('site_view open_luna open_claw favorite_toggle game_ready grab_start grab_win grab_miss draw_start draw_complete wish_saved share'.split(' '))
+  const events = new Set('site_view open_pop pop_start pop_complete pop_replay pop_error open_luna open_claw favorite_toggle game_ready grab_start grab_win grab_miss draw_start draw_complete wish_saved share'.split(' '))
   const key = 'bublaxy:analytics'
   // Resolve approved campaign codes only after consent. Keep raw URLs out of GA.
   const campaignKey = 'bublaxy:campaign:v1'
   const channels = {
     source: new Set('reddit x twitter facebook instagram tiktok youtube discord wechat weixin weibo xiaohongshu douyin bilibili zhihu telegram pinterest threads bluesky github producthunt hackernews google bing baidu newsletter email linkedin whatsapp line qr friend partner'.split(' ')),
     medium: new Set('social organic paid_social cpc ppc email referral display video affiliate qr share banner link community'.split(' ')),
-    campaign: new Set('launch beta release spring summer autumn fall winter festival share homepage claw luna bublaxy cloud_claw seasonal'.split(' '))
+    campaign: new Set('launch beta release spring summer autumn fall winter festival share homepage pop claw luna bublaxy cloud_claw seasonal'.split(' '))
   }
   function approved(name, value) {
     if (typeof value !== 'string') return
     const code = value.toLowerCase()
     if (channels[name].has(code)) return code
-    if (name==='campaign' && /^(?:(?:claw|luna|bublaxy)[_-])?(?:launch|release|spring|summer|fall|autumn|winter|festival|share|v[0-9]{1,2})(?:[_-](?:20[0-9]{2}|v?[0-9]{1,2}))?$/.test(code)) return code
+    if (name==='campaign' && /^(?:(?:pop|claw|luna|bublaxy)[_-])?(?:launch|release|spring|summer|fall|autumn|winter|festival|share|v[0-9]{1,2})(?:[_-](?:20[0-9]{2}|v?[0-9]{1,2}))?$/.test(code)) return code
   }
   function forgetCampaign() {
     try { sessionStorage.removeItem(campaignKey) } catch {}
@@ -73,8 +73,8 @@
   window.bublaxyEvent = (name, target) => {
     if (!events.has(name)) return
     const info = {page_path:location.pathname,locale:en?'en':'zh'}
-    const item = game || (name==='open_claw'?'claw':name==='open_luna'?'luna':null)
-      || (['claw','luna'].includes(target) ? target : null)
+    const item = game || (name==='open_pop'?'pop':name==='open_claw'?'claw':name==='open_luna'?'luna':null)
+      || (['pop','claw','luna'].includes(target) ? target : null)
     if(item) Object.assign(info,{game_id:item,content_type:'game',item_id:item})
     if(name==='share') info.method='copy_link'
     window.dispatchEvent(new CustomEvent('bublaxy:event',{detail:{name,...info}}))

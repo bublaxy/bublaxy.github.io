@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BUBLAXY Pop · 泡泡大合成</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#643d55;background:linear-gradient(#fff2ed55,#fff1df3d),url(sky.webp) center/cover;height:100dvh;display:grid;place-items:center;font:bold 15px system-ui,'PingFang SC',sans-serif;user-select:none}
+main{display:flex;align-items:center;gap:28px}aside,dialog,.panel{border:2px solid #fff;background:#fffaf2e8;border-radius:30px;box-shadow:0 10px 32px #9b476421;padding:20px;text-align:center}
+aside{width:196px}h1{font:1000 58px/.95 system-ui;color:#fb7399;text-shadow:0 4px white,0 6px #ecacc0;margin:0 0 18px;letter-spacing:-3px}small{letter-spacing:3px;color:#aa5475}#hero{width:150px;height:162px;object-fit:cover;object-position:50% 18%;border-radius:80px 80px 30px 30px;margin:16px 0 8px}
+button{cursor:pointer;font:inherit;color:inherit;background:#fffaf5;border:2px solid white;box-shadow:0 3px 0 #edced0;border-radius:22px;min-width:44px;min-height:44px;padding:0 12px}button:active{transform:translateY(2px)}button:hover{background:#ffe5ec}
+section{width:min(94vw,calc((100dvh - 158px)*.64),580px);text-align:center}header,footer{display:flex;align-items:center;justify-content:space-between;gap:5px}header{margin-bottom:10px}footer{margin-top:10px;font-size:14px}
+.panel{padding:5px 12px;flex:1;font-size:12px;white-space:nowrap}strong{display:block;font-size:22px;color:#bc5072;font-variant-numeric:tabular-nums}#preview{display:flex;align-items:center;justify-content:space-evenly;padding:4px}#field{display:block;width:100%;touch-action:none;cursor:crosshair;filter:drop-shadow(0 9px 12px #ad59762b)}
+#hint{background:#fff7ede8;padding:9px 12px;border-radius:28px;flex:1}#list{margin-top:10px;display:grid;gap:3px}.row{display:flex;align-items:center;gap:8px;font-size:13px}.row span{margin-left:auto;color:#b35d79}dialog{width:min(360px,95vw);max-height:93dvh;color:inherit;background:#fff9ef}dialog::backdrop{background:#60435760;backdrop-filter:blur(6px)}dialog button{width:100%;margin:5px 0}dialog button:first-of-type{background:#ed7396;color:white}h2{margin:6px 0 12px}p{line-height:1.7}#mini{display:none}
+@media(max-width:950px),(max-height:650px){aside{display:none}#mini{display:block;margin-bottom:7px;letter-spacing:3px;color:#ae4f73}section{width:min(96vw,calc((100dvh - 158px)*.63))}}
+@media(max-height:540px){#mini,footer{display:none}section{width:calc((100dvh - 76px)*.63)}.panel{padding:2px}strong{font-size:16px}}
+</style>
+<main><aside><small>BUBLAXY</small><h1>Pop</h1><div id="title"></div><img id="hero" src="cloud.png" alt="云云和朵朵"><p id="how"></p><button id="lang"></button></aside>
+<section><div id="mini">BUBLAXY Pop</div><header><div class="panel"><b id="points"></b><strong id="score">0</strong></div><div class="panel"><b id="record"></b><strong id="best">0</strong></div><div class="panel" id="preview"><b id="next"></b><canvas id="peek" width="96" height="96" style="width:48px"></canvas></div><button id="pause" aria-label="暂停">❚❚</button></header>
+<canvas id="field" width="1280" height="1960"></canvas>
+<footer><button id="book"></button><div id="hint"></div><button id="sound"></button></footer></section>
+<aside><b id="album"></b><div id="list"></div></aside></main>
+<dialog id="menu"></dialog><script type="module">/*game*/</script></html>
