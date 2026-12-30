@@ -1,8 +1,15 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>云朵抓娃娃 Claw · BUBLAXY</title>  <script type="module" crossorigin src="./assets/index-BWTxVk9C.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BjVxVCYR.css">
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>云朵抓娃娃 Claw｜在线抓娃娃机小游戏 · 云朵泡泡</title>
+<meta name="description" content="在线玩 3D 抓娃娃机，无需下载。拖动摇杆或点选公仔，瞄准后按抓取，挑战集齐七款公仔。电脑上也可以用方向键移动、空格键抓取。">
+<link rel="canonical" href="https://bublaxy.github.io/claw/">  <script type="module" crossorigin src="./assets/index-Br8p_dYl.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BGxSrZNi.css">
 </head>
 <body><main></main>
-<header><a href="/">‹　云朵泡泡</a><div><button id="view">俯视</button> <button id="book">图鉴 0 / 7</button></div></header>
+<header><a href="/">‹　云朵泡泡</a><div><button id="view">俯视</button> <button id="book" disabled>收藏柜 0 / 7</button></div></header>
 <section><h1>云朵抓娃娃</h1><div id="status" role="status">正在装入公仔…</div></section>
-<footer><div id="pad" aria-label="拖动摇杆"><i></i></div><div class="tips">拖动摇杆或点选公仔<br>方向键移动 · 空格抓取</div><button id="go" disabled>抓取</button></footer>
-<dialog><form method="dialog"><button>关闭</button></form><h2>我的公仔</h2><div id="list"></div></dialog></body></html>
+<aside><h2>想抓哪一只？</h2><div id="items"></div><small>点头像靠近娃娃，再微调位置</small></aside>
+<footer><div id="pad" aria-label="拖动摇杆"><i></i></div><div class="tips">摇杆或方向键微调<br>圈变绿后按抓取</div><button id="go" disabled>抓取</button></footer>
+<div id="gallery" role="dialog" aria-modal="true" aria-labelledby="headline" hidden>
+ <div class="caption"><small id="badge"></small><h2 id="headline"></h2><div id="note"></div></div>
+ <div id="slots"></div>
+ <div class="actions"><button id="back">查看收藏柜</button> <button id="again">继续抓</button></div>
+</div></body></html>
