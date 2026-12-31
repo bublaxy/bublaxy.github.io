@@ -4,7 +4,7 @@
   const adParams = new URLSearchParams(location.search).getAll('ads')
   const testing = adParams.includes('test')
   const id = !testing && (document.querySelector('meta[name="ga4"]')?.content ||
-    (location.hostname === 'bublaxy.github.io' ? 'G-C5Y42MLZWE' : ''))
+    (['bublaxy.github.io','bublaxy.top','www.bublaxy.top'].includes(location.hostname) ? 'G-C5Y42MLZWE' : ''))
   const en = location.pathname.startsWith('/en/')
   const game = location.pathname.match(/^\/(?:en\/)?(fate|squishy|spark|dream|life-reboot|pop|forest|claw|luna)\/(?:index.html)?$/)?.[1]
   if (game) {
