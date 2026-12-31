@@ -22,7 +22,10 @@ function show(name,ids){
   const icon=document.createElement('span')
   icon.style.backgroundImage='url(/covers/'+id+'.webp)'
   link.prepend(icon)
-  link.onclick=()=>window.bublaxyEvent?.('open_'+id.replaceAll('-','_'))
+  // Fate counts successful arrivals. Keep the copied URL free of launch markers.
+  const shareUrl=link.href
+  if(id==='fate')link.hash=name===favorites.textContent?'hall-favorites':'hall-list'
+  else link.onclick=()=>window.bublaxyEvent?.('open_'+id.replaceAll('-','_'))
   heart.textContent='♥'
   heart.setAttribute('aria-label',t('收藏','Favorite ')+card.querySelector('h2').textContent)
   heart.setAttribute('aria-pressed',saved.has(path))
@@ -40,11 +43,11 @@ function show(name,ids){
   share.setAttribute('aria-label',share.title+' '+card.querySelector('h2').textContent)
   share.onclick=async()=>{
    try{
-    await navigator.clipboard.writeText(link.href)
+    await navigator.clipboard.writeText(shareUrl)
     window.bublaxyEvent?.('share',id)
     share.textContent='✓'
     setTimeout(()=>share.textContent='↗',1600)
-   }catch{prompt(share.title,link.href)}
+   }catch{prompt(share.title,shareUrl)}
   }
   row.append(link,heart,share);list.append(row)
  }

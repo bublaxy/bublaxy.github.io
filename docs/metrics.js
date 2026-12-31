@@ -7,6 +7,16 @@
     (['bublaxy.github.io','bublaxy.top','www.bublaxy.top'].includes(location.hostname) ? 'G-C5Y42MLZWE' : ''))
   const en = location.pathname.startsWith('/en/')
   const game = location.pathname.match(/^\/(?:en\/)?(fate|squishy|spark|dream|life-reboot|pop|forest|claw|luna)\/(?:index.html)?$/)?.[1]
+  // Consume the hall marker before analytics or sharing can see it.
+  let arrival
+  if(game==='fate' && /^#hall-(map|list|favorites)$/.test(location.hash)){
+    const entry=location.hash.slice(6)
+    history.replaceState(history.state,'',location.pathname+location.search)
+    const ref=document.referrer && new URL(document.referrer)
+    const nav=performance.getEntriesByType('navigation')[0]?.type
+    if(ref && ref.origin===location.origin && /^\/(?:en\/)?(?:index\.html)?$/.test(ref.pathname)
+       && (!nav||nav==='navigate')) arrival=entry
+  }
   if (game) {
     import('/game-tools.js?v=modes1').then(m=>m.install(game,en)).catch(console.warn)
     if (testing && adParams.length === 1 && (location.origin==='https://bublaxy.github.io'||['localhost','127.0.0.1'].includes(location.hostname)))
@@ -79,10 +89,16 @@
   }
   window.bublaxyEvent = (name, target) => {
     if (!events.has(name)) return
+    if(name==='open_fate'){
+      if(!arrival)return
+      target=arrival
+      arrival=null
+    }
     const info = {page_path:location.pathname,locale:en?'en':'zh'}
     const candidate = name.startsWith('open_') ? name.slice(5).replace('life_reboot','life-reboot') : target
     const item = game || (['fate','squishy','spark','dream','life-reboot','pop','forest','claw','luna'].includes(candidate) ? candidate : null)
     if(item) Object.assign(info,{game_id:item,content_type:'game',item_id:item})
+    if(name==='open_fate')info.entry_point=target
     if(game==='fate'&&Number.isInteger(target)&&target>=0&&target<15){
       if(name==='fate_complete')info.ending_id=target
       if(name==='fate_fuse')info.recipe_id=target
@@ -136,4 +152,5 @@
     })
   }
   window.bublaxyEvent('site_view')
+  if(arrival)window.bublaxyEvent('open_fate')
 })()

@@ -151,7 +151,8 @@ for(const [id,zh,en,ids] of areas.slice(0,4)){
   const pic=document.createElement('em')
   pic.style.backgroundImage='url(/covers/'+game+'.webp)'
   a.prepend(pic)
-  a.onclick=()=>window.bublaxyEvent?.('open_'+game.replaceAll('-','_'))
+  if(game==='fate')a.hash='hall-map'
+  else a.onclick=()=>window.bublaxyEvent?.('open_'+game.replaceAll('-','_'))
   cluster.append(a)
  }
 }
