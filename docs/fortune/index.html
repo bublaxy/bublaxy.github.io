@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>财富奇遇记 · 泡泡星域掷骰经营小游戏</title>
+    <meta
+      name="description"
+      content="掷骰选路线，打出卡牌，在四张地图上经营店铺。15 天挑战乐园首富。"
+    />
+    <script type="module" crossorigin src="/fortune/assets/main-1wnpHrvh.js"></script>
+    <link rel="stylesheet" crossorigin href="/fortune/assets/main-Dv0H5ILS.css">
+  <link rel="canonical" href="https://bublaxy.github.io/fortune/">
+<link rel="alternate" hreflang="en" href="https://bublaxy.github.io/en/fortune/">
+<link rel="alternate" hreflang="zh-CN" href="https://bublaxy.github.io/fortune/">
+<link rel="alternate" hreflang="x-default" href="https://bublaxy.github.io/fortune/">
+<link rel="icon" href="/covers/fortune.webp">
+<meta property="og:title" content="财富奇遇记 · 泡泡星域掷骰经营小游戏">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BUBLAXY">
+<meta property="og:url" content="https://bublaxy.github.io/fortune/">
+<meta property="og:description" content="掷骰选路线，打出卡牌，在四张地图上经营店铺。15 天挑战乐园首富。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://bublaxy.github.io/social/fortune-zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="甜心岛游戏棋盘">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="财富奇遇记 · 泡泡星域掷骰经营小游戏">
+<meta name="twitter:description" content="掷骰选路线，打出卡牌，在四张地图上经营店铺。15 天挑战乐园首富。">
+<meta name="twitter:image" content="https://bublaxy.github.io/social/fortune-zh.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"财富奇遇记","url":"https://bublaxy.github.io/fortune/","description":"掷骰选路线，打出卡牌，在四张地图上经营店铺。15 天挑战乐园首富。","image":"https://bublaxy.github.io/social/fortune-zh.jpg","inLanguage":"zh-CN","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
+<script src="/metrics.js"></script></head>
+  <body>
+    <main>
+      <header><a class="home" aria-label="返回大厅" href="/">‹</a>
+        <h1>财富奇遇记<small>梦想乐园 · 2.3</small></h1>
+        <a class="language" href="/en/fortune/" lang="en" aria-label="Play in English"
+          >EN</a
+        >
+        <div id="day"></div>
+        <button data-k="sound" aria-label="声音">♫</button
+        ><button data-k="help" popovertarget="guide" aria-label="游戏说明">
+          ?
+        </button>
+      </header>
+      <section id="scores"></section>
+      <div id="fest">
+        <button id="park" data-k="park"></button>
+        <button id="forecast" data-k="calendar"></button>
+        <button id="album" data-k="album" aria-label="贴纸册"></button>
+      </div>
+      <section id="board"><div id="labels"></div></section>
+      <button id="news" data-k="journal" aria-live="polite"></button>
+      <footer id="panel"></footer>
+    </main>
+    <aside id="guide" popover>
+      <article>
+        <h2>财富奇遇记怎么玩？</h2>
+        <p>
+          选一位店长，和三位对手经营乐园。第 15
+          天结束时，现金加店铺估值最高的店长获胜。点排行榜中的对手查看经营偏好、连锁和营业额。点日报查看出牌和落地收支。
+        </p>
+        <h3>梦想乐园 2.3</h3>
+        <p>每五天，掷骰前可与对手联营、洽谈店铺收购或竞价庆典冠名。</p>
+        <p>
+          集齐同类三店可在乐园选择专营。前五天打开人生奇遇选择搭档，第 6～10
+          天决定接受收购或继续合作。逾期自动接受收购。
+        </p>
+        <p>
+          点左上方的乐园等级或下方现金，查看资产和繁荣进度。自有店铺总星级达到
+          2、4、7
+          星，依次解锁彩旗灯饰、花车巡游、金顶城堡。掷骰前点「手牌对比」，可查看用牌收益、卖价和下一张将自动卖出的卡。
+        </p>
+        <p>
+          同类店铺开满三家后，点乐园等级里的「专营奖励」。甜品、旅宿、游乐分别可领双倍营业、装修队、遥控骰子。每局限领一次，满手时会先提示自动卖出的卡。
+        </p>
+        <h3>第一次玩</h3>
+        <p>
+          开局点「新手带玩」，跟着蓝框提示完成第一天。可以随时改选或退出引导，保留已做的决定。使用小兔或布丁熊时，能用遥控骰子练习开连锁店。
+        </p>
+        <h3>掷骰子开店</h3>
+        <p>
+          掷骰后选择顺走或逆走，比较落点价格和租金。也可点「预览」，左右滑动查看路线，确认后才移动。星月林里掷到
+          1 或 2，还能走树洞到正对面。天空之城掷出奇数时可搭飞艇沿正向多走 3
+          格，羽毛改点后也可搭乘。海底王国掷出偶数时可乘潮汐，奇数日顺走 7
+          格，偶数日逆走 7 格。买店花 1,500，基础估值 1,000。升级花
+          900，估值增加 600。拥有三星店后，掷骰前可花 900
+          指定一家旗舰店。挂牌当天起每天额外获得 150，同类庆典再加
+          650。每局限一次，奖励不翻倍，不参与分成。
+        </p>
+        <h3>怎么集齐主题店？</h3>
+        <p>
+          同类店铺拥有两家后，该类收入增加 50%。每家店每天每级赚 150。第
+          5、10、15
+          天的庆典让热门产业收入翻三倍。点击顶部庆典条查看活动店铺和预计增收，庆典当天金色灯带标出对应地块。点日报查看收支。
+        </p>
+        <h3>时光怀表</h3>
+        <p>
+          每局一次。落地后点「⏱
+          重选」，可恢复掷骰后的站位与点数，退回本次风暴损失和消耗的羽毛，同时撤回刚拾取的羽毛与穿越记录。已用卡牌和已解锁贴纸保留。重走同格不会重抽奇遇。开始摘星、点开第一颗寻宝泡泡或完成当天结算后，当前移动不能再撤销。
+        </p>
+        <h3>店长护照</h3>
+        <p>
+          点星星打开贴纸册，筛选待收集目标，查看本局进度。点「追踪」标记一个路线目标，遥控骰子、方向和羽毛选项会标出相关路线。选路后仍需完成对应操作。已收藏贴纸跨局保留。每张地图有两款夜市盲盒纪念品，可在收藏柜查看。点未获得的款式，选两件重复品兑换。每款至少留一件。除伙伴邀约外，每局还可主动用一次奇遇换盲盒。点店长护照查看战绩。每张地图记录完赛次数、夺冠次数和最高资产。换一位店长夺冠可再得一枚金章。开局选天赋前点印章可直接选择地图和店长。成绩仅保存在当前浏览器。
+        </p>
+        <h3>风暴格</h3>
+        <p>
+          每次庆典前两天，风暴覆盖两家起始店，次日沿正向移动四格。三轮风暴分别损失
+          300、500、700。四位店长落地时先扣现金，最多扣到零，再结算店铺。免租卡只免租金。普通路线和羽毛改道都能预览损失。
+        </p>
+        <h3>幸运精灵</h3>
+        <p>
+          第 1、6、11
+          天，精灵会在一间店铺等你。每阶段抵达一次即可获得一根羽毛。掷骰后点「🪶
+          ±1」查看新路线，选定落点才会消耗羽毛。步数限 1 至 6，星月林可从 3
+          点改为 2 点穿越树洞。最后一天只能使用已收集的羽毛。
+        </p>
+        <h3>幸运泡泡</h3>
+        <p>
+          每局一次。落地后点营业额旁的泡泡，翻倍当天店铺营业额，包括今天新开或升级的店铺，先翻倍再分成。与双倍营业卡不叠加。也可选择让宝箱奖励翻倍，包含寻宝专家加成。两种用法互斥，结算前可取消，预支款不翻倍。
+        </p>
+        <h3>命运交易</h3>
+        <p>
+          前 13 天在宝箱格可以签约一次，额外领取
+          1,100。随后两天，店铺营业额的一半将作为分成扣除，包含庆典和双倍卡加成，扣款向下取整。不签约也能领取宝箱。点日报查看实际扣款和交易净额。
+        </p>
+        <h3>泡泡寻宝</h3>
+        <p>
+          每次停在游乐设施可选寻宝或摘星。六颗泡泡藏着一场风暴，连续点中安全泡泡的总奖励依次为
+          200、450、750、1,200、2,000。可随时收下，遇风暴只损失本次未收下的奖励。直接结算会在买店或付租前收下奖励。
+        </p>
+        <h3>星光记忆</h3>
+        <p>
+          抵达游乐设施后，结算前可以点「摘星」。记住四颗星的位置，盖住后翻选四格。每颗奖励
+          100，全部找对共得 700。每次落地限玩一次，奖励可以当场用来买店。
+        </p>
+        <h3>异地开店与翻新</h3>
+        <p>
+          在奇遇格遇到云端招商或精灵装修队，可少花最多 200
+          开分店或升级。点「选址」可比较回本时间和收益，改选后再确认付款。星标推荐终局增益最高的店，预估已扣除摆摊可得的
+          600，计入邀约奖励，不预测之后的交易或租金。
+        </p>
+        <h3>品牌合作</h3>
+        <p>
+          前 13 天在「一夜爆红」中经营品牌，次日结算前可签一次合同。立即拿
+          600，或挑战两天店铺净营业额，比原计划多赚 300 即可获得
+          1,500。点日报查看进度，未签约或未达标不扣款。
+        </p>
+        <h3>店长邀约</h3>
+        <p>
+          前 13 天首次抵达奇遇格时，可选择摆摊拿
+          600，或接受一位对手的邀约。在随后两天内完成任务，你获得
+          1,800，对手获得 600。超时你获得 200。点日报查看目标与期限。
+        </p>
+        <h3>藏品拍卖</h3>
+        <p>
+          第 3、8、13
+          天可出价或弃拍。只有赢家付款，藏品从当天起每天返还金币。点预计净额查看回本日期或填入保本价，再确认出价。日报记录四位店长的报价和赢家的实际回款。
+        </p>
+        <h3>天赋与卡牌</h3>
+        <p>
+          第 1、6、11
+          天各选一项天赋。点手牌预览收益或路线。点双倍营业卡里的庆典日期可试算当日增收，试算不出牌，也不会锁定手牌。免租券与装修队显示各骰点最多可省的金额，羽毛标记表示需要改步。每天可使用或卖出一张牌，超过五张自动卖出最早的未保留卡。掷骰前点「保留此牌」可保护一张手牌，改选或取消不占出牌次数。保留的牌仍可主动使用或卖出。第
+          3 天起对手可能使用泡泡神偷，每人每天最多被偷一次。
+        </p>
+      <nav class="site-nav"><a href="/guide/">攻略</a><a href="/privacy/">隐私</a><a href="/terms/">条款</a></nav></article>
+      <button popovertarget="guide" popovertargetaction="hide">返回</button>
+    </aside>
+    <dialog>
+      <div id="detail"></div>
+      <button data-k="close">返回</button>
+    </dialog>
+  </body>
+</html>

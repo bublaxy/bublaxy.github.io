@@ -4,7 +4,7 @@ const areas=[
  ['sweet','甜心岛','Candy Island',['squishy']],
  ['dream','梦境森林','Dream Forest',['luna','dream','forest']],
  ['bay','欢乐湾','Bubble Bay',['pop','claw','spark']],
- ['time','时光城','Time City',['fate']],
+ ['time','时光城','Time City',['fate','fortune']],
  ['castle','星愿城堡','Wish Castle',[]]
 ]
 const games=new Map([...document.querySelectorAll('article')].map(card=>[card.querySelector('.start').pathname.split('/').at(-2),card]))

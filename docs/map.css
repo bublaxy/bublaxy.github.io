@@ -338,9 +338,6 @@ main:not(.inside) .cluster:before{display:none}
  .time .little:nth-child(3){left:74%;top:86%;--diameter:min(12cqw,16cqh)}
 }
 .cluster{container-type:size}
-@media(min-width:741px) and (aspect-ratio > 1/1){
- .time .little:nth-child(2){left:69%;top:70%;--diameter:min(26cqw,37cqh)}
-}
 section button{flex-shrink:0}
 section a{min-width:0;overflow-wrap:anywhere}
 @media(max-width:460px){section button{width:34px}section a{grid-template-columns:44px 1fr}section span{height:44px}section strong{font-size:14px}section small{font-size:12px}}
