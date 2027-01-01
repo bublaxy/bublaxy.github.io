@@ -4,7 +4,7 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   />
-  <link rel="icon" href="data:," /><link rel="modulepreload" href="./studio.js?v=10"><script src="/language.js"></script><link rel="canonical" href="https://bublaxy.github.io/en/squishy/"><link rel="alternate" hreflang="zh-CN" href="https://bublaxy.github.io/squishy/"><link rel="alternate" hreflang="en" href="https://bublaxy.github.io/en/squishy/"><link rel="stylesheet" href="/game-links.css"><!-- social:start -->
+  <link rel="icon" href="data:," /><link rel="modulepreload" href="./studio.js?v=12"><script src="/language.js"></script><link rel="canonical" href="https://bublaxy.github.io/en/squishy/"><link rel="alternate" hreflang="zh-CN" href="https://bublaxy.github.io/squishy/"><link rel="alternate" hreflang="en" href="https://bublaxy.github.io/en/squishy/"><link rel="stylesheet" href="/game-links.css"><!-- social:start -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BUBLAXY">
 <meta property="og:locale" content="en_US">
@@ -885,6 +885,367 @@ progress {
 .tabs button[aria-pressed="true"] {
   background: #b63c53;
 }
+.wrapEditor,
+.wrapRow,
+.sendActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.wrapEditor {
+  background: radial-gradient(#fffdf6, #ffe7cf);
+  border-radius: 22px;
+  padding: 8px;
+}
+#sample {
+  flex: 1;
+  max-width: 150px;
+  transform: rotate(-7deg);
+}
+#sample svg {
+  display: block;
+  width: 100%;
+}
+.wrapRow {
+  justify-content: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 8px 0;
+  gap: 7px;
+}
+.wrapRow button {
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  color: #bc3851;
+  font-size: 19px;
+  box-shadow: inset 0 -3px #722d2822;
+}
+.wrapRow button[aria-pressed="true"] {
+  outline: 2px solid #803e34;
+  outline-offset: 2px;
+}
+.sendActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.sendActions button {
+  font-size: 14px;
+  padding: 11px 5px;
+}
+#copy,
+#print a {
+  background: #c53b59;
+  color: white;
+  grid-column: 1/-1;
+}
+#print a {
+  display: block;
+  padding: 10px;
+  border-radius: 24px;
+  text-decoration: none;
+  font-weight: 700;
+}
+#print img {
+  display: block;
+  margin: 0 auto 10px;
+  width: min(100%, 32vh);
+  border-radius: 14px;
+}
+.privacy {
+  font-size: 12px;
+  text-align: left;
+  color: #946259;
+}
+#list #keep {
+  background: #fff;
+  color: #793834;
+}
+#unwrap {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 99999;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #fffdf4 0%,
+    #ffe6d9 52%,
+    #f7bbb2
+  );
+  overflow: hidden;
+  touch-action: none;
+}
+#unwrap:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#fff9 2px, transparent 3px) 0 0/38px 38px;
+  mask-image: radial-gradient(transparent 15%, black);
+}
+#unwrap button {
+  position: relative;
+  width: min(84vw, 50dvh, 390px);
+  padding: 0;
+  box-shadow: none;
+  background: none;
+}
+#unwrap button:focus-visible {
+  outline: 2px dashed #ae3b5b;
+  outline-offset: 8px;
+}
+#unwrap svg {
+  width: 100%;
+  overflow: visible;
+  display: block;
+}
+#unwrap span {
+  display: inline-block;
+  margin-top: 20px;
+  background: #a83050;
+  color: white;
+  padding: 14px 32px;
+  border-radius: 50px;
+  box-shadow: 0 5px #822844;
+  font-size: 17px;
+}
+#unwrap i {
+  position: absolute;
+  width: 10px;
+  height: 16px;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #unwrap:not(.opening) svg {
+    animation: floatGift 2.4s ease-in-out infinite;
+  }
+  #unwrap.opening {
+    animation: fadeGift 0.32s 0.82s forwards;
+  }
+  #unwrap.opening .top {
+    transform-origin: 50% 40%;
+    animation: liftLid 0.8s ease-in both;
+  }
+  #unwrap.opening .base {
+    transform-origin: 50% 90%;
+    animation: dropBox 0.8s ease-in both;
+  }
+  #unwrap.opening span {
+    opacity: 0;
+  }
+}
+@keyframes floatGift {
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+@keyframes liftLid {
+  20% {
+    transform: translateY(6%) rotate(-5deg);
+  }
+  65% {
+    transform: translateY(-48%) rotate(17deg);
+  }
+  100% {
+    transform: translate(30%, -150%) rotate(50deg);
+    opacity: 0;
+  }
+}
+@keyframes dropBox {
+  20% {
+    transform: scale(1.1, 0.86);
+  }
+  50% {
+    transform: scale(0.94, 1.06);
+  }
+  100% {
+    transform: translateY(140%) rotate(-12deg);
+    opacity: 0;
+  }
+}
+@keyframes fadeGift {
+  to {
+    opacity: 0;
+  }
+}
+@media (max-width: 360px) {
+  .wrapRow button {
+    width: 25px;
+    height: 25px;
+  }
+  .wrapRow {
+    gap: 6px;
+  }
+  .wrapEditor {
+    padding: 5px;
+  }
+}
+#unwrap small,
+#unwrap strong {
+  display: block;
+  color: inherit;
+}
+#unwrap strong {
+  font-size: clamp(19px, 3.4dvh, 28px);
+  margin: 9px 0 4dvh;
+}
+#unwrap.opening strong,
+#unwrap.opening small {
+  opacity: 0;
+}
+#native {
+  margin-top: 10px;
+}
+@media (max-height: 480px) {
+  #unwrap button {
+    width: min(82vw, 45dvh);
+  }
+  #unwrap small {
+    display: none;
+  }
+  #unwrap strong {
+    font-size: 15px;
+  }
+  #unwrap span {
+    font-size: 14px;
+    padding: 8px 10px;
+    margin-top: 4px;
+  }
+}
+#fillCenter {
+  margin: 0 auto 10px;
+  padding: 7px 20px;
+  background: #bb3654;
+  color: white;
+  font-size: 14px;
+}
+#juiceChoices {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+#juiceChoices button {
+  font-size: 13px;
+  padding: 7px 2px;
+}
+#juiceChoices button:before {
+  content: "";
+  display: block;
+  margin: 0 auto 4px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 24%, white, transparent 29%),
+    var(--c, #ec2355);
+  box-shadow:
+    inset -2px -3px 3px #5e200939,
+    0 1px 2px #75482644;
+}
+#juiceChoices button:nth-child(2) {
+  --c: #fff9de;
+}
+#juiceChoices button:nth-child(3) {
+  --c: #ffa51a;
+}
+#juiceChoices button:nth-child(4) {
+  --c: #501425;
+}
+#juiceChoices button[aria-pressed="true"] {
+  background: #ffe4db;
+  outline: 2px solid #ac3659;
+}
+#injector label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin: 15px 0 4px;
+  font-size: 14px;
+}
+#percent {
+  min-width: 42px;
+}
+#dose {
+  flex: 1;
+  min-width: 0;
+  accent-color: #b43557;
+}
+#applyDose:disabled {
+  opacity: 0.5;
+}
+#needle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+#needle:before {
+  content: "";
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 35% 24%, #fff, transparent 16%), var(--juice);
+  opacity: 0.86;
+  box-shadow:
+    0 0 0 5px #fff6,
+    inset -5px -6px 13px #712c273b;
+}
+#needle i {
+  position: absolute;
+  transform-origin: 0 50%;
+  transform: rotate(-55deg);
+  width: min(26vw, 16vh);
+  height: 24px;
+  border-radius: 6px;
+  top: -12px;
+  left: 0;
+  translate: 15px -22px;
+  background:
+    linear-gradient(#fff9, transparent, #542b1833),
+    repeating-linear-gradient(90deg, #724741 0 1px, transparent 1px 9px) top
+      left / 100% 6px no-repeat,
+    linear-gradient(to right, var(--juice) var(--left), #fffa var(--left));
+  border: 2px solid white;
+  box-shadow: 0 2px 6px #681f2355;
+}
+#needle i:before,
+#needle i:after {
+  content: "";
+  position: absolute;
+}
+#needle i:before {
+  height: 4px;
+  background: #927768;
+  width: 29px;
+  right: 100%;
+  top: 8px;
+  box-shadow: 0 1px white;
+}
+#needle i:after {
+  left: 100%;
+  width: 13px;
+  height: 10px;
+  top: 5px;
+  background: #ffce97;
+  box-shadow: 12px 0 0 2px #fa9891;
+}
+main[data-stage="inject"] nav {
+  display: none;
+}
+#list:has(.sampleJuice) {
+  grid-template-columns: repeat(2, 1fr);
+}
+#list:has(.sampleJuice) > div {
+  grid-column: 1/-1;
+}
+#list .sampleJuice {
+  background: #ffe7bf;
+  color: #803725;
+}
 </style>
   <div id="tools"><a href="/en/">← Home</a><span>Make your own crunchy squishy and squeeze away today’s worries.</span><button id="share">Share</button></div><main>
     <header>
@@ -903,6 +1264,7 @@ progress {
       </div>
       <div class="bag" aria-hidden="true"></div>
       <canvas></canvas>
+      <div id="needle" hidden aria-hidden="true"><i></i></div>
     </section>
     <article>
       <div id="palette" hidden>
@@ -950,6 +1312,15 @@ progress {
           ><button id="undo">Undo</button><button id="redo">Redo</button>
         </div>
       </div>
+      <button id="fillCenter" hidden>Add filling</button>
+      <div id="injector" hidden>
+        <div id="juiceChoices"></div>
+        <label
+          >Amount <input type="range" min="0" max="100" id="dose" /><span
+            id="percent"
+          ></span
+        ></label>
+      </div>
       <div id="gauge" hidden>
         <button id="layers">1 layer ↻</button>
         Shell <button>Thin</button><button aria-pressed="true">Mid</button
@@ -974,5 +1345,5 @@ progress {
  const link=document.querySelector('.game-links a');if(link)link.hash=location.hash
  document.querySelector('#share').onclick=async e=>{const url=location.origin+location.pathname;try{await navigator.clipboard.writeText(url);window.bublaxyEvent?.('share');e.target.textContent='Copied'}catch{prompt('URL',url)}}
  </script><script src="/metrics.js"></script><script>
- </script><script type="module" src="./studio.js?v=10"></script>
+ </script><script type="module" src="./studio.js?v=12"></script>
 </html>
