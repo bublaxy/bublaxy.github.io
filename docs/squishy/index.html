@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-gift="" lang="zh-CN">
+<html data-brand-game="squishy" data-gift="" lang="zh-CN">
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
@@ -26,7 +26,7 @@
 <meta name="twitter:image:alt" content="甜心捏捏坊的草莓猫爪">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"甜心捏捏坊 · 3D 脆皮捏捏制作与解压","url":"https://bublaxy.github.io/squishy/","description":"亲手制作脆皮捏捏，捏碎今天的小烦恼。","image":"https://bublaxy.github.io/social/squishy-zh.jpg","inLanguage":"zh-CN","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
 <!-- social:end -->
-<title>
+<link rel="stylesheet" href="/game-brand.css"><title>
     甜心捏捏坊 · 3D 脆皮捏捏制作与解压</title><meta name="description" content="亲手制作脆皮捏捏，捏碎今天的小烦恼。">
   <style>
     * {
@@ -1247,12 +1247,12 @@ main[data-stage="inject"] nav {
   color: #803725;
 }
 </style>
-  <div id="tools"><a href="/">← 乐园</a><span>亲手制作脆皮捏捏，捏碎今天的小烦恼。</span><button id="share">分享</button></div><main>
+  <div id="tools"><a data-brand aria-label="BUBLAXY · 返回泡泡奇幻乐园" href="/">← 乐园</a><span>亲手制作脆皮捏捏，捏碎今天的小烦恼。</span><button id="share" aria-label="复制游戏链接">分享</button></div><main>
     <header>
       <b id="cash"></b>
       <div>
         <small>SWEET SQUISHY STUDIO</small>
-        <h1>甜心捏捏坊</h1>
+        <div class="studio-name"><h1>甜心捏捏坊</h1></div>
       </div>
       <button id="sound">声音</button>
     </header>
@@ -1343,7 +1343,7 @@ main[data-stage="inject"] nav {
   </main>
   <script src="/game-links.js"></script><script>
  const link=document.querySelector('.game-links a');if(link)link.hash=location.hash
- document.querySelector('#share').onclick=async e=>{const url=location.origin+location.pathname;try{await navigator.clipboard.writeText(url);window.bublaxyEvent?.('share');e.target.textContent='已复制'}catch{prompt('URL',url)}}
+ document.querySelector('#share').onclick=async e=>{const url=location.origin+location.pathname;try{await navigator.clipboard.writeText(url);window.bublaxyEvent?.('share');const btn=document.querySelector('#share');btn.classList.add('copied');setTimeout(()=>btn.classList.remove('copied'),1800);btn.textContent='已复制'}catch{prompt('URL',url)}}
  </script><script src="/metrics.js"></script><script>
  </script><script type="module" src="./studio.js?v=12"></script>
 </html>

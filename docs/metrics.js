@@ -18,7 +18,7 @@
        && (!nav||nav==='navigate')) arrival=entry
   }
   if (game) {
-    import('/game-tools.js?v=modes1').then(m=>m.install(game,en)).catch(console.warn)
+    import('/game-tools.js?v=brand1').then(m=>m.install(game,en)).catch(console.warn)
     if (game!=='fortune' && testing && adParams.length === 1 && (location.origin==='https://bublaxy.github.io'||['localhost','127.0.0.1'].includes(location.hostname)))
       import('/preview-ads.js?v=fate27').then(m=>m.install(game,en)).catch(console.warn)
   }

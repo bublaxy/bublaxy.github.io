@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-gift="" lang="en">
+<html data-brand-game="squishy" data-gift="" lang="en">
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
@@ -26,7 +26,7 @@
 <meta name="twitter:image:alt" content="Strawberry paw in Sweet Squishy Studio">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"SWEET SQUISHY STUDIO · 3D Crunchy Squishy Maker","url":"https://bublaxy.github.io/en/squishy/","description":"Make your own crunchy squishy and squeeze away today’s worries.","image":"https://bublaxy.github.io/social/squishy-en.jpg","inLanguage":"en","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
 <!-- social:end -->
-<title>
+<link rel="stylesheet" href="/game-brand.css"><title>
     SWEET SQUISHY STUDIO · 3D Crunchy Squishy Maker</title><meta name="description" content="Make your own crunchy squishy and squeeze away today’s worries.">
   <style>
     * {
@@ -1247,12 +1247,12 @@ main[data-stage="inject"] nav {
   color: #803725;
 }
 </style>
-  <div id="tools"><a href="/en/">← Home</a><span>Make your own crunchy squishy and squeeze away today’s worries.</span><button id="share">Share</button></div><main>
+  <div id="tools"><a data-brand aria-label="BUBLAXY · Back to games" href="/en/">← Home</a><span>Make your own crunchy squishy and squeeze away today’s worries.</span><button id="share" aria-label="Copy game link">Share</button></div><main>
     <header>
       <b id="cash"></b>
       <div>
         <small>SWEET SQUISHY STUDIO</small>
-        <h1>SWEET SQUISHY STUDIO</h1>
+        <div class="studio-name"><h1>SWEET SQUISHY STUDIO</h1></div>
       </div>
       <button id="sound">Sound</button>
     </header>
@@ -1343,7 +1343,7 @@ main[data-stage="inject"] nav {
   </main>
   <script src="/game-links.js"></script><script>
  const link=document.querySelector('.game-links a');if(link)link.hash=location.hash
- document.querySelector('#share').onclick=async e=>{const url=location.origin+location.pathname;try{await navigator.clipboard.writeText(url);window.bublaxyEvent?.('share');e.target.textContent='Copied'}catch{prompt('URL',url)}}
+ document.querySelector('#share').onclick=async e=>{const url=location.origin+location.pathname;try{await navigator.clipboard.writeText(url);window.bublaxyEvent?.('share');const btn=document.querySelector('#share');btn.classList.add('copied');setTimeout(()=>btn.classList.remove('copied'),1800);btn.textContent='Copied'}catch{prompt('URL',url)}}
  </script><script src="/metrics.js"></script><script>
  </script><script type="module" src="./studio.js?v=12"></script>
 </html>

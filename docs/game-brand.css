@@ -1,0 +1,50 @@
+/* A decorative transparent portrait follows the game's own title size. */
+html[data-brand-game] :is(.hero h1,.title h1,.travelHead>h2:first-child,.studio-name h1)::before,
+html:is([data-brand-game=spark],[data-brand-game=dream],[data-brand-game=fortune],[data-brand-game=fate],[data-brand-game=claw]) h1::before{
+  content:"";display:inline-block;width:1.36em;height:1.18em;vertical-align:-.2em;
+  background:url(/covers/host.webp) center top/100% auto no-repeat;
+  border-radius:42%;margin-right:.15em;filter:drop-shadow(0 1px 2px #48273a48)
+}
+html[data-brand-game=spark] h1{gap:.22em}
+html[data-brand-game=spark] h1:after{display:none}
+html[data-brand-game] :is(header,#tools) :is(a[data-brand],a.home){
+  display:inline-grid;place-items:center;box-sizing:border-box;flex:0 0 34px;
+  width:34px;min-width:34px;height:34px;padding:0!important;
+  border:1px solid #ffffff8a;border-radius:50%;background:#fff9f0e8;
+  color:#543537!important;font-size:0!important;text-decoration:none;text-shadow:none;
+  box-shadow:0 1px 4px #48273a22;pointer-events:auto
+}
+html[data-brand-game] :is(header,#tools) :is(a[data-brand],a.home)::before{
+  content:"";width:9px;height:9px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateX(2px) rotate(45deg);grid-area:1/1
+}
+html[data-brand-game=luna] a.home>*{display:none!important}
+html[data-brand-game] header #copy-game{margin:0;order:10;flex:none}
+html[data-brand-game] header #copy-game svg{pointer-events:none}
+html:is([data-brand-game=dream],[data-brand-game=luna],[data-brand-game=spark],[data-brand-game=claw]) header :is(a[data-brand],a.home){margin-right:auto}
+html[data-brand-game=luna] header #copy-game{color:#523828;background:#fffaf0cc}
+html[data-brand-game=fate] header a[data-brand]{order:-1}
+html[data-brand-game=squishy] #tools span{flex:1;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+html[data-brand-game=squishy] #tools #share{font-size:0;width:34px;height:34px;padding:0;border-radius:50%}
+#tools #share::before{content:"";display:block;width:18px;height:18px;margin:auto;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23543537' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2'/%3E%3C/svg%3E")}
+html[data-brand-game=squishy] #tools #share:active{scale:.94}
+@media(max-width:380px){
+  html[data-brand-game=fortune] header:has(.home) h1{font-size:13px}
+  html[data-brand-game=fortune] header:has(.home){gap:3px}
+}
+html[data-brand-game=squishy] .studio-name h1{margin:0;display:flex;align-items:center;justify-content:center;max-width:44vw}
+.studio-name h1::before{flex:none}
+html[data-brand-game=luna]:lang(en) .hero h1{font-size:clamp(22px,7.2vw,48px);letter-spacing:.06em}
+html[data-brand-game=fortune] header h1{letter-spacing:0}
+html[data-brand-game=squishy] #tools #share.copied{font-size:12px;width:auto;padding-inline:7px}
+#tools #share.copied::before{display:none}
+/* The claw machine hides its heading when the controls need the space. */
+@media(max-height:610px),(max-width:899px),(max-aspect-ratio:7/5){
+  html[data-brand-game=claw] :is(header,#tools) a[data-brand]{
+    width:42px;height:37px;flex-basis:42px;border:0;box-shadow:none;
+    background:transparent url(/covers/host.webp) center top/100% auto no-repeat;
+    filter:drop-shadow(0 1px 2px #48273a48)
+  }
+  html[data-brand-game=claw] :is(header,#tools) a[data-brand]::before{display:none}
+}
+html[data-brand-game=spark] header #copy-game{margin:0!important}
+html[data-brand-game] header a[data-brand][hidden]{display:none}
