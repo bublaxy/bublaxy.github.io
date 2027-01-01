@@ -4,7 +4,7 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   />
-  <link rel="icon" href="data:," /><link rel="modulepreload" href="./studio.js?v=12"><script src="/language.js"></script><link rel="canonical" href="https://bublaxy.github.io/en/squishy/"><link rel="alternate" hreflang="zh-CN" href="https://bublaxy.github.io/squishy/"><link rel="alternate" hreflang="en" href="https://bublaxy.github.io/en/squishy/"><link rel="stylesheet" href="/game-links.css"><!-- social:start -->
+  <link rel="icon" href="data:," /><link rel="modulepreload" href="./studio.js?v=13"><script src="/language.js"></script><link rel="canonical" href="https://bublaxy.github.io/en/squishy/"><link rel="alternate" hreflang="zh-CN" href="https://bublaxy.github.io/squishy/"><link rel="alternate" hreflang="en" href="https://bublaxy.github.io/en/squishy/"><link rel="stylesheet" href="/game-links.css"><!-- social:start -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BUBLAXY">
 <meta property="og:locale" content="en_US">
@@ -1246,16 +1246,959 @@ main[data-stage="inject"] nav {
   background: #ffe7bf;
   color: #803725;
 }
+main:not(:has(nav[hidden])) header {
+  padding-block: 4px;
+}
+main:has(nav button:not([hidden])):not(
+    [data-stage="shelf"],
+    [data-stage="paint"],
+    [data-stage="inject"]
+  )
+  header {
+  border-radius: 24px 24px 0 0;
+  box-shadow: none;
+  border-bottom: 0;
+}
+body.received main header {
+  border-radius: 24px !important;
+}
+main nav {
+  background: #fff9ef;
+  border-radius: 0 0 22px 22px;
+  margin: 0;
+  gap: 0;
+  padding: 2px 4px 5px;
+  border: 2px solid white;
+  border-top: 1px dashed #e8cdaf;
+  box-shadow:
+    0 4px #d7936b,
+    0 8px 16px #7d35182b;
+  z-index: 1;
+}
+html[lang] main nav button,
+body[data-theme] main nav #orders {
+  color: #673c37;
+  flex: 1;
+  background: none;
+  box-shadow: none;
+  padding: 4px 1px;
+  font-size: clamp(11px, 3vw, 14px);
+  border-radius: 12px;
+  min-height: 44px;
+}
+main nav button svg,
+#benchTools svg,
+#macro svg {
+  display: block;
+  width: 29px;
+  margin: 0 auto 2px;
+  pointer-events: none;
+}
+html[lang] main nav button:hover,
+body[data-theme] main nav #orders:hover {
+  background: #ffeacc;
+}
+main #tag {
+  margin-top: 4px;
+}
+main[data-stage="play"] .jars,
+main[data-stage="play"] .bag {
+  display: none;
+}
+#benchTools button,
+main #macro {
+  position: absolute;
+  z-index: 2;
+  background: #fff9eefa;
+  box-shadow:
+    0 3px #cc8662,
+    0 6px 10px #83442620;
+  color: #743e32;
+  min-width: 48px;
+  min-height: 46px;
+  font-size: 12px;
+  padding: 5px 7px;
+  border-radius: 17px;
+}
+#benchTools button {
+  top: 10px;
+  left: 0;
+}
+#benchTools button + button {
+  right: 0;
+  left: auto;
+}
+main #macro {
+  right: 0;
+  top: auto;
+  bottom: 10px;
+}
+#macro svg {
+  width: 21px;
+}
+main #macro[aria-pressed="true"] {
+  background: #ffedbb;
+}
+main[data-stage="play"] article {
+  padding: 6px 12px 14px;
+}
+main[data-stage="play"] article p {
+  font-size: 14px;
+  margin: 5px 0 10px;
+}
+main[data-stage="play"] footer button {
+  min-height: 46px;
+  font-size: 16px;
+  padding: 10px 4px;
+}
+body:not(.received) main[data-stage="play"] footer button:last-child {
+  flex: 1.5;
+}
+@media (max-height: 675px) {
+  main nav button svg,
+  #benchTools svg {
+    width: 22px;
+  }
+  #benchTools button,
+  main #macro {
+    font-size: 11px;
+    padding: 4px;
+  }
+  main[data-stage="play"] article p {
+    font-size: 12px;
+  }
+}
+#otherDose {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+#otherDose:before {
+  content: "";
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 35% 24%, #fff, transparent 16%), var(--juice);
+  box-shadow:
+    0 0 0 4px #fff9,
+    inset -5px -6px 13px #712c273b;
+}
+#slots {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+#slots button {
+  flex: 1;
+  padding: 7px 0;
+  font-size: 13px;
+  min-height: 40px;
+  background: #ffe5cf;
+}
+#slots button[aria-pressed="true"] {
+  color: white;
+  background: #9a4050;
+}
+#slots #removeB {
+  flex: 0 0 40px;
+  font-size: 19px;
+}
+@media (max-height: 660px) {
+  main[data-stage="inject"] #tag {
+    display: none;
+  }
+  #slots button {
+    font-size: 11px;
+  }
+  #injector label {
+    margin: 6px 0;
+  }
+  main[data-stage="inject"] p {
+    margin: 4px;
+  }
+}
+main:is(
+    [data-stage="mix"],
+    [data-stage="mold"],
+    [data-stage="dye"],
+    [data-stage="stir"],
+    [data-stage="pour"]
+  )
+  section:before,
+main:is(
+    [data-stage="mix"],
+    [data-stage="mold"],
+    [data-stage="dye"],
+    [data-stage="stir"],
+    [data-stage="pour"]
+  )
+  :is(.jars, .bag),
+main:is([data-stage="mix"], [data-stage="mold"]) footer {
+  display: none;
+}
+main:is([data-stage="mix"], [data-stage="mold"]) article {
+  padding: 7px;
+}
+main:is(
+    [data-stage="mix"],
+    [data-stage="mold"],
+    [data-stage="dye"],
+    [data-stage="stir"],
+    [data-stage="pour"]
+  )
+  section:after {
+  width: 90%;
+  height: 86%;
+  transform: rotate(-6deg);
+  border-radius: 32px;
+}
+#pantry .ingredient.moving {
+  color: transparent;
+}
+#pantry .ingredient.moving:before,
+#pantry .ingredient.moving:after {
+  opacity: 0;
+}
+main[data-stage="pour"] #pantry .handoff {
+  clip-path: inset(0 0 var(--filled, 0%) 0);
+}
+#pantry {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+}
+#pantry .ingredient,
+#pourBowl {
+  position: absolute;
+  touch-action: none;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+#pantry .ingredient {
+  left: var(--x);
+  top: var(--y);
+  margin-left: calc(-0.5 * var(--dish));
+  margin-top: calc(-0.5 * var(--dish) - 11px);
+  width: var(--dish);
+  --dish: min(29cqw, 23cqh, 135px);
+  font-size: clamp(11px, 3.4cqw, 16px);
+  white-space: nowrap;
+  background: none;
+  color: #65362f;
+  box-shadow: none;
+  padding: 0;
+  line-height: 1.5;
+}
+#pantry .ingredient svg {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(1px 5px 4px #70321f59);
+  pointer-events: none;
+}
+#pantry .ingredient:nth-child(1) {
+  --x: 16%;
+  --y: 26%;
+}
+#pantry .ingredient:nth-child(2) {
+  --x: 50%;
+  --y: 14%;
+}
+#pantry .ingredient:nth-child(3) {
+  --x: 84%;
+  --y: 26%;
+}
+#pantry .ingredient:nth-child(4) {
+  --x: 21%;
+  --y: 81%;
+}
+#pantry .ingredient:nth-child(5) {
+  --x: 79%;
+  --y: 81%;
+}
+#pantry .ingredient.requested:before {
+  top: 0;
+  z-index: 1;
+  background: #b9364d;
+  color: white;
+  padding: 2px 7px;
+  font-size: 11px;
+}
+#pantry .ingredient:after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  height: 1.8em;
+  left: 0;
+  right: 0;
+  border-radius: 16px;
+  background: #fff8e9;
+  z-index: -1;
+  box-shadow: 0 2px 4px #8a4c2d33;
+}
+#pantry .ingredient:hover svg,
+#pantry .target svg {
+  transform: translateY(-4px) scale(1.06);
+}
+#pantry .moving {
+  z-index: 8;
+  cursor: grabbing;
+}
+main[data-stage="mold"] #pantry .ingredient {
+  --dish: min(44cqw, 35cqh, 215px);
+  --y: 75%;
+  --x: 25%;
+}
+main[data-stage="mold"] #pantry .ingredient:last-child {
+  --x: 75%;
+}
+main[data-stage="mold"] #pantry .ingredient:after {
+  left: 15%;
+  right: 15%;
+}
+#pourBowl {
+  left: 50%;
+  top: calc(50% - var(--unit));
+  --unit: min(21.74cqw, 20.83cqh, 11.11vh);
+  width: calc(2.05 * var(--unit));
+  height: calc(2.05 * var(--unit));
+  margin: calc(-1.025 * var(--unit));
+  border-radius: 50%;
+}
+#pantry .target:after {
+  background: #ffe899;
+}
+main[data-stage="mold"] section:has(#pourBowl.moving) canvas {
+  visibility: hidden;
+}
+#juiceChoices button:before {
+  display: none;
+}
+.sampleArt {
+  display: block;
+  margin: 0 auto 3px;
+  width: 32px;
+  filter: drop-shadow(0 2px 1px #630e1936);
+  pointer-events: none;
+}
+main[data-stage="shell"] footer button:last-child {
+  color: inherit;
+  background: white;
+  box-shadow: 0 3px #eac9b8;
+}
+@media (max-height: 660px) {
+  .sampleArt {
+    width: 25px;
+  }
+  main[data-stage="shell"] footer button {
+    padding: 5px 1px;
+  }
+}
+.ceramic {
+  position: absolute;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #fffdf9 6%, #fdfff3 40%, #c1e2d9 86%);
+  box-shadow:
+    0 3px #85bfb4,
+    0 7px #5c998d,
+    1px 13px 13px #61271352,
+    inset 0 0 0 2px #fffdf6;
+}
+#mixBowl {
+  width: min(47cqw, 39cqh, 248px);
+  left: 50%;
+  top: 51%;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.ceramic .well {
+  width: 88%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 56% 59%,
+    #fff9e7 28%,
+    #ffefd6 52%,
+    #dcb397 72%,
+    #996350
+  );
+  box-shadow:
+    inset 0 4px 9px #783e2345,
+    0 2px 1px #fff;
+}
+.ceramic .well svg {
+  display: block;
+  width: 100%;
+}
+#mixBowl .well:after {
+  content: "";
+  position: absolute;
+  inset: 23%;
+  border: 2px dashed #c58966;
+  border-radius: 50%;
+}
+#pantry.aiming #mixBowl {
+  outline: 4px solid #ffb642;
+  outline-offset: 3px;
+}
+#pantry.aiming .well:after,
+#mixBowl.receiving .well:after,
+#mixBowl.receiving .well svg {
+  opacity: 0;
+}
+#pourBowl .well {
+  background: var(--cream);
+}
+.falling,
+.handoff {
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 4;
+}
+#pantry > .handoff {
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  aspect-ratio: 1;
+}
+#pantry:has(.falling) .moving {
+  z-index: 3;
+}
+#pantry .ingredient.moving svg {
+  overflow: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  section:before,
+  section:after {
+    transition:
+      opacity 0.25s,
+      transform 0.3s;
+  }
+  #mixBowl:not(.receiving) .well svg {
+    animation: dropCue 1.9s ease-in-out infinite;
+  }
+  @keyframes dropCue {
+    50% {
+      transform: translateY(3px);
+    }
+  }
+}
+main.crafting nav[popover]:not(:popover-open) {
+  display: none !important;
+}
+#more[hidden],
+main.crafting #cash,
+#back[hidden],
+#settings[hidden] {
+  display: none !important;
+}
+main.crafting:has(#more) header {
+  border-radius: 24px;
+  border-bottom: 2px solid white;
+}
+#back {
+  background: transparent;
+  box-shadow: none;
+  color: #804638;
+  padding: 8px 3px;
+}
+#pantry.transferring > * {
+  pointer-events: none !important;
+}
+main.hands article {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px;
+}
+main.hands p {
+  margin: 0;
+  flex: 1;
+  text-wrap: balance;
+}
+main.hands article {
+  min-height: 62px;
+}
+main.hands footer {
+  display: none;
+}
+html[lang] main #shortcuts #assist {
+  grid-column: 1/-1;
+  background: #b93953;
+  color: white;
+  border-radius: 14px;
+  min-height: 46px;
+  font-size: 15px;
+}
+#juiceChoices button,
+main[data-stage="shell"] footer button {
+  touch-action: none;
+  user-select: none;
+}
+body svg.shellDrag {
+  position: fixed;
+  translate: -50% -80%;
+  width: 68px;
+  height: 68px;
+  pointer-events: none;
+  z-index: 20;
+  filter: drop-shadow(0 4px 5px #9c533577);
+}
+canvas.dropReady {
+  filter: drop-shadow(0 0 9px white);
+}
+main.crafting:is([data-stage="mix"], [data-stage="mold"]) article {
+  min-height: 62px;
+  display: grid;
+  align-items: center;
+}
+main.crafting:is([data-stage="mix"], [data-stage="mold"]) p {
+  margin: 0;
+}
+#settings {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+#settings summary {
+  cursor: pointer;
+  padding: 10px;
+  color: #884132;
+  font-weight: bold;
+}
+#settings[open] {
+  display: block;
+}
+#fillCenter {
+  vertical-align: middle;
+}
+main.crafting #shortcuts:popover-open {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  inset: 82px 0 auto;
+  width: min(90vw, 350px);
+  margin: auto;
+  padding: 12px;
+  border-radius: 20px;
+  box-shadow: 0 8px 26px #6e271b42;
+}
+#shortcuts:popover-open #sound {
+  grid-column: 1/-1;
+}
+#more {
+  background: #ffebe2;
+  min-width: 44px;
+}
+main[data-stage="pour"] #pantry.flowing:after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  --u: min(21.74cqw, 20.83cqh, 11.11vh);
+  left: calc(50% + var(--spout, 0px));
+  bottom: 49%;
+  width: calc(var(--flow, 0.12) * var(--u));
+  height: calc(1.68 * var(--u));
+  transform: translateX(-50%);
+  border-radius: 50% 50% 40% 40% / 8%;
+  background:
+    linear-gradient(
+      90deg,
+      #8b472322,
+      #ffffff73 27%,
+      transparent 56%,
+      #81301015
+    ),
+    var(--cream);
+  animation: pourStart 0.32s ease-out both;
+  transform-origin: top;
+}
+@keyframes pourStart {
+  from {
+    scale: 1 0;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+body:not(.received) main[data-stage="play"] article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 10px 12px;
+  column-gap: 10px;
+  border-radius: 22px;
+}
+#shellMeter {
+  text-align: left;
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+#shellMeter i {
+  display: block;
+  height: 9px;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, #f78065, #e55368) left / var(--left) 100% no-repeat,
+    #f1dac8;
+  mask: repeating-linear-gradient(
+    90deg,
+    #000 0 calc(10% - 2px),
+    transparent calc(10% - 2px) 10%
+  );
+  margin: 4px 0;
+  transition: background-size 0.14s;
+}
+body:not(.received) main[data-stage="play"] article p {
+  text-align: left;
+  font-size: 12px;
+  color: #865340;
+  margin: 0;
+  line-height: 1.3;
+  min-height: 2.6em;
+  text-wrap: balance;
+}
+body:not(.received) main[data-stage="play"] footer {
+  grid-area: 1/2/3/3;
+  gap: 7px;
+}
+body:not(.received) main[data-stage="play"] footer button:last-child {
+  font-size: 14px;
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+body:not(.received) main[data-stage="play"] footer .replay {
+  font-size: 0;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  padding: 0;
+  background: #ffe4ca;
+  box-shadow: none;
+}
+.replay:before {
+  content: "↻";
+  font: bold 26px system-ui;
+}
+@media (max-width: 360px) {
+  body:not(.received) main[data-stage="play"] article {
+    padding: 8px;
+    column-gap: 5px;
+  }
+  body:not(.received) main[data-stage="play"] footer button:last-child {
+    font-size: 13px;
+    padding-inline: 7px;
+  }
+}
+/* One work surface. Tools use the space above and below the model. */
+main.crafting header {
+  display: flex;
+}
+main.crafting #tag {
+  display: block;
+  margin: 4px 0 0;
+  line-height: 18px;
+  height: 28px;
+}
+main.crafting section:after {
+  width: 90%;
+  height: 86%;
+  aspect-ratio: auto;
+  transform: rotate(-6deg);
+  border-radius: 32px;
+}
+main.crafting section:before,
+main.crafting section .jars,
+main.crafting section .bag {
+  display: none;
+}
+main.crafting section {
+  --rail: min(17cqh, 100px);
+}
+main.crafting #pourBowl {
+  --unit: min(21.74cqw, 16.95cqh, 11.11vh);
+}
+main.crafting[data-stage="pour"] #pantry.flowing:after {
+  --u: min(21.74cqw, 16.95cqh, 11.11vh);
+}
+main.crafting[data-stage] article {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 5px 8px 9px;
+  gap: 4px;
+  flex: 0 0 86px;
+  min-height: 0;
+}
+main.crafting[data-stage] article p {
+  flex: none;
+  margin: 0;
+  line-height: 1.25;
+  font-size: clamp(12px, 3.6vw, 15px);
+  text-wrap: balance;
+}
+main.crafting article footer:empty {
+  display: none;
+}
+main.crafting article footer:not(:empty) {
+  width: 100%;
+  justify-content: center;
+}
+main.crafting article footer button {
+  padding: 7px 3px;
+  min-height: 40px;
+  font-size: 14px;
+}
+main.crafting[data-stage="decorate"] article footer {
+  max-width: 230px;
+}
+main.crafting[data-stage="paint"] header {
+  display: flex;
+}
+main.crafting #palette:not([hidden]),
+#injector:not([hidden]) {
+  display: contents;
+}
+#rack:not(:empty),
+#juiceChoices,
+main.crafting #palette > div {
+  position: absolute;
+  inset: 2% 0 auto;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-evenly;
+  gap: 3px;
+  pointer-events: none;
+}
+#rack footer {
+  display: flex;
+  flex: 1;
+  justify-content: space-evenly;
+  gap: 5px;
+}
+main.crafting #rack button,
+main.crafting #juiceChoices button {
+  position: relative;
+  pointer-events: auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  width: 30%;
+  border: none;
+  border-radius: 18px;
+  background: none;
+  box-shadow: none;
+  padding: 0 0 3px;
+  font-size: clamp(11px, 3.4cqw, 15px);
+  line-height: 1.6;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color: #663932;
+}
+main.crafting #juiceChoices button {
+  width: 24%;
+}
+main.crafting :is(#rack, #juiceChoices) button:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 1.85em;
+  inset-inline: 3%;
+  background: #fff8e9;
+  box-shadow: 0 2px 4px #72381e40;
+  border-radius: 18px;
+  z-index: -1;
+}
+main.crafting :is(#rack, #juiceChoices) button[aria-pressed="true"] {
+  outline: none;
+  color: #fff;
+}
+main.crafting :is(#rack, #juiceChoices) button[aria-pressed="true"]:after {
+  background: #a63950;
+}
+main.crafting :is(#rack, #juiceChoices) button .sampleArt {
+  width: min(95%, var(--rail));
+  height: min(15cqh, 90px);
+  margin: 0 auto;
+  filter: drop-shadow(1px 5px 3px #88472944);
+}
+main.crafting #rack button.requested:before {
+  z-index: 1;
+  top: 0;
+  right: 0;
+}
+main.crafting #rack button:not(:nth-child(2)) {
+  margin-top: 3cqh;
+}
+main.crafting #juiceChoices button:is(:first-child, :last-child) {
+  margin-top: 2cqh;
+}
+main.crafting :is(#rack, #juiceChoices) button:active svg {
+  opacity: 0.45;
+}
+body svg.heldTool,
+body svg.shellDrag {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+  width: 76px;
+  height: 76px;
+  translate: -15% -86%;
+  filter: drop-shadow(2px 5px 4px #632d2444);
+}
+body svg.shellDrag {
+  translate: -50% -75%;
+}
+main.crafting #slots,
+main.crafting #injector label,
+main.crafting #palette > div,
+main.crafting #settings,
+main.crafting #fillCenter:not([hidden]) {
+  position: absolute;
+  z-index: 4;
+  background: #fff9eef7;
+  border-radius: 20px;
+  box-shadow:
+    0 3px 0 #cd926a,
+    0 5px 8px #81452b22;
+  pointer-events: auto;
+  margin: 0;
+}
+main.crafting #slots {
+  bottom: calc(2% + 45px);
+  inset-inline: 3%;
+  padding: 3px;
+}
+main.crafting #slots button {
+  min-height: 34px;
+  box-shadow: none;
+  font-size: clamp(11px, 3.1cqw, 14px);
+}
+main.crafting #injector label {
+  bottom: 2%;
+  inset-inline: 3%;
+  height: 38px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+main.crafting #settings {
+  bottom: 2%;
+  right: 2%;
+  max-width: 96%;
+  padding: 3px;
+}
+main.crafting #settings[open] {
+  z-index: 6;
+  left: 2%;
+  padding-bottom: 8px;
+}
+main.crafting #fillCenter:not([hidden]) {
+  bottom: 2%;
+  left: 2%;
+  max-width: 56%;
+  padding: 8px 10px;
+  color: #873948;
+  min-height: 45px;
+}
+main.crafting #palette > div {
+  align-items: center;
+  padding: 7px;
+  gap: 5px;
+}
+main.crafting #palette > div:last-child {
+  top: auto;
+  bottom: 2%;
+}
+main.crafting #palette button {
+  padding: 7px 5px;
+}
+@media (max-height: 670px) {
+  main.crafting[data-stage] article {
+    flex-basis: 76px;
+  }
+  main.crafting #slots {
+    bottom: calc(1% + 37px);
+  }
+  main.crafting #slots button {
+    min-height: 30px;
+    padding: 4px;
+  }
+  main.crafting #injector label {
+    height: 31px;
+    bottom: 1%;
+  }
+  main.crafting #rack button:not(:nth-child(2)) {
+    margin-top: 1cqh;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  main.crafting :is(#rack, #juiceChoices) button .sampleArt {
+    animation: setDown 0.22s ease-out;
+  }
+  @keyframes setDown {
+    from {
+      opacity: 0.25;
+      transform: translateY(-10px);
+    }
+  }
+}
+/* The hall's own header and footer shorten the playable surface. */
+@container (height < 410px) {
+  main.crafting :is(#rack, #juiceChoices) button .sampleArt {
+    height: 12cqh;
+  }
+  main.crafting #rack:not(:empty),
+  main.crafting #juiceChoices {
+    top: 1%;
+  }
+  main.crafting #settings summary {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  main.crafting #fillCenter:not([hidden]) {
+    max-width: 52%;
+    font-size: 12px;
+    padding: 5px;
+  }
+  main.crafting #slots button {
+    font-size: 10px;
+  }
+}
 </style>
   <div id="tools"><a data-brand aria-label="BUBLAXY · Back to games" href="/en/">← Home</a><span>Make your own crunchy squishy and squeeze away today’s worries.</span><button id="share" aria-label="Copy game link">Share</button></div><main>
     <header>
-      <b id="cash"></b>
+      <button id="back" hidden></button><b id="cash"></b>
       <div>
         <small>SWEET SQUISHY STUDIO</small>
         <div class="studio-name"><h1>SWEET SQUISHY STUDIO</h1></div>
       </div>
-      <button id="sound">Sound</button>
+      <button id="more" hidden popovertarget="shortcuts" aria-label="More">
+        •••</button
+      ><button id="sound">Sound</button>
     </header>
+    <nav id="shortcuts">
+      <button id="orders">Order </button><button id="business">Studio</button
+      ><button id="shop">Shop</button><button id="book">Book </button>
+      <button id="cabinet">Shelf</button>
+    </nav>
     <div id="tag"></div>
     <section>
       <div aria-hidden="true" class="jars">
@@ -1264,9 +2207,12 @@ main[data-stage="inject"] nav {
       </div>
       <div class="bag" aria-hidden="true"></div>
       <canvas></canvas>
+      <div id="pantry"></div>
+      <div id="benchTools"></div>
+      <button id="macro" hidden>Zoom</button>
+      <div id="otherDose" hidden></div>
       <div id="needle" hidden aria-hidden="true"><i></i></div>
-    </section>
-    <article>
+      <div id="rack"></div>
       <div id="palette" hidden>
         <div>
           <input type="color" id="blendA" aria-label="Start color" /><input
@@ -1314,6 +2260,10 @@ main[data-stage="inject"] nav {
       </div>
       <button id="fillCenter" hidden>Add filling</button>
       <div id="injector" hidden>
+        <div id="slots">
+          <button id="slotA">A</button><button id="slotB">B</button
+          ><button id="removeB" aria-label="Remove second filling" hidden>×</button>
+        </div>
         <div id="juiceChoices"></div>
         <label
           >Amount <input type="range" min="0" max="100" id="dose" /><span
@@ -1321,20 +2271,20 @@ main[data-stage="inject"] nav {
           ></span
         ></label>
       </div>
-      <div id="gauge" hidden>
-        <button id="layers">1 layer ↻</button>
-        Shell <button>Thin</button><button aria-pressed="true">Mid</button
-        ><button>Thick</button>
-      </div>
-      <button id="macro" hidden>Zoom</button>
+      <details id="settings" hidden>
+        <summary>Shell settings</summary>
+        <div id="gauge" hidden>
+          <button id="layers">1 layer ↻</button>
+          Shell <button>Thin</button><button aria-pressed="true">Mid</button
+          ><button>Thick</button>
+        </div>
+      </details>
+    </section>
+    <article>
+      <div id="shellMeter" hidden><span></span><i></i></div>
       <p>Hold and rub the paw</p>
       <footer></footer>
     </article>
-    <nav>
-      <button id="orders">Order </button><button id="business">Studio</button
-      ><button id="shop">Shop</button><button id="book">Book </button>
-      <button id="cabinet">Shelf</button>
-    </nav>
     <dialog>
       <button id="close" aria-label="Close">×</button>
       <h2></h2>
@@ -1345,5 +2295,5 @@ main[data-stage="inject"] nav {
  const link=document.querySelector('.game-links a');if(link)link.hash=location.hash
  document.querySelector('#share').onclick=async e=>{const url=location.origin+location.pathname;try{await navigator.clipboard.writeText(url);window.bublaxyEvent?.('share');const btn=document.querySelector('#share');btn.classList.add('copied');setTimeout(()=>btn.classList.remove('copied'),1800);btn.textContent='Copied'}catch{prompt('URL',url)}}
  </script><script src="/metrics.js"></script><script>
- </script><script type="module" src="./studio.js?v=12"></script>
+ </script><script type="module" src="./studio.js?v=13"></script>
 </html>
