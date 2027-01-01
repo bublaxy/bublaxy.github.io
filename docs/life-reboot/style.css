@@ -519,3 +519,21 @@ svg {
 .common summary {
   padding: 10px 0;
 }
+
+/* Keep the first action and the current selection in reach on short screens. */
+@media (max-width:720px) {
+  .cover .art {height:clamp(105px, 26svh, 230px)}
+  .cover .intro {padding:16px 20px}
+  .cover .intro h1 {margin:6px 0;font-size:clamp(29px,8.5vw,38px)}
+  .cover .intro p {margin:6px 0 12px;line-height:1.45}
+  .cover .intro .primary {padding-block:12px}
+  main:has(.page > .grid .tile){overflow:clip}
+  .page:has(> .grid .tile) > .row:first-child,
+  .page:has(> .grid .tile) > .primary:last-child {
+    position:sticky; z-index:2; box-shadow:0 0 0 5px #fffcf3;
+  }
+  .page:has(> .grid .tile) > .row:first-child {top:0;background:#fffcf3;padding:8px 0}
+  .page:has(> .grid .tile) > .primary:last-child {bottom:max(8px,env(safe-area-inset-bottom));opacity:1}
+  .page:has(> .grid .tile) > .primary:last-child:disabled {background:#e6ede6;color:#53695f;border-color:#bdccbf}
+  .grid .tile {scroll-margin-block:62px 78px}
+}

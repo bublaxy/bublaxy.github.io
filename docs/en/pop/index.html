@@ -249,6 +249,19 @@ body:has(#menu.portal[open]:not(:modal)) header :is(#home,#copy-game){visibility
 body:has(#menu.portal[open]:not(:modal)) header #copy-game{left:auto;right:12px}
 #menu.portal[open]:not(:modal){position:fixed;inset:0;margin:auto;max-height:94dvh}
 body[data-links-game] #menu.portal[open]:not(:modal){inset:50px 0 0;max-height:calc(100dvh - 60px)}
+
+/* Keep the jar stable when the spell tray opens. */
+body[data-mode] #modes,footer #travel,footer #worldBtn,footer #book{display:none}
+body[data-mode] footer{position:relative}
+body[data-mode]:not(.bubble) section #field{max-height:calc(100dvh - 128px - var(--link-bar,36px))}
+body[data-mode]:not(.bubble) section:has(#goal:not([hidden])) #field{max-height:calc(100dvh - 168px - var(--link-bar,36px))}
+body[data-mode] #rack:not([hidden]){position:absolute;z-index:6;bottom:calc(100% + 8px);left:0;right:0;background:#fff9ef;padding:8px;border-radius:18px;box-shadow:0 5px 22px #35226b40}
+#rack button{touch-action:none;user-select:none}
+#rack.casting{opacity:0;pointer-events:none}
+.spell-ghost{position:fixed;width:54px;height:54px;transform:translate(-50%,-90%);pointer-events:none;z-index:100;filter:drop-shadow(0 3px 4px #43337169)}
+footer #currentMode,footer #spells{min-height:42px;white-space:nowrap;padding:0 9px;font-size:13px}
+footer #spells{background:#7542bb;color:white}
+footer #spells[hidden],body[data-mode] #rack[hidden]{display:none}
 </style>
 <canvas id="vista" aria-hidden="true"></canvas><main><aside><small>BUBLAXY</small><h1 style="font-size:28px">Bubble Island</h1><div id="title" hidden>Bubble Island</div><button id="visit"><canvas id="isleCover" width="360" height="190"></canvas><span id="where"></span></button><img id="hero" src="/pop/cloud.png" alt="Yunyun and Duoduo"><p id="how">Drag and release to merge matching bubbles. Two seconds over the line ends play.</p><button id="postcard"></button><button id="lang"></button></aside>
 <section><nav id="modes"><span id="mini">Pop</span><div id="tabs"></div><button id="guide">?</button></nav><header><a data-brand aria-label="BUBLAXY · Back to games" id="home" href="/en/">⌂</a><div class="panel"><b id="points"></b><strong id="score">0</strong></div><div class="panel"><b id="record"></b><strong id="best">0</strong></div><div class="panel" id="preview"><b id="next"></b><canvas id="peek" width="96" height="96" style="width:48px"></canvas></div><button id="pause" aria-label="Pause">❚❚</button></header>
@@ -257,4 +270,4 @@ body[data-links-game] #menu.portal[open]:not(:modal){inset:50px 0 0;max-height:c
 <div id="rack" hidden></div>
 <footer><button id="travel"><span id="travelText"></span> <b>★ <span id="starCount"></span></b></button><button id="worldBtn"></button><button id="book"></button><div id="hint"></div><button id="sound"></button></footer></section>
 <aside><b id="album"></b><div id="list"></div></aside></main>
-<dialog id="menu"></dialog><script type="module" src="/pop/play.js?v=3.0.0-pairs2"></script></html>
+<dialog id="menu"></dialog><script type="module" src="/pop/play.js?v=ux31"></script></html>
