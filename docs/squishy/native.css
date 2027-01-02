@@ -1,0 +1,103 @@
+html,body{height:100%;margin:0;overscroll-behavior:none;-webkit-touch-callout:none;touch-action:manipulation}
+[hidden]{display:none!important}
+main#studio{height:100%;height:100dvh;padding-top:12px;padding-top:calc(12px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));padding-bottom:12px;padding-bottom:calc(12px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))}
+#loading{position:fixed;z-index:100;top:0;right:0;bottom:0;left:0;background:#fff2df;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#884a3c;font:16px system-ui}
+#loading img{width:54vw;max-width:245px;margin-bottom:10px}#loading strong{font-size:22px}
+#saveNotice{position:relative;flex-shrink:0;margin:5px 0 0;padding:4px 7px;background:#fff7de;color:#844924;border-radius:10px;font-size:11px;text-align:center;pointer-events:none}
+#lite{height:100%;max-width:540px;margin:0 auto;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;padding-top:calc(12px + var(--safe-area-inset-top,env(safe-area-inset-top,0px)));padding-bottom:calc(12px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}
+#lite header{justify-content:center}#lite h1{font-size:24px}#lite small{font-size:10px;letter-spacing:1px}
+.lite-tag{align-self:center;background:#a25a47;color:#fff9eb;padding:6px 20px;border-radius:0 0 16px 16px}
+.lite-board{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;overflow:hidden;background:radial-gradient(circle,#fff9eb 35%,#ffe8d7 65%,transparent 66%)}
+.lite-board img{height:auto;width:94%;max-width:360px;max-height:92%;object-fit:contain;transition:transform .12s;pointer-events:none}
+.lite-board canvas{width:100%;height:100%;position:absolute;left:0;top:0;touch-action:none;pointer-events:none}
+.lite-meter{width:100%;height:9px;border-radius:8px;background:#ebd1b6;overflow:hidden}.lite-meter span{display:block;height:100%;width:100%;background:#df8476;transition:width .12s}
+#lite article{padding:13px}#lite p{margin:7px 0;font-size:14px}#lite footer button{background:#d95e66;color:white}
+
+/* A tasting tray and the turn-over handle sit outside the pressing surface. */
+#tastes,#turnOver{display:none}
+#studio[data-stage=play] #tastes{
+ display:flex;position:absolute;top:10px;left:50%;transform:translateX(-50%);
+ z-index:3;background:#fff6e5;border:2px solid #fff;border-radius:24px;
+ box-shadow:0 3px #d99b71,0 7px 10px #71361e19;padding:1px;
+}
+#tastes button{display:grid;place-items:center;width:clamp(40px,11vw,50px);height:44px;
+ border:0;padding:0;border-radius:50%;background:none;box-shadow:none;font-size:24px}
+#tastes [aria-pressed=true]{background:#ffdb8f;box-shadow:inset 0 0 0 2px #e79356}
+#studio[data-stage=play] #turnOver{display:block;position:absolute;left:0;bottom:10px;
+ z-index:2;background:#fff9ef;color:#723726;padding:6px;border-radius:16px;
+ box-shadow:0 3px #cc8662;font-size:12px;min-width:48px;min-height:48px}
+#turnOver b{display:block;font-size:21px;line-height:22px}
+#list .formula{grid-column:1/-1;display:grid;gap:8px;text-align:center;padding:10px;
+ background:#fff4d9;border-radius:16px}
+.formula strong{font:700 18px monospace;color:#a33541;user-select:text}
+.formula input{font:16px monospace;padding:9px;border-radius:10px;min-width:0;width:100%;box-sizing:border-box;border:1px solid #dcb58a}
+.formula small{font-size:12px}
+#tastes button svg{display:block;margin:auto;filter:drop-shadow(0 2px 1px #87260c24)}
+#studio #turnOver{height:51px;padding:3px}
+@media(max-height:660px){
+ #studio[data-stage=play] #tastes{top:0}
+ #studio[data-stage=play] #tastes button{height:40px}
+ #studio[data-stage=play] #tastes svg{width:28px;height:32px}
+}
+#studio #turnOver{display:none;line-height:16px}
+#studio[data-stage=play] #turnOver{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px}
+#studio #turnOver b{margin:0;padding:0;background:none;border:none;box-shadow:none;min-height:0;height:22px;line-height:22px;width:auto}
+#tastes{--bite:clamp(40px,11vw,48px);align-items:center}
+#tastes .flights{display:flex;width:calc(3 * var(--bite));overflow-x:auto;scroll-snap-type:x mandatory;touch-action:pan-x;scrollbar-width:none;overscroll-behavior:contain}
+#tastes .flights::-webkit-scrollbar{display:none}
+#tastes .flights button{flex:0 0 var(--bite);touch-action:pan-x}
+#tastes .flights button:nth-child(3n + 1){scroll-snap-align:start}
+#tastes .nextFlight{font-size:26px;color:#934f31;background:#ffdfac;width:30px;min-width:30px;line-height:1;height:36px;border-radius:13px 20px 20px 13px}
+
+/* Free clay studio */
+#freeClay{display:none}
+#studio[data-stage=play] #freeClay,#studio #benchTools #saveClay{
+ position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:12px;top:auto;right:auto;
+ display:block;min-height:42px;padding:0 16px;border-radius:22px;background:#fff3cc;
+ border:2px solid #fff9eb;box-shadow:0 3px #c98457,0 5px 10px #69381e29;color:#77402d;font-size:14px;font-weight:800
+}
+#studio #benchTools #saveClay{bottom:auto;top:66px;right:0;left:auto;transform:none;min-height:40px;padding:0 10px}
+#studio #benchTools #saveClay+button{left:0;right:auto}
+#studio #benchTools #saveClay+button+button{right:0;left:auto}
+#clayTools{position:absolute;inset:0;pointer-events:none;z-index:4}
+#clayTools button{pointer-events:auto;touch-action:none;min-width:0;min-height:40px;font-size:13px;color:#6e3d35;background:#fff8ea;padding:0 8px;box-shadow:0 2px #cc8662;border-radius:15px}
+#clayTools button[aria-pressed=true]{background:#ffe5a4;color:#7e351e;box-shadow:inset 0 0 0 2px #f0a15e,0 2px #c57947}
+#clayTools button:disabled{opacity:.48}
+.sculptModes,.sculptTools,.sculptSides{position:absolute;display:flex;gap:5px;left:50%;transform:translateX(-50%);align-items:center}
+.sculptModes{top:8px;width:min(100%,365px);justify-content:center}
+#clayTools .sculptModes button{flex:1;white-space:nowrap;padding:0 3px}
+#clayTools .sculptModes button:nth-last-child(-n+2){max-width:44px;font-size:22px}
+.sculptTools{bottom:9px;width:min(100%,375px);box-sizing:border-box;border-radius:22px;background:#fffbef;box-shadow:0 4px #d9986a,0 5px 14px #80310f29;padding:4px;gap:1px}
+#clayTools .sculptTools button{flex:1;display:grid;place-items:center;height:46px;padding:3px;box-shadow:none;background:none}
+#clayTools .sculptTools button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #e68257;background:#ffe5b2}
+.sculptTools svg{width:100%;height:32px;filter:drop-shadow(0 2px 1px #81421e38)}
+.sculptTools i{display:block;width:clamp(26px,8.3vw,34px);aspect-ratio:1;border-radius:50%;box-shadow:inset 0 -4px 3px #95451f36,0 1px 2px #62302233;position:relative}
+.sculptTools i:before{content:"";background:#fff9;position:absolute;left:18%;top:16%;width:38%;height:23%;transform:rotate(-30deg);border-radius:50%}
+.sculptSides{bottom:69px;justify-content:space-between;width:100%}
+#studio[data-stage=sculpt] article footer button:last-child{flex:1.4}
+@media(max-height:660px){
+ .sculptModes{top:1px}.sculptTools{bottom:3px}.sculptSides{bottom:60px}
+ #clayTools .sculptTools button{height:40px}
+ #studio[data-stage=play] #freeClay{bottom:5px;min-height:37px;font-size:13px}
+}
+.claySelected{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed #fff;box-shadow:0 0 0 1px #8e473b88;pointer-events:none}
+.claySelected.outside{border-color:#b12c40;background:#ef4a5044}
+#studio[data-stage=mold] article footer button{flex:none;min-width:168px}
+#studio.crafting[data-stage=mold] article footer:not(:empty){display:flex!important}
+.joinMarkers i{position:absolute;pointer-events:none;width:9px;height:9px;border:2px solid white;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 1px 4px #7e351eaa}
+.joinMarkers i.active{outline:2px solid #dc7052}
+#clayTools .sculptModes button[hidden]{display:none}
+.orbitBar{position:absolute;top:57px;left:0;right:0;display:flex;justify-content:space-between}
+#clayTools .orbitBar button{min-height:36px;border-radius:20px;background:#fff9eddd}
+#clayTools .orbitBar button[aria-pressed=true]{background:#ffe5a4}
+@media(max-height:660px){.orbitBar{top:45px}}
+.orbitBar[hidden]{display:none}
+.newClay{position:fixed;width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 34% 24%,white,#ffe5b8 45%,#d88e6d);box-shadow:0 6px 12px #7439214d;pointer-events:none}
+#clayTools .handTools button{height:57px;grid-template-rows:30px 18px;gap:1px;font-size:13px}
+#clayTools .handTools svg{height:29px;stroke:#90442c;fill:#ffb195;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+#clayTools .handTools button:nth-child(2n) svg{fill:#ffd67f}
+#clayTools .handTools button:nth-child(3n) svg{fill:#83dfce}
+#clayTools:has(.handTools) .sculptSides{bottom:81px}
+.fingerPad{position:absolute;border:2px solid #fff9e7b3;border-radius:50%;aspect-ratio:1;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #a4453650,inset 0 1px 6px #74332226}
+@media(max-width:374px){#clayTools .sculptModes{gap:2px}#clayTools .sculptModes button{font-size:12px;padding:0 1px}#clayTools .sculptModes button:nth-last-child(-n+2){max-width:31px;font-size:18px}}
+@media(max-height:660px){#clayTools .handTools button{height:48px;grid-template-rows:23px 17px}#clayTools .handTools svg{height:23px}#clayTools:has(.handTools) .sculptSides{bottom:63px}}
