@@ -4,7 +4,7 @@
     name="viewport"
     content="width=device-width,initial-scale=1,viewport-fit=cover"
   />
-  <link rel="icon" href="data:," /><link rel="canonical" href="https://bublaxy.top/en/squishy/"><link rel="alternate" hreflang="zh-CN" href="https://bublaxy.top/squishy/"><link rel="alternate" hreflang="en" href="https://bublaxy.top/en/squishy/"><!-- social:start -->
+  <link rel="preload" as="image" href="./fruit50.webp"><link rel="preload" as="image" href="./atelier62.png"><link rel="icon" href="data:," /><link rel="canonical" href="https://bublaxy.top/en/squishy/"><link rel="alternate" hreflang="zh-CN" href="https://bublaxy.top/squishy/"><link rel="alternate" hreflang="en" href="https://bublaxy.top/en/squishy/"><!-- social:start -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BUBLAXY">
 <meta property="og:locale" content="en_US">
@@ -149,7 +149,14 @@ else if(!location.hash.startsWith('#present60='))document.write('<script src="/l
     }
   </style>
   <link rel="stylesheet" href="./table.css" />
-  <link rel="stylesheet" href="./native.css"><link rel="stylesheet" href="./room.css?v=009e3256e46c"></head><body>
+  <link rel="stylesheet" href="./native.css"><link rel="stylesheet" href="./room.css?v=009e3256e46c"><style>
+html{background:#fff2df}
+#loading{z-index:10001;gap:14px}
+#loading strong{font-size:20px}
+#loading::after{content:"";width:80px;height:5px;border-radius:5px;background:linear-gradient(90deg,#ffb5a4,#ee657b,#ffb5a4) 0 0/200% 100%;animation:warmup 1.2s linear infinite}
+@keyframes warmup{to{background-position:200% 0}}
+@media(prefers-reduced-motion:reduce){#loading::after{animation:none}}
+</style></head><body><div id="loading" role="status"><strong>Sweet Squishy Studio</strong></div>
 <div id="siteTitle" class="studio-name">
   <a href="/en/" aria-label="Back to games" style="position:absolute;left:12px;color:inherit;font-size:25px;text-decoration:none;padding:5px">‹</a>
 <button type="button" aria-label="Share game" style="position:absolute;right:10px;font-size:13px;padding:6px" onclick="navigator.clipboard.writeText(location.origin+location.pathname).then(()=>{window.bublaxyEvent?.('share');this.textContent='Copied';setTimeout(()=>this.textContent='Share',1600)}).catch(()=>prompt('Game link',location.origin+location.pathname))">Share</button>
@@ -266,5 +273,5 @@ else if(!location.hash.startsWith('#present60='))document.write('<script src="/l
   <a href="/en/privacy/">Privacy</a>
   <a href="/en/terms/">Terms</a>
 </nav>
-  <div id="loading"><img src="./paw-preview.webp" alt="Sweet Squishy Studio"><strong>Almost ready!</strong><span>Getting the berry paw ready…</span></div><aside id="saveNotice" role="status" hidden></aside><script src="./bridge.js"></script><script src="./studio71.js?v=009e3256e46c"></script><script src="./boot.js"></script><script src="/metrics.js"></script></body>
+  <aside id="saveNotice" role="status" hidden></aside><script src="./bridge.js"></script><script src="./studio71.js?v=73"></script><script src="./boot.js?v=73"></script><script src="/metrics.js"></script></body>
 </html>

@@ -39,7 +39,17 @@
     await window.loadNativeCache();
     try{
       document.querySelector('#studio canvas').addEventListener('webglcontextlost',function(e){e.preventDefault();fallback();},{once:true});
+      if(window.bublaxyRedirecting)return;
       window.startSquishy();
+      if(window.firstRoomFrame){
+        let timeout;
+        const ready=await Promise.race([window.firstRoomFrame,new Promise(resolve=>{
+          timeout=setTimeout(()=>resolve(false),15000);
+        })]);
+        clearTimeout(timeout);
+        if(!ready){fallback();return;}
+        await new Promise(requestAnimationFrame);
+      }
       document.getElementById('loading').hidden=true;
     }catch(e){console.warn('3D unavailable; switching to light mode',e);fallback();}
   }
